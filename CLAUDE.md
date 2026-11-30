@@ -15,7 +15,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Integrations (GitHub)
 
-- Issue tracker (project key / board): `gvschijndel/claudeproject_cursus` (GitHub Issues of the repo).
+- Via the `github` MCP server (`.mcp.json`; token in git-ignored `.claude/settings.local.json`), authenticated as `gvschijndel`. Pass `owner: gvschijndel`, `repo: claudeproject_cursus` to the tools.
+- Issue tracker (project key / board): `gvschijndel/claudeproject_cursus` (GitHub Issues of the repo; test issue #1 created and verified).
 - Wiki (space key / wiki name): `gvschijndel/claudeproject_cursus` (the repo's Wiki tab).
 - Repositories (organization / project): `gvschijndel` (personal account, no organization).
 
