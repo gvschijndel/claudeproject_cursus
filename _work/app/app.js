@@ -12,6 +12,16 @@
   var round = null;  // lopende QuizRound
   var results = {};  // laatst afgeronde resultaat per onderwerp, alleen in deze sessie (spec 002)
 
+  // Alleen sier: pictogrammen per onderwerp. Ze staan niet in het vragenbestand en zijn voor
+  // schermlezers verborgen; de naam van het onderwerp staat altijd ook als tekst.
+  var TOPIC_ICONS = { prompting: '✍️', context: '🧠', reliability: '🎯', tools: '🛠️', responsible: '🛡️' };
+  var DEFAULT_ICON = '📘';
+  var LETTERS = ['A', 'B', 'C', 'D'];
+
+  function decor(className, text) {
+    return el('span', { class: className, 'aria-hidden': 'true', text: text });
+  }
+
   // Kleine helper om elementen te bouwen. Tekst gaat via textContent, nooit via innerHTML.
   function el(tag, props, children) {
     var node = document.createElement(tag);
@@ -55,16 +65,18 @@
     var progressById = {};
     Quiz.buildProgress(data.topics, results).forEach(function (p) { progressById[p.topicId] = p; });
 
-    var list = el('ul', { class: 'list' });
+    var list = el('ul', { class: 'list topics' });
     data.topics.forEach(function (topic) {
       var count = topic.questions.length;
       var empty = count === 0; // EC-3
       var p = progressById[topic.id];
       var status;
+      var pillClass = 'tag pill todo';
       // Voortgang per onderwerp (spec 002, FR-007 t/m FR-009); goed/fout/zwakste ook als tekst (NFR-004).
       if (p.status === 'done') {
         status = p.correctCount + ' van ' + p.totalCount + ' goed';
-        if (p.isWeakest) status += ' · zwakste onderwerp';
+        pillClass = 'tag pill done';
+        if (p.isWeakest) { status += ' · zwakste onderwerp'; pillClass = 'tag pill weakest'; }
       } else {
         status = 'nog niet gedaan';
       }
@@ -74,8 +86,11 @@
         class: classes,
         onclick: function () { startTopic(topic.id); }
       }, [
-        el('span', { class: 'topic-name', text: empty ? topic.name + ' (geen vragen beschikbaar)' : topic.name + ' (' + count + ' vragen)' }),
-        el('span', { class: 'tag', text: status })
+        decor('icon', TOPIC_ICONS[topic.id] || DEFAULT_ICON),
+        el('span', { class: 'topic-body' }, [
+          el('span', { class: 'topic-name', text: empty ? topic.name + ' (geen vragen beschikbaar)' : topic.name + ' (' + count + ' vragen)' }),
+          el('span', { class: pillClass, text: status })
+        ])
       ]);
       if (empty) button.disabled = true;
       list.appendChild(el('li', {}, [button]));
@@ -102,12 +117,25 @@
     // Na het antwoord gaat de focus naar "Volgende vraag"; bij een nieuwe vraag naar de vraag zelf.
     var questionProps = { class: 'question', text: q.text, tabindex: '-1' };
     if (!result) questionProps['data-autofocus'] = '';
+    // Voortgangsbalk: het aantal beantwoorde vragen (de huidige telt mee zodra hij is beantwoord).
+    var answeredCount = p.current - 1 + (result ? 1 : 0);
+    var bar = el('div', {
+      class: 'bar',
+      role: 'progressbar',
+      'aria-label': 'Voortgang in de quiz',
+      'aria-valuemin': '0',
+      'aria-valuemax': String(p.total),
+      'aria-valuenow': String(answeredCount)
+    }, [
+      el('div', { class: 'bar-fill', style: 'width:' + Math.round(answeredCount / p.total * 100) + '%' })
+    ]);
     var nodes = [
       el('p', { class: 'progress', text: topic.name + ' · Vraag ' + p.current + ' van ' + p.total }),
+      bar,
       el('h2', questionProps)
     ];
 
-    var list = el('ul', { class: 'list' });
+    var list = el('ul', { class: 'list options' });
     q.options.forEach(function (option, i) {
       var classes = 'option';
       var tag = null;
@@ -122,8 +150,11 @@
         class: classes,
         onclick: function () { answer(i); }
       }, [
-        el('span', { text: option.text }),
-        tag ? el('span', { class: 'tag', text: tag }) : null
+        decor('letter', LETTERS[i] || String(i + 1)),
+        el('span', { class: 'option-body' }, [
+          el('span', { text: option.text }),
+          tag ? el('span', { class: 'tag', text: tag }) : null
+        ])
       ]);
       if (result) button.disabled = true;
       list.appendChild(el('li', {}, [button]));
@@ -217,12 +248,23 @@
     var topic = topicById(round.topicId);
     var result = Quiz.getResult(round);
 
+    // Sier: een ring met het percentage. De score staat altijd ook als tekst ernaast.
+    var level = result.percentage >= 70 ? 'high' : (result.percentage >= 50 ? 'mid' : 'low');
+    var ring = el('div', {
+      class: 'ring ring-' + level,
+      'aria-hidden': 'true',
+      style: '--pct:' + result.percentage
+    }, [el('span', { text: result.percentage + '%' })]);
+
     var nodes = [
       el('h2', { text: 'Quiz afgerond', tabindex: '-1', 'data-autofocus': '' }),
       el('p', { text: 'Je hebt alle ' + result.totalCount + ' vragen over “' + topic.name + '” beantwoord.' }),
       el('div', { class: 'score', role: 'status' }, [
-        el('p', { class: 'score-main', text: result.correctCount + ' van ' + result.totalCount + ' goed' }),
-        el('p', { text: result.percentage + '% · ' + result.rating })
+        ring,
+        el('div', { class: 'score-text' }, [
+          el('p', { class: 'score-main', text: result.correctCount + ' van ' + result.totalCount + ' goed' }),
+          el('p', { text: result.percentage + '% · ' + result.rating })
+        ])
       ])
     ];
 

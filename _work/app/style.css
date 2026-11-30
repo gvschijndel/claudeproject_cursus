@@ -1,109 +1,291 @@
-/* Tekstcontrast is overal minimaal 4,5:1 (NFR-004). Goed/fout wordt ook met tekst getoond. */
+/*
+ * Uiterlijk van de quiz. Alle tekst heeft een contrast van minimaal 4,5:1 (NFR-004) en goed/fout
+ * wordt altijd ook met tekst getoond. Animaties staan alleen aan als de gebruiker daar niet om
+ * vraagt (prefers-reduced-motion).
+ */
 :root {
-  --text: #1a1a1a;
-  --muted: #444444;
-  --bg: #ffffff;
-  --surface: #f3f4f6;
-  --border: #6b7280;
-  --accent: #1d4ed8;
-  --accent-text: #ffffff;
+  --ink: #1e1b4b;
+  --muted: #4b5563;
+  --card: #ffffff;
+  --surface: #f5f3ff;
+  --line: #8b5cf6;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --focus: #4338ca;
+
   --good: #14532d;
   --good-bg: #dcfce7;
+  --good-line: #15803d;
   --bad: #7f1d1d;
   --bad-bg: #fee2e2;
+  --bad-line: #b91c1c;
+  --warn: #78350f;
+  --warn-bg: #fef3c7;
+  --warn-line: #b45309;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--ink);
+  background: linear-gradient(135deg, #312e81 0%, #6d28d9 52%, #be185d 100%) fixed;
 }
 
+/* --- Kop ------------------------------------------------------------------ */
 .site-header {
-  padding: 1rem 1.5rem;
-  background: var(--accent);
-  color: var(--accent-text);
-}
-.site-header h1 { margin: 0; font-size: 1.25rem; }
-
-main {
-  max-width: 44rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 46rem;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: 1.5rem 1.5rem 0.5rem;
+  color: #ffffff;
+}
+.site-header .logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.75rem;
+  background: rgba(255, 255, 255, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 1rem;
+}
+.site-header h1 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+.site-header .tagline { margin: 0.1rem 0 0; color: #ede9fe; }
+
+/* --- Kaart met de inhoud --------------------------------------------------- */
+main {
+  max-width: 46rem;
+  margin: 1rem auto 2rem;
+  padding: 1.75rem;
+  background: var(--card);
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgba(17, 12, 60, 0.35);
   overflow-wrap: anywhere; /* lange tekst blijft zichtbaar (EC-7) */
 }
 main:focus { outline: none; }
 
-h2 { margin-top: 0; font-size: 1.4rem; }
+h2 { margin: 0 0 0.75rem; font-size: 1.5rem; font-weight: 800; color: var(--ink); }
+h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; }
 
+/* --- Knoppen --------------------------------------------------------------- */
 button {
   font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 0.7rem 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 0.75rem 1rem;
+  min-height: 2.75rem;
   cursor: pointer;
   text-align: left;
 }
-button:hover:not(:disabled) { border-color: var(--accent); }
+button:hover:not(:disabled) { border-color: var(--accent); background: var(--surface); }
 button:disabled { cursor: default; }
-
-button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
-
-.list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.6rem; }
-.list button { width: 100%; }
 
 .primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-text);
+  color: #ffffff;
+  font-weight: 700;
   text-align: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
 }
-.primary:hover:not(:disabled) { background: #1e40af; border-color: #1e40af; }
+.primary:hover:not(:disabled) { background: linear-gradient(135deg, #4338ca, #6d28d9); border-color: transparent; }
 
-.secondary { background: transparent; text-align: center; }
+.secondary { background: transparent; text-align: center; border-color: #6b7280; color: var(--ink); }
 
-.progress { color: var(--muted); font-weight: 600; margin: 0 0 0.5rem; }
-.question { font-size: 1.2rem; margin: 0 0 1rem; white-space: pre-wrap; }
+.list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.7rem; }
+.list button { width: 100%; }
 
-.option.is-correct { background: var(--good-bg); border-color: var(--good); color: var(--good); }
-.option.is-wrong   { background: var(--bad-bg);  border-color: var(--bad);  color: var(--bad); }
-.option .tag { display: block; font-weight: 700; margin-top: 0.15rem; }
+/* --- Onderwerpkeuze -------------------------------------------------------- */
+.list.topics { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 
-.feedback { margin: 1rem 0; padding: 1rem; border-radius: 0.5rem; border: 2px solid var(--border); }
-.feedback.good { background: var(--good-bg); border-color: var(--good); color: var(--good); }
-.feedback.bad  { background: var(--bad-bg);  border-color: var(--bad);  color: var(--bad); }
-.feedback .verdict { font-weight: 700; font-size: 1.1rem; margin: 0 0 0.4rem; }
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1rem;
+}
+.topic .icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.6rem;
+  background: var(--surface);
+  border-radius: 0.9rem;
+}
+.topic-body { display: grid; gap: 0.35rem; }
+.topic-name { font-weight: 700; }
+.topic.is-weakest { background: #fff1f2; border-color: var(--bad-line); }
+
+.pill {
+  justify-self: start;
+  display: inline-block;
+  padding: 0.1rem 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+.pill.todo    { background: #e5e7eb; color: #374151; }
+.pill.done    { background: var(--good-bg); color: var(--good); }
+.pill.weakest { background: var(--bad-bg);  color: var(--bad); }
+
+/* --- Vraag ----------------------------------------------------------------- */
+.progress { margin: 0 0 0.5rem; color: var(--muted); font-weight: 700; }
+
+.bar {
+  height: 0.65rem;
+  margin: 0 0 1.25rem;
+  overflow: hidden;
+  background: #e0e7ff;
+  border-radius: 999px;
+}
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #db2777);
+  border-radius: 999px;
+}
+
+.question { font-size: 1.3rem; line-height: 1.35; margin: 0 0 1.1rem; white-space: pre-wrap; }
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  width: 100%;
+}
+.option .letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.option-body { display: grid; gap: 0.2rem; padding-top: 0.2rem; }
+.option .tag { font-weight: 800; }
+
+.option:disabled { background: #f9fafb; border-color: #c7c7d9; color: #374151; }
+.option:disabled .letter { background: #6b7280; }
+
+.option.is-correct { background: var(--good-bg); border-color: var(--good-line); color: var(--good); }
+.option.is-correct .letter { background: var(--good-line); }
+.option.is-wrong { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad); }
+.option.is-wrong .letter { background: var(--bad-line); }
+
+/* --- Feedback -------------------------------------------------------------- */
+.feedback {
+  margin: 1.1rem 0;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-left-width: 0.5rem;
+  border-radius: 0.9rem;
+}
+.feedback.good { background: var(--good-bg); border-color: var(--good-line); color: var(--good); }
+.feedback.bad  { background: var(--bad-bg);  border-color: var(--bad-line);  color: var(--bad); }
+.feedback .verdict { margin: 0 0 0.35rem; font-size: 1.2rem; font-weight: 800; }
 .feedback p { margin: 0.3rem 0; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
 
-/* Voortgang per onderwerp (spec 002) */
-.topic .tag { display: block; font-weight: 600; color: var(--muted); }
-.topic.is-weakest { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
-.topic.is-weakest .tag { color: var(--bad); font-weight: 700; }
+/* --- Eindscore (spec 002) -------------------------------------------------- */
+.score {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 1.1rem 0;
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+  border: 2px solid var(--line);
+  border-radius: 1.1rem;
+}
+.score-text p { margin: 0.15rem 0; }
+.score-main { font-size: 1.7rem; font-weight: 800; }
 
-/* Eindscore en terugkijken (spec 002) */
-.score { margin: 1rem 0; padding: 1rem; border: 2px solid var(--accent); border-radius: 0.5rem; background: var(--surface); }
-.score p { margin: 0.2rem 0; }
-.score-main { font-size: 1.6rem; font-weight: 700; }
-h3 { margin: 1.5rem 0 0.5rem; }
-details { margin: 1rem 0; }
-summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
-summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ring {
+  --ring-color: var(--good-line);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-color) calc(var(--pct, 0) * 1%), #e5e7eb 0);
+}
+.ring span {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: #ffffff;
+  border-radius: 50%;
+}
+.ring-mid { --ring-color: var(--warn-line); }
+.ring-low { --ring-color: var(--bad-line); }
+
 .review { list-style: none; margin: 0.5rem 0; padding: 0; display: grid; gap: 0.75rem; }
-.review-item { border: 2px solid var(--border); border-radius: 0.5rem; padding: 0.75rem 1rem; }
+.review-item { padding: 0.85rem 1rem; border: 2px solid #c7c7d9; border-radius: 0.9rem; background: #ffffff; }
 .review-item p { margin: 0.25rem 0; }
-.review-question { font-weight: 700; }
+.review-question { font-weight: 800; }
 
-.notice { background: #fef9c3; border: 2px solid #854d0e; color: #422006; padding: 0.75rem 1rem; border-radius: 0.5rem; }
-.error  { background: var(--bad-bg); border: 2px solid var(--bad); color: var(--bad); padding: 0.75rem 1rem; border-radius: 0.5rem; }
+details { margin: 1rem 0; }
+summary { cursor: pointer; font-weight: 700; padding: 0.5rem 0; }
+
+/* --- Meldingen ------------------------------------------------------------- */
+.notice { background: var(--warn-bg); border: 2px solid var(--warn-line); color: var(--warn); padding: 0.75rem 1rem; border-radius: 0.9rem; }
+.error  { background: var(--bad-bg);  border: 2px solid var(--bad-line);  color: var(--bad);  padding: 0.75rem 1rem; border-radius: 0.9rem; }
 .hint   { color: var(--muted); }
+
+/* --- Kleine schermen ------------------------------------------------------- */
+@media (max-width: 34rem) {
+  main { margin: 0.75rem 0.5rem 1.5rem; padding: 1.1rem; border-radius: 1.1rem; }
+  .site-header h1 { font-size: 1.3rem; }
+  .score { flex-direction: column; text-align: center; }
+}
+
+/* --- Beweging, alleen als de gebruiker dat niet uitzet ---------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pop   { 0% { transform: scale(1); } 45% { transform: scale(1.025); } 100% { transform: scale(1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* Alleen onderdelen die echt "verschijnen" bewegen; de vraag zelf blijft rustig staan. */
+  .topics li { animation: rise 0.35s ease both; }
+  .topics li:nth-child(2) { animation-delay: 0.05s; }
+  .topics li:nth-child(3) { animation-delay: 0.1s; }
+  .topics li:nth-child(4) { animation-delay: 0.15s; }
+  .topics li:nth-child(5) { animation-delay: 0.2s; }
+  .score { animation: rise 0.4s ease both; }
+
+  button { transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease, border-color 0.12s ease; }
+  button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(79, 70, 229, 0.18); }
+  button:active:not(:disabled) { transform: translateY(0); }
+
+  .bar-fill { transition: width 0.4s ease; }
+  .option.is-correct { animation: pop 0.4s ease; }
+  .option.is-wrong { animation: shake 0.35s ease; }
+  .feedback { animation: rise 0.3s ease both; }
+  .ring { transition: background 0.6s ease; }
+}
