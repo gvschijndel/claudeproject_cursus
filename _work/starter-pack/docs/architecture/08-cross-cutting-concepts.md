@@ -103,7 +103,7 @@ Niet van toepassing: geen configuratiebestand en geen omgevingen. Het pad van he
 | Omvang | 34 tests in [test.js](../../../app/test.js) en [test-spec002.js](../../../app/test-spec002.js), alle geslaagd |
 | Dekking | Logica in `quiz.js` en de echte vragen (50 geldig, 5 Topics van 10) |
 | UI-tests / browsertests | Geen |
-| Handmatig | UI van spec 001 door de gebruiker in de browser uitgeprobeerd (gemeld: werkt); toetsenbord en contrast niet apart bevestigd. UI van spec 002 nog niet bekeken |
+| Handmatig | UI van spec 001 en 002 door de gebruiker in de browser uitgeprobeerd (gemeld: werkt); toetsenbord en contrast niet apart bevestigd |
 
 ## Build and Deployment
 

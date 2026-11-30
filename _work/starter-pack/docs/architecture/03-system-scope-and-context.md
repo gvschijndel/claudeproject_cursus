@@ -42,4 +42,4 @@ flowchart LR
 | Node.js | Alleen voor tests (`app/test.js`, `app/test-spec002.js`, `node:test`, 34 tests); geen runtime-onderdeel |
 | Opslag | Geen: geen localStorage, cookies of server |
 
-Niet geverifieerd: de UI van spec 002 is niet in een browser bekeken.
+De UI van beide specs is door de gebruiker in een browser als werkend bevestigd. Er is geen browserlijst vastgesteld of getest.

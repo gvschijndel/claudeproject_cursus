@@ -78,4 +78,4 @@ sequenceDiagram
 
 ## Niet geverifieerd
 
-De UI van spec 002 is niet in een browser bekeken en er zijn geen UI-tests; de scenario's zijn afgeleid uit de code.
+Er zijn geen UI-tests; de scenario's zijn afgeleid uit de code. De gebruiker heeft de UI van beide specs in een browser als werkend bevestigd.

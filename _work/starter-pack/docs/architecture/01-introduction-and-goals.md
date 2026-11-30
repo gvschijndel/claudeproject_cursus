@@ -7,7 +7,7 @@ Een quiz-webapp waarmee een cursist zijn kennis van werken met Claude test met m
 | Story | Onderwerp | Spec | Status |
 | ----- | --------- | ---- | ------ |
 | 001-003 | Topic kiezen, vragen een voor een beantwoorden, direct feedback met uitleg | [001-quiz-kern](../../../specs/001-quiz-kern.md) | Gebouwd (spec: Implemented) |
-| 006-007 | Eindscore (x van 10, %, beoordeling), foute en goede vragen terugkijken, voortgang per Topic met "zwakste"-markering | [002-eindscore-en-voortgang](../../../specs/002-eindscore-en-voortgang.md) | Gebouwd; in de spec-file nog status Draft |
+| 006-007 | Eindscore (x van 10, %, beoordeling), foute en goede vragen terugkijken, voortgang per Topic met "zwakste"-markering | [002-eindscore-en-voortgang](../../../specs/002-eindscore-en-voortgang.md) | Gebouwd (spec: Implemented) |
 | 004 | Mix-quiz over alle Topics | Geen spec | Niet gebouwd |
 | 005 | Streak van goede antwoorden | Geen spec | Niet gebouwd |
 | 008 | Foute vragen opnieuw oefenen | Geen spec | Niet gebouwd |

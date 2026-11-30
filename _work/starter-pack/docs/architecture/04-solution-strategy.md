@@ -49,7 +49,7 @@ De doelen zijn de NFR's uit de specs; zie sectie 01 voor de doelen zelf.
 | Toegankelijkheid (spec 001 NFR-004, spec 002 NFR-004) | Tekst naast kleur voor goed/fout en "zwakste onderwerp"; toetsenbordbediening en contrast 4,5:1 als ontwerpeis. Niet gemeten of in een browser gecontroleerd. |
 | Schaalbaarheid tot 200 vragen (spec 001 NFR-005) | Vragen in apart JSON-bestand, lineaire logica zonder vaste aantallen. Niet gemeten; nu 50 vragen. |
 
-Niet geverifieerd: de UI van spec 002 is niet in een browser bekeken, prestatie, contrast en toetsenbordbediening zijn niet gemeten, en `app.js` heeft geen automatische tests.
+Niet geverifieerd: prestatie, contrast en toetsenbordbediening zijn niet gemeten, en `app.js` heeft geen automatische tests.
 
 ## Organizational Decisions
 
