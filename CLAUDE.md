@@ -1,0 +1,23 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Repository state
+
+`CourseMaterial` is course material, not a buildable codebase. There is no build, lint or test tooling, and no application code. `labs/starter-pack/` is a documentation and skills scaffold for the labs; the course PDFs (`labs.pdf`, `preparations.pdf`, `slides.pdf`) and `learning-goals.html` sit in the root.
+
+## Working rules
+
+- Put all working documents (drafts, notes, generated files, virtual environments) only in `_work/`. Do not create or modify files elsewhere unless explicitly asked.
+
+## Structure of `labs/starter-pack/`
+
+- `docs/architecture/` — empty arc42 template (sections 00–12: goals, constraints, context, solution strategy, building blocks, runtime, deployment, cross-cutting concepts, decisions, quality, risks, glossary). The files hold only headings, HTML-comment hints and blank tables; filling them in is part of the labs.
+- `.claude/skills/` — Claude Code skills:
+  - `story-mapping`: interviews the user (via `AskUserQuestion`, one question at a time) and writes a numbered story map to `docs/product/story-map.md`. It writes no code.
+  - `spec`: invoked as `/spec <story numbers or name>` (e.g. `4`, `4-6`, `1,5,6`). It is user-invoked only (`disable-model-invocation: true`) and produces exactly one spec file in `docs/specs/`, based on `spec-template.md` and the stories in `docs/product/story-map.md`.
+- `.github/agents/` and `.github/skills/` — Copilot-side counterparts of the same skills (`story-mapping` agent, `spec` skill with template). Keep them in sync with the `.claude/skills/` versions when changing one.
+
+## Workflow implied by the skills
+
+story map (`docs/product/story-map.md`) → feature spec (`docs/specs/`) → architecture docs (`docs/architecture/`). `docs/product/` and `docs/specs/` do not exist yet; the skills create their outputs there.
