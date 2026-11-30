@@ -1,20 +1,20 @@
 # User Story Map: Quiz-app voor cursisten
 
 ## Goal
-Een quiz-app waarmee een cursist zijn SQL-kennis test met meerkeuzevragen en direct ziet bij welke onderwerpen de kennis nog niet blijft hangen.
+Een quiz-app waarmee een cursist zijn kennis van werken met Claude test met meerkeuzevragen en direct ziet bij welke onderwerpen de kennis nog niet blijft hangen.
 
 ## Primary User
-Een cursist (de gebruiker zelf) die SQL leert en wil checken of de stof is blijven hangen. De quizvragen komen kant-en-klaar mee (40 vragen in 5 onderwerpen: SELECT en WHERE, JOINs, GROUP BY en aggregaties, subqueries, datamodellering en DDL; zie `_work/questions/sql-questions.json`); de cursist maakt ze niet zelf aan.
+Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof is blijven hangen. De quizvragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan. De quiz heeft 40 vragen (`_work/questions/claude-questions.json`) in 5 onderwerpen: prompten, context en geheugen, betrouwbaarheid en beperkingen, tools/MCP/agents, veilig en verantwoord gebruik.
 
 ## Story Map
 
 ### Een quiz doen
 | #   | Story                                                                                                    |
 | --- | -------------------------------------------------------------------------------------------------------- |
-| 001 | Als cursist kies ik een SQL-onderwerp, zodat ik gericht een quiz start over de stof die ik wil testen.    |
+| 001 | Als cursist kies ik een onderwerp, zodat ik gericht een quiz start over de stof die ik wil testen.        |
 | 002 | Als cursist beantwoord ik meerkeuzevragen één voor één, zodat ik mijn kennis kan testen.                  |
 | 003 | Als cursist zie ik direct of mijn antwoord goed is, met een korte uitleg, zodat ik er meteen van leer.    |
-| 004 | Als cursist start ik een quiz met vragen uit alle onderwerpen door elkaar, zodat ik mijn totale SQL-kennis test. |
+| 004 | Als cursist start ik een quiz met vragen uit alle onderwerpen door elkaar, zodat ik mijn totale kennis test. |
 | 005 | Als cursist zie ik een streak van opeenvolgende goede antwoorden, zodat de quiz spannend en motiverend blijft. |
 
 ### Resultaten bekijken

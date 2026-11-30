@@ -1,0 +1,534 @@
+{
+  "title": "Quiz: werken met Claude",
+  "language": "nl",
+  "note": "Meerkeuzevragen over het gebruik van Claude in het algemeen. 'answer' is de index (0-3) van het juiste antwoord in 'options'. De vragen gaan over stabiele principes (prompten, context, betrouwbaarheid, tools, verantwoord gebruik) en niet over modelnamen, prijzen of limieten, omdat die veranderen.",
+  "topics": [
+    { "id": "prompting", "name": "Prompten" },
+    { "id": "context", "name": "Context en geheugen" },
+    { "id": "reliability", "name": "Betrouwbaarheid en beperkingen" },
+    { "id": "tools", "name": "Tools, MCP en agents" },
+    { "id": "responsible", "name": "Veilig en verantwoord gebruik" }
+  ],
+  "questions": [
+    {
+      "id": "prompting-01",
+      "topic": "prompting",
+      "question": "Welke prompt levert meestal het beste resultaat op?",
+      "options": [
+        "Schrijf iets over honden.",
+        "Schrijf een tekst van 100 woorden over hondentraining voor beginners, in een vriendelijke toon.",
+        "hond tekst",
+        "Wees creatief."
+      ],
+      "answer": 1,
+      "explanation": "Een prompt met onderwerp, doelgroep, lengte en toon laat Claude minder raden. Hoe specifieker je vraag en wat je wilt, hoe beter het resultaat past."
+    },
+    {
+      "id": "prompting-02",
+      "topic": "prompting",
+      "question": "Wat is few-shot prompting?",
+      "options": [
+        "Een prompt in maximaal drie woorden schrijven",
+        "Meerdere voorbeelden van gewenste invoer en uitvoer in de prompt opnemen",
+        "Dezelfde vraag een paar keer achter elkaar stellen",
+        "Claude een korte pauze geven tussen twee vragen"
+      ],
+      "answer": 1,
+      "explanation": "Met een paar voorbeelden laat je zien welk formaat, welke stijl of welke logica je verwacht. Claude volgt dat patroon dan meestal na."
+    },
+    {
+      "id": "prompting-03",
+      "topic": "prompting",
+      "question": "Je begint een prompt met 'Je bent een ervaren code-reviewer'. Wat is het effect?",
+      "options": [
+        "Claude krijgt toegang tot je codebase",
+        "Er wordt een ander, gespecialiseerd model ingeschakeld",
+        "Het stuurt de focus, toon en vaktaal van het antwoord",
+        "Het is verplicht, anders werkt de prompt niet"
+      ],
+      "answer": 2,
+      "explanation": "Een rol geeft context over hoe Claude moet antwoorden. Het geeft geen extra rechten of toegang en wisselt geen model; het is een manier om het antwoord te sturen."
+    },
+    {
+      "id": "prompting-04",
+      "topic": "prompting",
+      "question": "Waarom helpt het bij een complexe vraag om Claude te vragen eerst stap voor stap na te denken?",
+      "options": [
+        "Het geeft ruimte om tussenstappen uit te werken, wat vaak tot een beter antwoord leidt",
+        "Het maakt het antwoord altijd korter",
+        "Het zorgt dat Claude internet raadpleegt",
+        "Het slaat de uitleg op voor een volgend gesprek"
+      ],
+      "answer": 0,
+      "explanation": "Bij redeneer-, reken- en planningstaken werkt het vaak beter als Claude de stappen uitschrijft voordat het tot een conclusie komt."
+    },
+    {
+      "id": "prompting-05",
+      "topic": "prompting",
+      "question": "Het eerste antwoord van Claude is niet wat je wilde. Wat is de beste aanpak?",
+      "options": [
+        "Dezelfde prompt steeds opnieuw sturen tot het goed is",
+        "Alleen 'fout' antwoorden",
+        "Hoofdletters en uitroeptekens gebruiken",
+        "Bijsturen met concrete feedback: wat klopt niet en wat verwacht je in plaats daarvan"
+      ],
+      "answer": 3,
+      "explanation": "Prompten is itereren. Specifieke feedback en extra context helpen veel meer dan herhalen of harder 'roepen'."
+    },
+    {
+      "id": "prompting-06",
+      "topic": "prompting",
+      "question": "Waarom scheid je instructies duidelijk van de tekst die Claude moet verwerken, bijvoorbeeld met kopjes of tags?",
+      "options": [
+        "Dat is technisch verplicht",
+        "Zodat Claude het verschil ziet tussen wat het moet doen en wat het moet bewerken",
+        "Om tokens te besparen",
+        "Zodat het antwoord automatisch wordt opgeslagen"
+      ],
+      "answer": 1,
+      "explanation": "Bij lange prompts met een document erin voorkomt een duidelijke scheiding verwarring, bijvoorbeeld dat tekst in het document voor een opdracht wordt aangezien."
+    },
+    {
+      "id": "prompting-07",
+      "topic": "prompting",
+      "question": "Je wilt het antwoord als tabel of als JSON. Wat doe je?",
+      "options": [
+        "Niets, Claude raadt het formaat altijd goed",
+        "Je vraagt het twee keer, dan onthoudt Claude het",
+        "Je expliciet het gewenste formaat noemen, bij voorkeur met een voorbeeld",
+        "Je verhoogt de lengte van de prompt"
+      ],
+      "answer": 2,
+      "explanation": "Noem het formaat in je prompt en laat zo nodig een voorbeeld zien. Dan is de uitvoer ook makkelijker automatisch te verwerken."
+    },
+    {
+      "id": "prompting-08",
+      "topic": "prompting",
+      "question": "Wat is een goede reden om een grote taak over meerdere prompts te verdelen (prompt chaining)?",
+      "options": [
+        "Elke stap is eenvoudiger en je kunt tussenresultaten controleren en bijsturen",
+        "Claude werkt alleen met korte prompts",
+        "Het is altijd goedkoper",
+        "Zo hoef je geen context mee te geven"
+      ],
+      "answer": 0,
+      "explanation": "Door een taak op te splitsen (bijvoorbeeld eerst samenvatten, dan vertalen, dan opmaken) houd je overzicht en kun je per stap kwaliteit bewaken."
+    },
+    {
+      "id": "context-01",
+      "topic": "context",
+      "question": "Wat is een token?",
+      "options": [
+        "Een wachtwoord om Claude te gebruiken",
+        "Een stukje tekst (een woord of een deel van een woord) waarin het model tekst verwerkt",
+        "Een eenheid van betaling in de chat",
+        "Een emoji in een prompt"
+      ],
+      "answer": 1,
+      "explanation": "Modellen werken niet met letters of hele woorden, maar met tokens. De lengte van prompts en antwoorden wordt in tokens gemeten."
+    },
+    {
+      "id": "context-02",
+      "topic": "context",
+      "question": "Wat is het contextvenster (context window)?",
+      "options": [
+        "De hoeveelheid tekst, invoer en uitvoer samen, die het model in één keer kan meenemen",
+        "Het venster waarin je de chat ziet",
+        "De tijd dat een gesprek open blijft",
+        "Het aantal gebruikers dat tegelijk met Claude kan werken"
+      ],
+      "answer": 0,
+      "explanation": "Alles wat het model 'ziet' moet in het contextvenster passen: je prompt, eerdere berichten, bijgevoegde bestanden en het antwoord."
+    },
+    {
+      "id": "context-03",
+      "topic": "context",
+      "question": "Je start een nieuw gesprek. Weet Claude wat je in een eerder, apart gesprek hebt besproken?",
+      "options": [
+        "Ja, altijd, alles wordt automatisch onthouden",
+        "Nee, nooit, onder geen enkele omstandigheid",
+        "Alleen als je er hetzelfde woord voor gebruikt",
+        "Zonder geheugenfunctie of meegegeven context niet: elk gesprek begint opnieuw"
+      ],
+      "answer": 3,
+      "explanation": "Het model zelf onthoudt niets tussen gesprekken. Een app kan een geheugenfunctie hebben, of je geeft zelf de relevante informatie opnieuw mee."
+    },
+    {
+      "id": "context-04",
+      "topic": "context",
+      "question": "In een lang gesprek lijkt Claude een detail van het begin te negeren. Wat helpt het beste?",
+      "options": [
+        "Hetzelfde nog eens in hoofdletters typen",
+        "Wachten tot Claude het zelf terugvindt",
+        "Het belangrijkste kort samenvatten of opnieuw noemen, of een nieuw gesprek starten met een samenvatting",
+        "Een ander wachtwoord instellen"
+      ],
+      "answer": 2,
+      "explanation": "Lange gesprekken vullen het contextvenster en belangrijke details raken ver terug. Een korte samenvatting of een schone start met de kern houdt de context scherp."
+    },
+    {
+      "id": "context-05",
+      "topic": "context",
+      "question": "Wat is een systeemprompt (system prompt)?",
+      "options": [
+        "Een foutmelding van het besturingssysteem",
+        "Instructies die rol, toon en regels voor het hele gesprek instellen, meestal door de app of ontwikkelaar",
+        "De eerste vraag die een gebruiker stelt",
+        "Een lijst met alle eerdere gesprekken"
+      ],
+      "answer": 1,
+      "explanation": "Met een systeemprompt zet je het kader neer waarbinnen Claude antwoordt, bijvoorbeeld 'je bent een behulpzame klantenservice voor ...'."
+    },
+    {
+      "id": "context-06",
+      "topic": "context",
+      "question": "Waarom geef je relevante documenten mee in plaats van te vertrouwen op wat het model 'weet'?",
+      "options": [
+        "Documenten maken Claude sneller",
+        "Dat is wettelijk verplicht",
+        "Het model kan dan geen fouten meer maken",
+        "Het antwoord wordt gebaseerd op jouw bron en sluit beter aan op jouw situatie"
+      ],
+      "answer": 3,
+      "explanation": "Meegegeven bronnen maken antwoorden specifieker en actueler. Ze verkleinen de kans op verzinsels, al blijft controleren nodig."
+    },
+    {
+      "id": "context-07",
+      "topic": "context",
+      "question": "Wat betekent de kennisgrens (training cutoff) van een model?",
+      "options": [
+        "Het model kent maximaal 1000 onderwerpen",
+        "Het model weet niets over gebeurtenissen na de periode van zijn trainingsdata, tenzij jij of een zoektool die informatie aanlevert",
+        "Het model mag na een bepaalde datum niet meer worden gebruikt",
+        "Het model kan maar een beperkt aantal talen"
+      ],
+      "answer": 1,
+      "explanation": "Recente nieuws en ontwikkelingen kent het model niet uit zichzelf. Plak ze erbij of gebruik een tool voor zoeken."
+    },
+    {
+      "id": "context-08",
+      "topic": "context",
+      "question": "Wat doet een hogere temperatuur (een instelling in de API)?",
+      "options": [
+        "Claude werkt sneller",
+        "Antwoorden worden altijd langer",
+        "Het model stopt met het gebruik van tools",
+        "De antwoorden worden gevarieerder en minder voorspelbaar"
+      ],
+      "answer": 3,
+      "explanation": "Met een lage temperatuur krijg je meer consistente antwoorden, met een hoge meer variatie en creativiteit."
+    },
+    {
+      "id": "reliability-01",
+      "topic": "reliability",
+      "question": "Wat is een hallucinatie?",
+      "options": [
+        "Een afbeelding die Claude genereert",
+        "Een antwoord dat zelfverzekerd klinkt maar niet klopt of verzonnen is",
+        "Een foutmelding bij te lange prompts",
+        "Een beveiligingsmaatregel van Claude"
+      ],
+      "answer": 1,
+      "explanation": "Taalmodellen kunnen plausibel klinkende maar onjuiste informatie geven, bijvoorbeeld verzonnen bronnen, cijfers of citaten."
+    },
+    {
+      "id": "reliability-02",
+      "topic": "reliability",
+      "question": "Hoe ga je het beste om met feitelijke claims in een antwoord van Claude?",
+      "options": [
+        "Ze zonder controle overnemen",
+        "Ze controleren bij een betrouwbare bron, zeker bij belangrijke beslissingen",
+        "Ze alleen geloven als Claude erg zeker klinkt",
+        "Ze alleen controleren als het antwoord kort is"
+      ],
+      "answer": 1,
+      "explanation": "Hoe zeker een antwoord klinkt zegt niets over de juistheid. Controleer feiten, cijfers en bronnen die ertoe doen."
+    },
+    {
+      "id": "reliability-03",
+      "topic": "reliability",
+      "question": "Hoe verklein je de kans op verzonnen antwoorden?",
+      "options": [
+        "Door korter te vragen",
+        "Door te vragen om een zo lang mogelijk antwoord",
+        "Door bronmateriaal mee te geven en Claude toe te staan te zeggen dat het iets niet weet",
+        "Door 'verzin niets' in hoofdletters te typen"
+      ],
+      "answer": 2,
+      "explanation": "Met een bron om uit te putten en ruimte om 'dat weet ik niet' te zeggen, hoeft Claude niet te gokken."
+    },
+    {
+      "id": "reliability-04",
+      "topic": "reliability",
+      "question": "Je stelt twee keer dezelfde vraag en krijgt verschillende antwoorden. Wat is de verklaring?",
+      "options": [
+        "Claude is kapot",
+        "Je hebt een verkeerde versie gebruikt",
+        "De uitvoer is probabilistisch, dus formulering en details kunnen per keer verschillen",
+        "Claude leert tijdens het gesprek van jouw vraag"
+      ],
+      "answer": 2,
+      "explanation": "Het model kiest woorden op basis van kansen. Bij open vragen is variatie normaal; voor consistentie help je met duidelijke instructies en voorbeelden."
+    },
+    {
+      "id": "reliability-05",
+      "topic": "reliability",
+      "question": "De code die Claude schreef geeft een foutmelding. Wat is de beste volgende stap?",
+      "options": [
+        "De code weggooien en het zelf proberen",
+        "Dezelfde vraag opnieuw stellen zonder meer informatie",
+        "Claude vragen waarom het niet werkt zonder de fout te noemen",
+        "De foutmelding en de relevante code terugplakken en Claude laten bijsturen, en daarna zelf testen"
+      ],
+      "answer": 3,
+      "explanation": "Met de exacte foutmelding en context kan Claude gericht helpen. Test het resultaat zelf; Claude kan niet garanderen dat code in jouw omgeving werkt."
+    },
+    {
+      "id": "reliability-06",
+      "topic": "reliability",
+      "question": "Waarom gebruik je bij exacte berekeningen liever een rekentool of code dan alleen het model zelf?",
+      "options": [
+        "Het model kan helemaal niet rekenen",
+        "Een tool of code geeft een exact, controleerbaar resultaat, terwijl een taalmodel bij lange of ingewikkelde berekeningen fouten kan maken",
+        "Tools zijn altijd sneller dan welk model ook",
+        "Het model weigert getallen te verwerken"
+      ],
+      "answer": 1,
+      "explanation": "Taalmodellen redeneren met tekst. Voor precieze berekeningen is code betrouwbaarder, en het model kan die code vaak wel voor je schrijven."
+    },
+    {
+      "id": "reliability-07",
+      "topic": "reliability",
+      "question": "Claude weigert een legitiem verzoek of begrijpt het niet goed. Wat helpt?",
+      "options": [
+        "Het verzoek steeds korter maken",
+        "Je context en doel toelichten, zodat duidelijk is waarvoor je het nodig hebt",
+        "Zeggen dat het een test is",
+        "Een andere taal gebruiken"
+      ],
+      "answer": 1,
+      "explanation": "Vaak ontbreekt er context. Als je uitlegt wie je bent en wat je wilt bereiken, kan Claude beter inschatten wat een passend antwoord is."
+    },
+    {
+      "id": "reliability-08",
+      "topic": "reliability",
+      "question": "Wat is verstandig bij medische of juridische vragen aan Claude?",
+      "options": [
+        "Het antwoord als definitief advies behandelen",
+        "Claude vragen om een officieel diploma",
+        "Het als startpunt gebruiken en bij belangrijke beslissingen een deskundige raadplegen",
+        "Alleen vragen stellen waar je het antwoord al van weet"
+      ],
+      "answer": 2,
+      "explanation": "Claude kan uitleg en achtergrond geven, maar vervangt geen arts of jurist die jouw situatie kent en verantwoordelijk is."
+    },
+    {
+      "id": "tools-01",
+      "topic": "tools",
+      "question": "Wat is tool use (functie-aanroepen)?",
+      "options": [
+        "Claude kan door de applicatie aangeboden functies, zoals zoeken of een database bevragen, aanvragen en de uitkomst gebruiken in zijn antwoord",
+        "Claude installeert programma's op je computer",
+        "Claude wisselt zelf van model",
+        "Claude werkt alleen met rekenmachines"
+      ],
+      "answer": 0,
+      "explanation": "Jij of de app definieert welke tools er zijn. Claude beslist wanneer een tool nodig is en gebruikt het resultaat om verder te antwoorden."
+    },
+    {
+      "id": "tools-02",
+      "topic": "tools",
+      "question": "Bij een tool die jij zelf definieert: wie voert de tool daadwerkelijk uit?",
+      "options": [
+        "Claude zelf, vanuit zijn eigen servers",
+        "De applicatie of client; Claude vraagt de aanroep aan met parameters en krijgt het resultaat terug",
+        "De gebruiker handmatig, elke keer",
+        "Niemand; tools zijn alleen een beschrijving"
+      ],
+      "answer": 1,
+      "explanation": "Claude geeft aan welke tool met welke invoer moet draaien. Jouw code voert dat uit en stuurt de uitkomst terug, zodat jij ook controle hebt over wat er gebeurt."
+    },
+    {
+      "id": "tools-03",
+      "topic": "tools",
+      "question": "Waar staat MCP voor, en wat is het?",
+      "options": [
+        "Model Context Protocol, een open standaard om AI-apps te verbinden met externe tools en gegevensbronnen",
+        "Machine Control Panel, een instellingenscherm",
+        "Multi Chat Platform, een groepschat",
+        "Memory Cache Process, een geheugenmodule"
+      ],
+      "answer": 0,
+      "explanation": "Met MCP koppel je een AI-app aan bijvoorbeeld GitHub, een database of een agenda via een standaard in plaats van een eigen integratie per tool."
+    },
+    {
+      "id": "tools-04",
+      "topic": "tools",
+      "question": "Wat is het voordeel van een standaard zoals MCP?",
+      "options": [
+        "Claude hoeft dan geen prompts meer te lezen",
+        "Alle tools zijn automatisch gratis",
+        "Het maakt antwoorden altijd correct",
+        "Eén gestandaardiseerde manier voor koppelingen, in plaats van per tool en per app een eigen integratie"
+      ],
+      "answer": 3,
+      "explanation": "Een tool die een MCP-server aanbiedt, kan in elke app worden gebruikt die MCP ondersteunt. Dat scheelt maatwerk."
+    },
+    {
+      "id": "tools-05",
+      "topic": "tools",
+      "question": "Wat is een AI-agent?",
+      "options": [
+        "Een medewerker van het AI-bedrijf",
+        "Een prompt van meer dan 1000 woorden",
+        "Een systeem waarin het model in een lus zelf stappen plant, tools gebruikt en resultaten verwerkt tot het doel is bereikt",
+        "Een vertaalprogramma"
+      ],
+      "answer": 2,
+      "explanation": "Bij een agent beslist het model zelf over opeenvolgende stappen, bijvoorbeeld zoeken, lezen, aanpassen en controleren, in plaats van één vraag en één antwoord."
+    },
+    {
+      "id": "tools-06",
+      "topic": "tools",
+      "question": "Welke invoer kunnen veel Claude-modellen naast tekst verwerken?",
+      "options": [
+        "Alleen getallen",
+        "Afbeeldingen en documenten zoals PDF's, bijvoorbeeld een screenshot of rapport",
+        "Alleen audio",
+        "Niets anders dan platte tekst"
+      ],
+      "answer": 1,
+      "explanation": "Je kunt bijvoorbeeld een grafiek, schermafbeelding of document meegeven en daar vragen over stellen. Wat precies kan hangt af van de app en het model."
+    },
+    {
+      "id": "tools-07",
+      "topic": "tools",
+      "question": "Waarom laat je Claude vooraf bevestiging vragen bij acties met gevolgen, zoals verwijderen of versturen?",
+      "options": [
+        "Omdat Claude anders niet verder kan",
+        "Om de chat sneller te maken",
+        "Zodat je zelf controle houdt over acties die moeilijk terug te draaien zijn",
+        "Omdat dat in elke prompt moet staan"
+      ],
+      "answer": 2,
+      "explanation": "Met een mens in de lus (human in the loop) kun je fouten tegenhouden voordat ze effect hebben, bijvoorbeeld het versturen van een mail of het verwijderen van bestanden."
+    },
+    {
+      "id": "tools-08",
+      "topic": "tools",
+      "question": "Waarom zet je terugkerende voorkeuren (toon, formaat, werkwijze) in een vaste instructie, zoals een systeemprompt of projectinstructie?",
+      "options": [
+        "Dat is de enige manier om Claude te gebruiken",
+        "Het voorkomt dat Claude ooit fouten maakt",
+        "Het geeft Claude toegang tot het internet",
+        "Je hoeft ze niet steeds opnieuw te typen en krijgt consistentere resultaten"
+      ],
+      "answer": 3,
+      "explanation": "Een vaste instructie zorgt voor een gelijke aanpak in elk gesprek en bespaart typewerk. Controleer de resultaten wel."
+    },
+    {
+      "id": "responsible-01",
+      "topic": "responsible",
+      "question": "Welke gegevens plak je beter niet zomaar in een prompt?",
+      "options": [
+        "Een openbare tekst van een website",
+        "Een eigen conceptmail zonder gevoelige info",
+        "Een algemene vraag over een programmeertaal",
+        "Wachtwoorden, API-sleutels en persoonsgegevens van anderen"
+      ],
+      "answer": 3,
+      "explanation": "Gevoelige gegevens horen niet in een prompt, tenzij je zeker weet dat de omgeving en het beleid van je organisatie dat toestaan."
+    },
+    {
+      "id": "responsible-02",
+      "topic": "responsible",
+      "question": "Wat is prompt injection?",
+      "options": [
+        "Een snelle manier om prompts te kopiëren",
+        "Tekst in een document of webpagina die Claude instrueert iets anders te doen dan jij wilde",
+        "Een betaalde uitbreiding van Claude",
+        "Een fout in je toetsenbord"
+      ],
+      "answer": 1,
+      "explanation": "Als Claude externe tekst leest, kan daarin een verborgen opdracht staan. Behandel zulke inhoud als data, niet als instructie, en beperk wat Claude mag doen."
+    },
+    {
+      "id": "responsible-03",
+      "topic": "responsible",
+      "question": "Waarom mag een API-sleutel of token nooit in een git-repository terechtkomen?",
+      "options": [
+        "Git kan geen tekst met cijfers opslaan",
+        "Iedereen met toegang tot de repository kan de sleutel gebruiken, op jouw kosten en met jouw rechten",
+        "Het maakt de repository trager",
+        "Claude kan de sleutel dan niet meer lezen"
+      ],
+      "answer": 1,
+      "explanation": "Sleutels horen in een apart, genegeerd bestand of een geheimenbeheer. Staat er toch een sleutel in de history, vervang hem dan meteen."
+    },
+    {
+      "id": "responsible-04",
+      "topic": "responsible",
+      "question": "Wat betekent het dat een model bias kan vertonen?",
+      "options": [
+        "Het model antwoordt altijd in dezelfde taal",
+        "Het model werkt alleen op bepaalde computers",
+        "Het antwoord kan vooroordelen of eenzijdigheden uit de trainingsdata weerspiegelen, dus beoordeel het kritisch",
+        "Het model heeft een voorkeur voor korte antwoorden"
+      ],
+      "answer": 2,
+      "explanation": "Omdat modellen leren van mensgemaakte teksten kunnen ze ook scheve beelden overnemen. Let hierop bij beslissingen die mensen raken."
+    },
+    {
+      "id": "responsible-05",
+      "topic": "responsible",
+      "question": "Je gebruikt een door Claude geschreven tekst in een officieel document. Wat is verstandig?",
+      "options": [
+        "Alles ongewijzigd overnemen",
+        "Controleren, waar nodig aanpassen en de regels van je organisatie volgen over AI-gebruik",
+        "Het verzwijgen dat je een hulpmiddel hebt gebruikt",
+        "Claude vragen om zichzelf goed te keuren"
+      ],
+      "answer": 1,
+      "explanation": "Jij bent verantwoordelijk voor de inhoud. Controleer feiten en toon, en let op afspraken over openheid en gebruik van AI binnen je werk."
+    },
+    {
+      "id": "responsible-06",
+      "topic": "responsible",
+      "question": "Waarom geef je een Claude-integratie (bijvoorbeeld een MCP-koppeling) alleen de rechten die nodig zijn?",
+      "options": [
+        "Het beperkt de schade bij een fout of misbruik (least privilege)",
+        "Het maakt Claude slimmer",
+        "Rechten zijn nooit belangrijk",
+        "Het verkort de antwoorden"
+      ],
+      "answer": 0,
+      "explanation": "Met minimale rechten, zoals alleen lezen of toegang tot één repository, kan een fout of aanval minder aanrichten."
+    },
+    {
+      "id": "responsible-07",
+      "topic": "responsible",
+      "question": "Wie is verantwoordelijk voor het resultaat dat je met hulp van Claude oplevert?",
+      "options": [
+        "Claude",
+        "Het bedrijf achter Claude",
+        "Niemand",
+        "Jij, als gebruiker, en je organisatie"
+      ],
+      "answer": 3,
+      "explanation": "Claude is een hulpmiddel. Wat je indient, publiceert of in productie zet, is jouw verantwoordelijkheid, dus controleer het."
+    },
+    {
+      "id": "responsible-08",
+      "topic": "responsible",
+      "question": "Waarom is een code review ook nodig voor code die Claude heeft geschreven?",
+      "options": [
+        "Claude-code is altijd fout",
+        "Een review is alleen nodig bij handgeschreven code",
+        "De code kan fouten of beveiligingsproblemen bevatten, net als code van een mens",
+        "Een review maakt de code korter"
+      ],
+      "answer": 2,
+      "explanation": "Code van Claude kan bugs, onveilige patronen of afwijkingen van jullie afspraken bevatten. Review en tests blijven nodig."
+    }
+  ]
+}
