@@ -1,6 +1,6 @@
 /*
- * Gebruikersinterface voor spec 001 (quiz-kern). Alles gebeurt in het geheugen:
- * er wordt niets opgeslagen (NFR-003) en herladen begint opnieuw (EC-5).
+ * Gebruikersinterface (specs 001-004). De quiz zelf draait in het geheugen; alleen de scores per
+ * onderwerp en niveau en het gekozen niveau worden in deze browser bewaard (localStorage, spec 004).
  */
 (function () {
   'use strict';
@@ -20,6 +20,25 @@
     mix: 'Tien vragen: vijf makkelijke en vijf moeilijke door elkaar.'
   };
   var LEVEL_ICONS = { easy: '🌱', hard: '🔥', mix: '🎲' };
+
+  // Bewaren in deze browser (spec 004). Mislukt het (privémodus, uitgeschakeld), dan werkt de quiz
+  // gewoon door en wordt dat gemeld.
+  var STORAGE_KEY = 'claude-quiz-state-v1';
+  var storageOk = true;      // false zodra lezen of schrijven mislukt
+  var restoredNotice = 0;    // aantal teruggezette resultaten, eenmalig gemeld
+  var confirmClear = false;  // wachten op bevestiging voor "Resultaten wissen"
+
+  function readStorage() {
+    try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { storageOk = false; return null; }
+  }
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, Quiz.serializeState({ level: level, results: results }));
+    } catch (e) { storageOk = false; }
+  }
+  function clearState() {
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { storageOk = false; }
+  }
 
   // Alleen sier: pictogrammen per onderwerp. Ze staan niet in het vragenbestand en zijn voor
   // schermlezers verborgen; de naam van het onderwerp staat altijd ook als tekst.
@@ -90,7 +109,7 @@
           type: 'button',
           class: 'level-btn level-' + l + (active ? ' is-active' : ''),
           'aria-pressed': active ? 'true' : 'false',
-          onclick: function () { level = l; showTopics(true); }
+          onclick: function () { level = l; saveState(); showTopics(true); }
         };
         if (focusLevel && active) props['data-autofocus'] = '';
         return el('button', props, [
@@ -113,6 +132,22 @@
 
     // Voortgang per onderwerp op dit niveau; het zwakste onderwerp wordt binnen het niveau bepaald.
     var units = Quiz.unitsFor(data.topics, level);
+    if (restoredNotice > 0) { // eenmalige melding na het terugzetten
+      nodes.push(el('p', {
+        class: 'notice saved',
+        role: 'status',
+        text: 'Je resultaten van eerdere sessies zijn teruggezet (' + restoredNotice + ').'
+      }));
+      restoredNotice = 0;
+    }
+    if (!storageOk) {
+      nodes.push(el('p', {
+        class: 'notice',
+        role: 'status',
+        text: 'Je resultaten kunnen in deze browser niet worden bewaard; ze zijn weg zodra je de pagina sluit.'
+      }));
+    }
+
     var progressById = {};
     Quiz.buildProgress(units, results).forEach(function (p) { progressById[p.topicId] = p; });
 
@@ -147,7 +182,34 @@
       list.appendChild(el('li', {}, [button]));
     });
     nodes.push(list);
+
+    // Bewaarde resultaten kunnen worden gewist; eerst vragen we om bevestiging.
+    if (Object.keys(results).length > 0) {
+      if (confirmClear) {
+        nodes.push(el('div', { class: 'clear-box', role: 'group', 'aria-label': 'Resultaten wissen' }, [
+          el('p', { text: 'Alle bewaarde resultaten wissen? Dit kan niet ongedaan worden gemaakt.' }),
+          el('div', { class: 'actions' }, [
+            el('button', { type: 'button', class: 'danger', 'data-autofocus': '', text: 'Ja, wis alles', onclick: clearAll }),
+            el('button', { type: 'button', class: 'secondary', text: 'Annuleren', onclick: function () { confirmClear = false; showTopics(); } })
+          ])
+        ]));
+      } else {
+        nodes.push(el('div', { class: 'actions' }, [
+          el('button', { type: 'button', class: 'secondary', text: 'Resultaten wissen', onclick: function () { confirmClear = true; showTopics(); } })
+        ]));
+      }
+    }
+    if (storageOk) {
+      nodes.push(el('p', { class: 'hint small', text: 'Je resultaten worden bewaard in deze browser, op dit apparaat.' }));
+    }
     render(nodes);
+  }
+
+  function clearAll() {
+    results = {};
+    confirmClear = false;
+    clearState();
+    showTopics();
   }
 
   // --- Quiz starten (FR-002) -------------------------------------------------
@@ -276,7 +338,10 @@
   // Een afgebroken ronde telt nergens mee (FR-006, EC-8).
   function recordResult() {
     var result = Quiz.getResult(round);
-    if (result) results[Quiz.unitId(round.topicId, round.level)] = result;
+    if (result) {
+      results[Quiz.unitId(round.topicId, round.level)] = result;
+      saveState();
+    }
   }
 
   // FR-013 (spec 001): terug naar de onderwerpkeuze, een onvoltooide ronde wordt afgebroken.
@@ -369,6 +434,10 @@
       })
       .then(function (raw) {
         data = Quiz.loadData(raw);
+        var saved = Quiz.restoreState(readStorage(), data.topics);
+        results = saved.results;
+        restoredNotice = saved.restoredCount;
+        if (saved.level) level = saved.level;
         showTopics();
       })
       .catch(function (err) {

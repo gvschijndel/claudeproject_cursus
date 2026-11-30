@@ -43,7 +43,7 @@ De cursist kiest een niveau: Makkelijk, Moeilijk of Mix. Daarna kiest hij een on
 - Het niveau automatisch bepalen of aanpassen aan de prestaties van de cursist (adaptief).
 - Een mix over meerdere onderwerpen (story 004). De mix in dit spec gaat over makkelijke en moeilijke vragen binnen één onderwerp.
 - Niveaus aanmaken, hernoemen of vragen verplaatsen door de cursist; de indeling zit in het vragenbestand.
-- Opslag van niveau of resultaten tussen sessies (zie spec 001).
+- Opslag buiten de browser; het bewaren van niveau en scores in de browser staat in [spec 004](004-resultaten-bewaren.md).
 
 ## 2. User Stories
 
@@ -236,7 +236,7 @@ Geen nieuwe waardeobjecten.
 | EC-2 | Bij Mix heeft een kant minder dan 5 vragen                                  | Aangevuld vanaf de andere kant tot maximaal 10 (zie SC-006).                                                    |
 | EC-3 | Een vraag heeft geen of een ongeldig niveau                                 | De vraag wordt overgeslagen en gemeld (zie NFR-003).                                                            |
 | EC-4 | De cursist doet hetzelfde onderwerp op meerdere niveaus in één sessie        | De resultaten zijn onafhankelijk van elkaar (zie SC-008).                                                       |
-| EC-5 | De cursist herlaadt de pagina of sluit het tabblad                          | Alle resultaten zijn weg en het niveau staat weer op Makkelijk; niets wordt bewaard.                            |
+| EC-5 | De cursist herlaadt de pagina of sluit het tabblad                          | Bewaarde scores en het laatst gekozen niveau worden teruggezet (zie [spec 004](004-resultaten-bewaren.md)); een lopende quiz gaat verloren.                            |
 | EC-6 | Alle onderwerpen op een niveau hebben dezelfde score                        | Geen zwakste onderwerp (zie spec 002, EC-5).                                                                    |
 
 ## 8. Success Criteria
@@ -259,7 +259,7 @@ Geen nieuwe waardeobjecten.
 ### 9.2 Constraints
 
 - Een quiz heeft maximaal 10 vragen, zodat 10 goed gelijk is aan 100%.
-- Er is geen opslag en er zijn geen accounts.
+- Er zijn geen accounts. Alleen scores en het gekozen niveau worden lokaal in de browser bewaard (zie [spec 004](004-resultaten-bewaren.md)).
 - De app is een webapp die in de browser draait.
 
 ### 9.3 Architecture References

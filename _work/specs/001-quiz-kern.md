@@ -38,7 +38,7 @@ De cursist kan een korte quiz afronden. Hij kiest een onderwerp, beantwoordt mee
 
 ### 1.3 Non-Goals
 
-- Accounts, inloggen of opslag van resultaten tussen sessies.
+- Accounts of inloggen. Het bewaren van scores tussen sessies is toegevoegd in [spec 004](004-resultaten-bewaren.md).
 - Vragen aanmaken, bewerken of beheren door de cursist; de vragen komen kant-en-klaar mee.
 - Eindscore, voortgang per onderwerp, mix-quiz, streak en opnieuw oefenen van foute vragen. Deze horen bij de stories 004–008 en dus bij een ander spec.
 
@@ -285,7 +285,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | NFR-001 | Performance      | In een gangbare, actuele browser is de feedback na het kiezen van een antwoord binnen 200 ms zichtbaar; het starten van een quiz en het tonen van de volgende vraag duren niet langer dan 1 s. |
 | NFR-002 | Reliability      | Bij het laden worden alle vragen gecontroleerd op de domeinregels (4 opties, precies 1 juist, niet-lege uitleg); ongeldige vragen worden niet getoond.            |
-| NFR-003 | Privacy          | Het systeem verzamelt en bewaart geen persoonsgegevens en slaat geen antwoorden op buiten de lopende sessie.                                                      |
+| NFR-003 | Privacy          | Het systeem verzamelt geen persoonsgegevens en bewaart geen vragen of antwoorden; alleen scores per onderwerp en niveau worden lokaal in de browser bewaard (zie [spec 004](004-resultaten-bewaren.md)).                                                      |
 | NFR-004 | Accessibility    | De webapp is volledig met het toetsenbord te bedienen, tekst heeft een kleurcontrast van minimaal 4,5:1, en goed/fout wordt niet alleen met kleur getoond maar ook met tekst. |
 | NFR-005 | Scalability      | Het systeem werkt zonder merkbare vertraging met ten minste 200 vragen, zodat het vragenbestand kan groeien.                                                      |
 
@@ -297,7 +297,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | EC-2 | Een vraag is ongeldig (niet 4 opties, geen of meerdere juiste antwoorden, geen uitleg) | Die vraag wordt niet getoond en dat wordt gemeld; de ronde bevat de overige geldige vragen.                    |
 | EC-3 | Een onderwerp heeft geen geldige vragen                                                | Het onderwerp is niet te starten en toont een melding dat er geen vragen zijn.                                 |
 | EC-4 | De cursist klikt snel meerdere keren op opties                                         | Alleen de eerste keuze telt; latere klikken veranderen niets (zie FR-005).                                     |
-| EC-5 | De cursist herlaadt de pagina of sluit het tabblad midden in een quiz                                 | De ronde gaat verloren, omdat er niets wordt opgeslagen; de cursist begint opnieuw bij de onderwerpkeuze.      |
+| EC-5 | De cursist herlaadt de pagina of sluit het tabblad midden in een quiz                                 | De lopende ronde gaat verloren, want een ronde zelf wordt niet bewaard; reeds bewaarde scores blijven bestaan (zie [spec 004](004-resultaten-bewaren.md)); de cursist begint opnieuw bij de onderwerpkeuze.      |
 | EC-6 | De cursist wil midden in een quiz stoppen                                              | De cursist kan terug naar de onderwerpkeuze; de lopende ronde wordt afgebroken en niet opgeslagen (zie FR-013).|
 | EC-7 | Een vraag of antwoordoptie bevat lange tekst                                           | De tekst wordt volledig getoond, niet afgekapt, en blijft leesbaar.                                            |
 
@@ -321,7 +321,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 ### 9.2 Constraints
 
 - De vragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan.
-- Er is geen opslag en er zijn geen accounts.
+- Er zijn geen accounts. Alleen scores worden lokaal in de browser bewaard (zie [spec 004](004-resultaten-bewaren.md)).
 - De quizinhoud is in het Nederlands.
 - De app is een webapp die in de browser draait.
 

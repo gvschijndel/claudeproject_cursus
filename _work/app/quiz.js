@@ -279,8 +279,65 @@
     });
   }
 
+  // --- Resultaten bewaren (spec 004) -------------------------------------------------
+  // Alleen de score per eenheid (onderwerp + niveau) en het gekozen niveau worden bewaard,
+  // geen vraagteksten of antwoorden. Het bewaren zelf (localStorage) doet de interface.
+  var STORAGE_VERSION = 1;
+
+  // Zet de te bewaren gegevens om naar tekst.
+  function serializeState(state) {
+    var results = {};
+    Object.keys((state && state.results) || {}).forEach(function (id) {
+      var r = state.results[id];
+      results[id] = { topicId: r.topicId, level: r.level, correctCount: r.correctCount, totalCount: r.totalCount };
+    });
+    return JSON.stringify({ version: STORAGE_VERSION, level: state ? state.level : null, results: results });
+  }
+
+  // Leest bewaarde tekst terug. Niets dat niet klopt wordt overgenomen: kapotte of vreemde
+  // gegevens, onbekende onderwerpen en onmogelijke scores worden genegeerd, zonder foutmelding.
+  // Percentage en beoordeling worden opnieuw berekend uit de score.
+  function restoreState(text, topics) {
+    var out = { level: null, results: {}, restoredCount: 0, ignoredCount: 0 };
+    if (typeof text !== 'string' || text === '') return out;
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { return out; }
+    if (!raw || typeof raw !== 'object' || raw.version !== STORAGE_VERSION) return out;
+    if (LEVELS.indexOf(raw.level) !== -1) out.level = raw.level;
+    if (!raw.results || typeof raw.results !== 'object' || Array.isArray(raw.results)) return out;
+
+    var topicIds = (topics || []).map(function (t) { return t.id; });
+    Object.keys(raw.results).forEach(function (id) {
+      var r = raw.results[id];
+      var valid = r && typeof r === 'object' &&
+        topicIds.indexOf(r.topicId) !== -1 &&
+        LEVELS.indexOf(r.level) !== -1 &&
+        id === unitId(r.topicId, r.level) &&
+        Number.isInteger(r.correctCount) && Number.isInteger(r.totalCount) &&
+        r.totalCount > 0 && r.totalCount <= MAX_QUESTIONS &&
+        r.correctCount >= 0 && r.correctCount <= r.totalCount;
+      if (!valid) { out.ignoredCount += 1; return; }
+      var exact = (r.correctCount / r.totalCount) * 100;
+      out.results[id] = {
+        topicId: r.topicId,
+        level: r.level,
+        correctCount: r.correctCount,
+        totalCount: r.totalCount,
+        percentage: Math.round(exact),
+        rating: ratingFor(exact),
+        wrong: [],
+        correct: []
+      };
+      out.restoredCount += 1;
+    });
+    return out;
+  }
+
   return {
     OPTION_COUNT: OPTION_COUNT,
+    STORAGE_VERSION: STORAGE_VERSION,
+    serializeState: serializeState,
+    restoreState: restoreState,
     LEVELS: LEVELS,
     DIFFICULTIES: DIFFICULTIES,
     MAX_QUESTIONS: MAX_QUESTIONS,
