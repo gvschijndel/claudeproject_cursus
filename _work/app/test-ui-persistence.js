@@ -248,3 +248,13 @@ test('mislukt het wissen terwijl gegevens van een andere versie blokkeren, dan b
   assert.equal(storage.getItem(KEY), foreign, 'de opslag is ongewijzigd');
   assert.ok(byText('Resultaten wissen'), 'de cursist kan het opnieuw proberen');
 });
+
+test('bij "Resultaten wissen" krijgt de bevestiging de focus, niet de kop bovenaan (gevonden met Playwright)', async () => {
+  const storage = new FakeStorage();
+  await startSession(storage);
+  playTopic(0);
+  byText('Resultaten wissen').click();
+  assert.equal(global.__focused.textContent.trim(), 'Ja, wis alles');
+  byText('Annuleren').click();
+  assert.match(global.__focused.textContent, /Kies een niveau en een onderwerp/, 'na annuleren staat de focus weer op de kop');
+});

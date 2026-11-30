@@ -111,8 +111,9 @@
   // focusLevel: na het wisselen van niveau blijft de focus op de niveauknop staan.
   function showTopics(focusLevel) {
     round = null;
-    var nodes = [el('h2', { text: 'Kies een niveau en een onderwerp', tabindex: '-1', 'data-autofocus': focusLevel ? null : '' })];
-    if (focusLevel) nodes[0].removeAttribute('data-autofocus');
+    var nodes = [el('h2', { text: 'Kies een niveau en een onderwerp', tabindex: '-1', 'data-autofocus': '' })];
+    // De focus blijft op de niveauknop na het wisselen, en gaat naar de bevestiging bij "Resultaten wissen".
+    if (focusLevel || confirmClear) nodes[0].removeAttribute('data-autofocus');
 
     // Keuze tussen makkelijk en moeilijk
     var switcher = el('div', { class: 'level-switch', role: 'group', 'aria-label': 'Kies het niveau' },
@@ -132,7 +133,7 @@
       })
     );
     nodes.push(switcher);
-    nodes.push(el('p', { class: 'hint level-hint', text: LEVEL_LABELS[level] + ': ' + LEVEL_HINTS[level] }));
+    nodes.push(el('p', { class: 'hint level-hint', text: LEVEL_HINTS[level] }));
 
     if (data.skipped.length > 0) { // EC-2: ongeldige vragen worden gemeld
       nodes.push(el('p', {

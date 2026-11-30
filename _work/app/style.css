@@ -69,7 +69,7 @@ main {
   box-shadow: 0 24px 60px rgba(17, 12, 60, 0.35);
   overflow-wrap: anywhere; /* lange tekst blijft zichtbaar (EC-7) */
 }
-main:focus { outline: none; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
 
 h2 { margin: 0 0 0.75rem; font-size: 1.5rem; font-weight: 800; color: var(--ink); }
 h3 { margin: 1.5rem 0 0.5rem; font-size: 1.15rem; }
