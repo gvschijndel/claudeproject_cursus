@@ -466,3 +466,11 @@ main { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0
 @media (max-width: 34rem) {
   .level-btn { flex-direction: column; gap: 0.2rem; font-size: 0.95rem; }
 }
+
+/* --- Resultaten bewaren (spec 004) ----------------------------------------- */
+.hint.small { font-size: 0.9rem; margin: 1rem 0 0; }
+.notice.saved { background: var(--good-bg); border-color: var(--good-line); color: var(--good); }
+.clear-box { margin-top: 1rem; padding: 1rem; background: var(--bad-bg); border: 2px solid var(--bad-line); border-radius: 0.9rem; color: var(--bad); }
+.clear-box p { margin: 0 0 0.5rem; font-weight: 700; }
+.danger { color: #ffffff; font-weight: 700; text-align: center; background: var(--bad-line); border-color: var(--bad-line); }
+.danger:hover:not(:disabled) { background: #991b1b; border-color: #991b1b; }

@@ -19,27 +19,27 @@ The app is a static web app (vanilla JavaScript, no dependencies, no build) in `
 
 | Path | Content |
 | ---- | ------- |
-| `_work/product/story-map.md` | Numbered user story map (stories 001-009). Has a `Spec` column linking each story to its spec, or "nog geen spec". The skills do not maintain that column: update it when you create or change a spec. |
-| `_work/specs/` | Feature specs `NNN-<slug>.md`. 001 `quiz-kern` (stories 001-003), 002 `eindscore-en-voortgang` (stories 006-007), 003 `niveaus` (story 009: choose easy, hard or mix; status In Review until the user has seen the new screens in a browser). Spec numbers are independent of story numbers; user story IDs in a spec are the story map numbers (`US-006`). |
+| `_work/product/story-map.md` | Numbered user story map (stories 001-010). Has a `Spec` column linking each story to its spec, or "nog geen spec". The skills do not maintain that column: update it when you create or change a spec. |
+| `_work/specs/` | Feature specs `NNN-<slug>.md`. 001 `quiz-kern` (stories 001-003), 002 `eindscore-en-voortgang` (stories 006-007), 003 `niveaus` (story 009: choose easy, hard or mix; status In Review until the user has seen the new screens in a browser), 004 `resultaten-bewaren` (story 010: save results in the browser and restore them in a new session; status In Review). Spec numbers are independent of story numbers; user story IDs in a spec are the story map numbers (`US-006`). |
 | `_work/questions/claude-questions.json` | Quiz data: 5 topics × 20 questions (10 `easy` + 10 `hard`, 100 in total; each question has a `difficulty`). The app loads it with `fetch`. 50 of the questions and the easy/hard classification were written by an AI agent and are not reviewed. |
-| `_work/app/` | The quiz web app. `quiz.js` = pure logic (no DOM, no storage), `app.js` = UI, `index.html`, `style.css`, tests `test.js`, `test-spec002.js`, `test-levels.js` and `test-ui.js`. A quiz has at most 10 questions on a chosen level (Makkelijk = 10 easy, Moeilijk = 10 hard, Mix = 5 easy + 5 hard); progress and results are kept per topic and level. |
+| `_work/app/` | The quiz web app. `quiz.js` = pure logic (no DOM, no storage), `app.js` = UI, `index.html`, `style.css`, tests `test.js`, `test-spec002.js`, `test-levels.js`, `test-persistence.js`, `test-ui.js` and `test-ui-persistence.js` (plus the helper `fake-dom.js`). A quiz has at most 10 questions on a chosen level (Makkelijk = 10 easy, Moeilijk = 10 hard, Mix = 5 easy + 5 hard); progress and results are kept per topic and level. |
 | `_work/starter-pack/docs/architecture/` | The arc42 docs (sections 00-12), filled in by `/update-arc42` to reflect the code. |
 | `_work/wiki/` | Clone of the GitHub wiki repo (git-ignored). |
 
 ### Running and testing the app
 
-- Tests: `node --test _work/app` (51 tests: logic, plus a UI smoke test in `test-ui.js` against a fake DOM; there are no real browser tests, so the look and animations are not tested).
+- Tests: `node --test _work/app` (85 tests: logic, plus UI tests in `test-ui.js` and `test-ui-persistence.js` against a fake DOM and a fake localStorage; there are no real browser tests, so the look, animations and real browser storage are not tested).
 - Run: serve `_work` over HTTP, for example `python -m http.server 8000 --directory _work`, then open `http://localhost:8000/app/`. Opening `index.html` via `file://` does not work because the app fetches `../questions/claude-questions.json`. Starting the server may be blocked by the permission settings; the user can start it.
-- Nothing is persisted: no localStorage, cookies or server. State lives in memory and is lost on reload.
+- Persistence: only the scores per topic and level (the latest completed quiz) and the chosen level are saved, in the browser's `localStorage` under the key `claude-quiz-state-v1` (spec 004, ADR-017). No questions, answers or personal data, no cookies, no server, no accounts. The data is per browser and per device, and the user can erase it with the "Resultaten wissen" button. A running quiz is never saved.
 
 ## Integrations (GitHub)
 
 - Via the `github` MCP server (`.mcp.json`; token in git-ignored `.claude/settings.local.json`), authenticated as `gvschijndel`. Pass `owner: gvschijndel`, `repo: claudeproject_cursus` to the tools.
-- Issue tracker (project key / board): `gvschijndel/claudeproject_cursus` (GitHub Issues of the repo). There is one issue per user story that has a spec (#2-#6 for US-001 to US-003, US-006, US-007; #7 for US-009; #1 was a test issue). Check the tracker for the current open/closed state.
+- Issue tracker (project key / board): `gvschijndel/claudeproject_cursus` (GitHub Issues of the repo). There is one issue per user story that has a spec (#2-#6 for US-001 to US-003, US-006, US-007; #7 for US-009, #8 for US-010; #1 was a test issue). Check the tracker for the current open/closed state.
 - Wiki (space key / wiki name): `gvschijndel/claudeproject_cursus` (the repo's Wiki tab).
 - Wiki URL: `https://github.com/gvschijndel/claudeproject_cursus/wiki`
 - The wiki is a separate git repo (`https://github.com/gvschijndel/claudeproject_cursus.wiki.git`, branch `master`). The `github` MCP server has no wiki tools, so edit pages via git in `_work/wiki/` (excluded in `.git/info/exclude`). The wiki git identity is not configured; earlier wiki commits used `gjvs` with `-c user.name/user.email` per commit.
-- Wiki pages: `Home`, `_Sidebar` (navigation, specs nested under the story map), `User-Story-Map-Claude-Quiz`, `Spec-001-Quiz-kern`, `Spec-002-Eindscore-en-voortgang`, `Spec-003-Niveaus`, and a test page `Dummy-pagina`. The story map and spec pages are copies of the files in `_work/`, with relative links rewritten (repo files to GitHub URLs, specs to wiki pages). They do not update themselves: republish after changing the source files.
+- Wiki pages: `Home`, `_Sidebar` (navigation, specs nested under the story map), `User-Story-Map-Claude-Quiz`, `Spec-001-Quiz-kern`, `Spec-002-Eindscore-en-voortgang`, `Spec-003-Niveaus`, `Spec-004-Resultaten-bewaren`, and a test page `Dummy-pagina`. The story map and spec pages are copies of the files in `_work/`, with relative links rewritten (repo files to GitHub URLs, specs to wiki pages). They do not update themselves: republish after changing the source files.
 - Repositories (organization / project): `gvschijndel` (personal account, no organization).
 
 ## Skills

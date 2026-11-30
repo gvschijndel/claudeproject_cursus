@@ -1,6 +1,6 @@
 # 9. Architecture Decisions
 
-Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in de bronnen staat; anders "Nog niet bepaald" (de specs en code leggen geen datum vast). Alle beslissingen hebben status Geaccepteerd (ze zijn geïmplementeerd).
+Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in de bronnen staat; anders "Nog niet bepaald" (de specs en code leggen geen datum vast). Alle beslissingen zijn geïmplementeerd; ADR-004 is vervangen door ADR-017 en blijft als historische beslissing staan.
 
 ## Decision Log
 
@@ -9,7 +9,7 @@ Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in 
 | ADR-001 | Webapp in de browser (geen terminalapp)                             | Geaccepteerd | 2026-11-30       |
 | ADR-002 | Vanilla JavaScript/HTML/CSS, geen dependencies, geen build          | Geaccepteerd | Nog niet bepaald |
 | ADR-003 | Pure logica (`quiz.js`) gescheiden van UI (`app.js`)                | Geaccepteerd | Nog niet bepaald |
-| ADR-004 | Geen persistentie; resultaten en voortgang afgeleid uit antwoorden  | Geaccepteerd | Nog niet bepaald |
+| ADR-004 | Geen persistentie; resultaten en voortgang afgeleid uit antwoorden  | Vervangen door ADR-017 | Nog niet bepaald |
 | ADR-005 | Vragen als apart JSON-bestand, geladen met `fetch`                  | Geaccepteerd | Nog niet bepaald |
 | ADR-006 | Maximaal 10 vragen per quiz                                         | Geaccepteerd | Nog niet bepaald |
 | ADR-007 | Juist Answer als vlag `isCorrect` per optie                         | Geaccepteerd | Nog niet bepaald |
@@ -22,6 +22,7 @@ Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in 
 | ADR-014 | Niveaus makkelijk, moeilijk en mix                                  | Geaccepteerd | 2026-11-30       |
 | ADR-015 | Voortgang per onderwerp en niveau (eenheid)                         | Geaccepteerd | 2026-11-30       |
 | ADR-016 | Sier-animaties alleen zonder verminderde beweging                   | Geaccepteerd | 2026-11-30       |
+| ADR-017 | Resultaten bewaren in de browser (localStorage)                     | Geaccepteerd | 2026-11-30       |
 
 ## ADR-001: Webapp in de browser
 
@@ -43,6 +44,7 @@ Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in 
 
 ## ADR-004: Geen persistentie
 
+- **Status**: Vervangen door [ADR-017](#adr-017-resultaten-bewaren-in-de-browser-localstorage). De eis om niets te bewaren (spec 001 en 002, NFR-003) is vervangen door [spec 004](../../../specs/004-resultaten-bewaren.md). Hieronder staat de oorspronkelijke beslissing.
 - **Context**: Niet-doel in spec 001 en 002; NFR-003 (privacy) in beide specs.
 - **Beslissing**: Niets wordt bewaard buiten de lopende sessie. Score en voortgang worden afgeleid uit de gegeven Answers, niet apart opgeslagen.
 - **Gevolgen**: Bij sluiten of herladen van de app is alle voortgang weg. Er worden geen persoonsgegevens verzameld.
@@ -75,7 +77,7 @@ Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in 
 
 - **Context**: Spec 002, FR-010: een Topic kan in dezelfde sessie opnieuw gedaan worden.
 - **Beslissing**: Per Topic telt alleen de laatst afgeronde QuizRound voor de voortgang.
-- **Gevolgen**: Een slechtere herkansing vervangt een betere eerdere Score.
+- **Gevolgen**: Een slechtere herkansing vervangt een betere eerdere Score. Dit geldt ook voor de bewaarde score (ADR-017, spec 004 FR-004).
 
 ## ADR-010: Zwakste Topic alleen bij voldoende vergelijkingsbasis
 
@@ -110,7 +112,7 @@ Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in 
 ## ADR-015: Voortgang per onderwerp en niveau (eenheid)
 
 - **Context**: Spec 002 hield voortgang per onderwerp bij; met niveaus (ADR-014) is dat te grof.
-- **Beslissing**: Een eenheid is onderwerp + niveau (id bijvoorbeeld `prompting:easy`, `unitId` in `app/quiz.js`). Het resultaat van de laatst afgeronde ronde wordt per eenheid in het geheugen bewaard (`results` in `app/app.js`). Het zwakste onderwerp wordt binnen één niveau bepaald, anders is Moeilijk altijd het zwakst.
+- **Beslissing**: Een eenheid is onderwerp + niveau (id bijvoorbeeld `prompting:easy`, `unitId` in `app/quiz.js`). Het resultaat van de laatst afgeronde ronde wordt per eenheid in het geheugen bewaard (`results` in `app/app.js`) en daarnaast in de browser bewaard (ADR-017). Het zwakste onderwerp wordt binnen één niveau bepaald, anders is Moeilijk altijd het zwakst.
 - **Gevolgen**: Een resultaat op het ene niveau telt niet voor een ander niveau. `buildProgress` werkt op eenheden. ADR-009 en ADR-010 gelden nu per eenheid.
 
 ## ADR-016: Sier-animaties alleen zonder verminderde beweging
@@ -118,3 +120,15 @@ Alle ADR's staan inline in dit bestand. De datum is alleen ingevuld waar die in 
 - **Context**: Een fancier uiterlijk met animaties en confetti (commit "Quiz: new look and feel").
 - **Beslissing**: Bewegende elementen staan alleen aan bij `prefers-reduced-motion: no-preference` (`app/style.css`). De confetti wordt in `app/app.js` alleen gestart als dat zo is. Sier-elementen zijn `aria-hidden`; goed/fout/niveau blijven ook als tekst zichtbaar.
 - **Gevolgen**: Gebruikers met verminderde beweging krijgen dezelfde informatie zonder beweging.
+
+## ADR-017: Resultaten bewaren in de browser (localStorage)
+
+- **Context**: De cursist verliest bij sluiten alle resultaten en wil verder waar hij gebleven was ([spec 004](../../../specs/004-resultaten-bewaren.md), story 010). Besloten in het gesprek op 2026-11-30; gekozen optie: in de browser. Andere opties waren een exportbestand of een server met accounts; die zijn niet gekozen (meer werk en een backend). Vervangt ADR-004.
+- **Beslissing**: Bewaar alleen het gekozen niveau en per eenheid (onderwerp + niveau) de laatst afgeronde score (aantal goed en totaal), onder de sleutel `claude-quiz-state-v1`, formaat-versie 1. Geen vragen, antwoorden of persoonsgegevens. Percentage en beoordeling worden bij het terugzetten opnieuw berekend. Bij het terugzetten wordt alles gevalideerd en onbruikbaar materiaal genegeerd (`serializeState`, `restoreState`, `mergeState` en `hasOtherVersion` in `app/quiz.js`). `app/app.js` doet het lezen en schrijven: opslaan na elke afgeronde quiz en bij een niveauwissel, waarbij wordt samengevoegd met wat al bewaard is (alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score en gegevens van een andere versie worden niet overschreven); wissen met bevestiging. Lees- en schrijffouten worden afgevangen en gemeld.
+- **Gevolgen**:
+  - Alleen op dit apparaat en in deze browser; geen synchronisatie. De gegevens zijn weg als browsergegevens worden gewist.
+  - Bij twee tabbladen blijven de resultaten van beide behouden (samenvoegen per eenheid); rondt men dezelfde eenheid in beide af, dan wint de laatste. Besloten naar aanleiding van de code review van PR #9; open vraag 2 in spec 004 is daarmee gesloten.
+  - Mislukt het wissen, dan blijven de resultaten zichtbaar en meldt de app dat; bewaarde gegevens van een andere versie blijven ongemoeid en de cursist krijgt een melding.
+  - De privacyregel uit spec 001 en 002 (NFR-003) is aangepast naar "alleen scores lokaal".
+  - `quiz.js` blijft vrij van opslag (ADR-003); de tests gebruiken een nagebootste opslag (`app/test-persistence.js`, `app/test-ui-persistence.js`), geen echte browser.
+  - Nog niet in een echte browser uitgeprobeerd (open vraag 1 in spec 004).

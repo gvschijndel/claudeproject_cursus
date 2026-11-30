@@ -7,25 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-class El {
-  constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.className = ''; this._text = ''; this.disabled = false; }
-  setAttribute(k, v) { this.attrs[k] = String(v); }
-  removeAttribute(k) { delete this.attrs[k]; }
-  hasAttribute(k) { return k in this.attrs; }
-  appendChild(c) { this.children.push(c); return c; }
-  removeChild(c) { this.children = this.children.filter(x => x !== c); }
-  replaceChildren(...n) { this.children = n; }
-  addEventListener(t, f) { this.listeners[t] = f; }
-  focus() { global.__focused = this; }
-  set textContent(v) { this._text = v; this.children = []; }
-  get textContent() { return this._text + this.children.map(c => c.textContent).join(''); }
-  all(pred, out = []) { if (pred(this)) out.push(this); this.children.forEach(c => c.all(pred, out)); return out; }
-  querySelector(sel) {
-    const m = /^\[([\w-]+)\]$/.exec(sel);
-    return this.all(n => m && n !== this && n.hasAttribute(m[1]))[0] || null;
-  }
-  click() { assert.ok(!this.disabled, 'klik op een uitgeschakelde knop'); this.listeners.click && this.listeners.click({}); }
-}
+const { El } = require('./fake-dom.js');
 
 const app = new El('main');
 global.document = { getElementById: () => app, createElement: t => new El(t), body: new El('body') };

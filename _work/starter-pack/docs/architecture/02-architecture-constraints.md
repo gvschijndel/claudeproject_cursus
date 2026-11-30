@@ -6,11 +6,12 @@
 | ---------- | ----------- |
 | Webapp in de browser | Platform besloten op 2026-11-30 (zie [001-quiz-kern](../../../specs/001-quiz-kern.md)). Geen native of mobiele app. |
 | Vanilla JavaScript, geen dependencies | Geen `package.json`, geen build, geen framework. Code staat in `_work/app/` (`index.html`, `style.css`, `quiz.js`, `app.js`). |
-| Geen persistentie | Geen localStorage, cookies of server. QuizRound en Score leven alleen in het geheugen en zijn weg bij herladen. Resultaten worden afgeleid, niet opgeslagen. |
+| Alleen lokale persistentie | Alleen scores per Topic en niveau (laatst afgeronde) en het gekozen niveau worden bewaard, in de browser (zie [004-resultaten-bewaren](../../../specs/004-resultaten-bewaren.md), ADR-017). Geen vragen, antwoorden of persoonsgegevens; geen server of accounts. Een lopende QuizRound wordt niet bewaard en is weg bij herladen. |
+| Browseropslag (localStorage) | Sleutel `claude-quiz-state-v1`, versie 1. Geldt alleen voor dit apparaat en deze browser. Opslaan kan geweigerd worden: de quiz werkt door met een melding. Kapotte gegevens worden genegeerd. Gebruiker kan wissen, met bevestiging. |
 | Geen server of backend | Enige netwerkverkeer is de `fetch` van `../questions/claude-questions.json`. |
 | Draaien via webserver | `file://` werkt niet door de `fetch`. Voorbeeld: `python -m http.server 8000 --directory _work`, daarna `http://localhost:8000/app/`. |
 | Vragen in apart JSON-bestand | `_work/questions/claude-questions.json`, 100 vragen (5 Topics x 20: 10 makkelijk en 10 moeilijk), per vraag `id`, `topic`, `difficulty` (`easy` of `hard`), `question`, 4 `options`, `answer`-index, `explanation`. Wordt bij laden gevalideerd. |
-| Node alleen voor tests | `node --test _work/app` (node:test, 51 tests: logica, plus een rooktest van de UI tegen een nagebootste DOM). Niet nodig om de app te draaien. |
+| Node alleen voor tests | `node --test _work/app` (node:test, 85 tests: logica en persistentie, plus UI-tests tegen een nagebootste DOM en localStorage, `fake-dom.js`). Nog niet in een echte browser uitgeprobeerd. Niet nodig om de app te draaien. |
 | Toegankelijkheid | Native knoppen, toetsenbord, focusbeheer, goed/fout ook in tekst. Kleuren gekozen voor contrast >= 4,5:1 (eenmalig berekend, geen geautomatiseerde test). Animaties alleen bij `prefers-reduced-motion: no-preference`. |
 | Geen CI, geen productie-deployment | Niet van toepassing: er is geen pipeline of hostingomgeving. |
 
@@ -33,6 +34,6 @@
 | Spec-ID-prefixen | `US-`, `FR-`, `SC-`, `NFR-`, `EC-`, `SUC-` in de specs. |
 | Story-nummers als US-nummers | US-nummers zijn de nummers uit de story map. Niet gebouwd en niet gespecificeerd: stories 004, 005, 008. |
 | Vaste termen | QuizRound, Topic, Answer, Score. |
-| Logica gescheiden van UI | `quiz.js` is pure logica zonder DOM of opslag; `app.js` bevat de UI. Tests dekken alleen de logica. |
+| Logica gescheiden van UI | `quiz.js` is pure logica zonder DOM of opslag (serialiseren en lezen van de bewaarde staat zit er wel in, het bewaren zelf niet); `app.js` bevat de UI en de localStorage-aanroepen. Tests dekken de logica en, via een nagebootste DOM, de UI. |
 | UMD-module | `quiz.js` gebruikt UMD: `module.exports` onder Node (tests), `window.Quiz` in de browser. |
-| `textContent`, nooit `innerHTML` | `app.js` bouwt DOM via de `el()`-helper en zet tekst met `textContent`. UI zit in een IIFE met state in het geheugen. |
+| `textContent`, nooit `innerHTML` | `app.js` bouwt DOM via de `el()`-helper en zet tekst met `textContent`. UI zit in een IIFE; de state van de lopende quiz zit in het geheugen. |

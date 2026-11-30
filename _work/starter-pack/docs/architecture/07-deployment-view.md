@@ -21,7 +21,7 @@ flowchart LR
 
 | Node | Description |
 | ---- | ----------- |
-| Browser (ontwikkelmachine) | Voert de quiz-client uit (QuizRound, Answer, Score in het geheugen van de pagina). Niet geverifieerd welke browsers werken. |
+| Browser (ontwikkelmachine) | Voert de quiz-client uit (QuizRound, Answer, Score in het geheugen van de pagina). De afgeronde scores en het niveau worden bewaard in de `localStorage` van de browser (zie [spec 004](../../../specs/004-resultaten-bewaren.md)). Niet geverifieerd welke browsers werken. |
 | Statische webserver (lokaal) | `python -m http.server 8000 --directory _work`; serveert alleen bestanden, geen eigen logica. Python wordt alleen hiervoor gebruikt. |
 | Bestandssysteem / git-repo | Bronbestanden in `_work/app/` en `_work/questions/`; git-repo (branch `main`, remote `origin` `gvschijndel/claudeproject_cursus` op GitHub). De wiki is een aparte git-repo (`_work/wiki`, git-ignored). |
 | Node.js (alleen tests) | `node --test _work/app` voert `test.js` en `test-spec002.js` uit; maakt geen deel uit van de draaiomgeving. |

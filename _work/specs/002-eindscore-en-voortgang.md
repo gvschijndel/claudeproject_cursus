@@ -38,7 +38,7 @@ De cursist ziet na elke quiz zijn eindscore en kan de beantwoorde vragen terugki
 
 ### 1.3 Non-Goals
 
-- Opslag van resultaten tussen sessies: alles verdwijnt zodra de app wordt gesloten (zoals in spec 001).
+- Opslag buiten de browser (server, accounts). Het bewaren van scores in de browser is toegevoegd in [spec 004](004-resultaten-bewaren.md).
 - Foute vragen opnieuw oefenen (story 008). De lijst met foute vragen is alleen om terug te kijken.
 - Mix-quiz en streak (stories 004 en 005).
 - Vergelijken met eerdere sessies, delen of exporteren van resultaten.
@@ -72,7 +72,7 @@ Never renumber from US-001._
 | FR-005 | De cursist kan ook de goed beantwoorde vragen terugkijken, met het gegeven antwoord en de uitleg.                                                                                                             | Should   | US-006     |
 | FR-006 | Een afgebroken quiz (zie spec 001, FR-013) telt niet mee voor de eindscore en de voortgang.                                                                                                                   | Must     | US-006     |
 | FR-007 | Het systeem toont bij elk onderwerp in de onderwerpkeuze het aantal goede antwoorden van het totaal van de laatst afgeronde quiz over dat onderwerp op het gekozen niveau (zie [spec 003](003-niveaus.md)).                                                           | Must     | US-007     |
-| FR-008 | Onderwerpen die in deze sessie nog niet zijn afgerond, zijn herkenbaar als "nog niet gedaan".                                                                                                                 | Should   | US-007     |
+| FR-008 | Onderwerpen waarvoor nog geen quiz is afgerond (ook niet in een eerdere sessie), zijn herkenbaar als "nog niet gedaan".                                                                                                                 | Should   | US-007     |
 | FR-009 | Het systeem markeert het onderwerp met de laagste score als zwakste onderwerp, maar alleen als minstens twee onderwerpen zijn afgerond en de scores niet allemaal gelijk zijn. Bij een gelijke laagste score worden alle betrokken onderwerpen gemarkeerd. Dit gebeurt binnen één niveau (zie [spec 003](003-niveaus.md)). | Should   | US-007     |
 | FR-010 | Doet de cursist een onderwerp op hetzelfde niveau opnieuw in dezelfde sessie, dan telt alleen de laatst afgeronde quiz voor de voortgang.                                                                                         | Must     | US-007     |
 
@@ -229,14 +229,14 @@ _Het resultaat van één afgeronde QuizRound._
 | wrongAnswers   | list    | de Answers met isCorrect = false  | Foute vragen, voor terugkijken      |
 | correctAnswers | list    | de Answers met isCorrect = true   | Goede vragen, voor terugkijken      |
 
-#### TopicProgress (afgeleid, niet opgeslagen)
+#### TopicProgress (afgeleid; de score erachter wordt bewaard, zie [spec 004](004-resultaten-bewaren.md))
 
-_De voortgang van één onderwerp op één niveau in de huidige sessie._
+_De voortgang van één onderwerp op één niveau, ook uit eerdere sessies zodra die bewaard zijn (spec 004)._
 
 | Attribute | Type    | Constraints                  | Description                                  |
 | --------- | ------- | ---------------------------- | -------------------------------------------- |
 | topicId   | string  | FK naar Topic, required      | Het onderwerp                                |
-| status    | enum    | [not_done, done], required   | Of er in deze sessie een ronde is afgerond   |
+| status    | enum    | [not_done, done], required   | Of er een ronde is afgerond (nu of eerder)   |
 | score     | Score   | alleen bij status done       | Score van de laatst afgeronde ronde          |
 | isWeakest | boolean | zie domeinregels             | Of dit onderwerp als zwakste is gemarkeerd   |
 
@@ -268,7 +268,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 - **Laatste ronde telt**: per onderwerp en niveau telt alleen de laatst afgeronde ronde voor de voortgang (FR-010).
 - **Zwakste onderwerp**: het onderwerp met het laagste percentage onder de onderwerpen met een afgeronde ronde. Het wordt alleen gemarkeerd zodra minstens twee onderwerpen afgerond zijn en de scores niet allemaal gelijk zijn. Bij een gelijke laagste score worden alle betrokken onderwerpen gemarkeerd. Dit gebeurt binnen één niveau (zie [spec 003](003-niveaus.md)).
 - **Fout en goed sluiten elkaar uit**: elke beantwoorde vraag van een afgeronde ronde staat in precies één van de lijsten, foute of goede vragen. Samen dekken ze alle vragen van de ronde.
-- **Alleen in de sessie**: resultaten en voortgang bestaan alleen zolang de app open is en worden nergens opgeslagen (zoals in spec 001, NFR-003).
+- **Bewaard in de browser**: de laatst afgeronde score per onderwerp en niveau wordt lokaal in de browser bewaard en bij een nieuwe sessie teruggezet ([spec 004](004-resultaten-bewaren.md)). De foute en goede vragen (QuizResult) worden niet bewaard.
 
 ## 6. Non-Functional Requirements
 
@@ -276,7 +276,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | NFR-001 | Performance   | In een gangbare, actuele browser zijn het eindscherm met score, percentage en beoordeling, en de onderwerpkeuze met voortgang, binnen 1 s zichtbaar nadat de cursist ze opent. |
 | NFR-002 | Correctness   | In 100% van de afgeronde rondes is het aantal goed in de score gelijk aan het aantal antwoorden met isCorrect = waar; percentage en beoordeling kloppen daarmee.        |
-| NFR-003 | Privacy       | Resultaten en voortgang worden niet bewaard buiten de lopende sessie (zie spec 001, NFR-003).                                                                            |
+| NFR-003 | Privacy       | Scores worden alleen lokaal in de browser bewaard; er worden geen persoonsgegevens, vragen of antwoorden bewaard (zie [spec 004](004-resultaten-bewaren.md)).                                                                            |
 | NFR-004 | Accessibility | Goed/fout in de terugkijklijst en de markering "zwakste onderwerp" worden niet alleen met kleur getoond maar ook met tekst; het terugkijken is met het toetsenbord te bedienen en tekst heeft een kleurcontrast van minimaal 4,5:1. |
 
 ## 7. Edge Cases and Error Scenarios
@@ -288,7 +288,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 | EC-3 | De cursist heeft alle vragen fout (0 van 10)                                                | Het systeem toont 0%, de beoordeling "Herhaal dit onderwerp" en alle 10 vragen als fout, en meldt dat er geen goed beantwoorde vragen zijn.    |
 | EC-4 | Alle vijf onderwerpen zijn afgerond                                                         | Geen enkel onderwerp staat nog op "nog niet gedaan" en het zwakste onderwerp wordt gemarkeerd (tenzij alle scores gelijk zijn, zie EC-5).      |
 | EC-5 | Alle afgeronde onderwerpen hebben dezelfde score                                            | Er wordt geen zwakste onderwerp gemarkeerd, want niemand is zwakker dan een ander (zie SC-014).                                                |
-| EC-6 | De cursist herlaadt de pagina of sluit het tabblad                                          | Alle resultaten en voortgang zijn weg; bij de volgende start staat elk onderwerp op "nog niet gedaan".                                         |
+| EC-6 | De cursist herlaadt de pagina of sluit het tabblad                                          | Een lopende quiz gaat verloren; afgeronde scores zijn bewaard en worden bij de volgende start teruggezet (zie [spec 004](004-resultaten-bewaren.md)).                                         |
 | EC-7 | Een vraag in de ronde was ongeldig en is overgeslagen (spec 001, EC-2)                      | De score en het percentage gaan uit van het werkelijke aantal vragen in de ronde, bijvoorbeeld "7 van 9 goed".                                  |
 | EC-8 | De cursist doet een onderwerp opnieuw en breekt die tweede ronde af                         | De eerder afgeronde ronde blijft de voortgang van dat onderwerp.                                                                                |
 
@@ -311,7 +311,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 
 ### 9.2 Constraints
 
-- Er wordt niets bewaard buiten de lopende sessie.
+- Alleen scores worden lokaal in de browser bewaard (zie [spec 004](004-resultaten-bewaren.md)).
 - De inhoud is in het Nederlands.
 - De app is een webapp die in de browser draait (zie spec 001).
 

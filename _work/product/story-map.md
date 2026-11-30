@@ -32,3 +32,8 @@ Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof i
 | #   | Story | Spec |
 | --- | ----- | ---- |
 | 009 | Als cursist kies ik tussen makkelijke vragen, moeilijke vragen of een mix, zodat ik de quiz op mijn eigen niveau kan doen. | [Spec 003](../specs/003-niveaus.md) |
+
+### Verder waar je gebleven was
+| #   | Story | Spec |
+| --- | ----- | ---- |
+| 010 | Als cursist worden mijn resultaten bewaard en bij een volgende sessie teruggezet, zodat ik verder kan waar ik gebleven was. | [Spec 004](../specs/004-resultaten-bewaren.md) |
