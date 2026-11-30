@@ -334,7 +334,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | 6. Runtime View                    | [Runtime View](../starter-pack/docs/architecture/06-runtime-view.md): een onderwerp kiezen, een vraag beantwoorden, quiz afronden of stoppen |
 | 8. Crosscutting Concepts           | [Cross-cutting Concepts](../starter-pack/docs/architecture/08-cross-cutting-concepts.md): domeinmodel, foutafhandeling, testen, toegankelijkheid |
 | 9. Architecture Decisions (ADRs)   | [Architecture Decisions](../starter-pack/docs/architecture/09-architecture-decisions.md): ADR-001 (webapp), ADR-002, ADR-003, ADR-005, ADR-006, ADR-007, ADR-008, ADR-011, ADR-012 |
-| 10. Quality Requirements           | [Quality Requirements](../starter-pack/docs/architecture/10-quality-requirements.md): Q-01 t/m Q-11 (NFR-001 t/m NFR-005 van dit spec) |
+| 10. Quality Requirements           | [Quality Requirements](../starter-pack/docs/architecture/10-quality-requirements.md): Q-01 en Q-03 (NFR-002), Q-04 en Q-05 (NFR-001), Q-07 (NFR-005), Q-08 (NFR-003, later aangepast door spec 004), Q-09, Q-10 en Q-11 (NFR-004) |
 
 ## 10. Open Questions
 

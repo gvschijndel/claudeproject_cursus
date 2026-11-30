@@ -324,7 +324,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 | 6. Runtime View                    | [Runtime View](../starter-pack/docs/architecture/06-runtime-view.md): een quiz afronden en de voortgang bekijken |
 | 8. Crosscutting Concepts           | [Cross-cutting Concepts](../starter-pack/docs/architecture/08-cross-cutting-concepts.md): domeinmodel (QuizResult, TopicProgress), testen |
 | 9. Architecture Decisions (ADRs)   | [Architecture Decisions](../starter-pack/docs/architecture/09-architecture-decisions.md): ADR-008 (afgerond zodra alle vragen beantwoord zijn), ADR-009, ADR-010 en ADR-015 |
-| 10. Quality Requirements           | [Quality Requirements](../starter-pack/docs/architecture/10-quality-requirements.md): Q-02 (juistheid van de score), Q-06, Q-11 |
+| 10. Quality Requirements           | [Quality Requirements](../starter-pack/docs/architecture/10-quality-requirements.md): Q-02 (NFR-002, juistheid van de score), Q-06 (NFR-001), Q-08 (NFR-003, later aangepast door spec 004), Q-09, Q-10 en Q-11 (NFR-004) |
 
 ## 10. Open Questions
 
