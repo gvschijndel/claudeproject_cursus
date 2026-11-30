@@ -26,9 +26,9 @@ flowchart LR
 | `_work/app/app.js` | UI (449 regels) in een IIFE. Gebruikt `window.Quiz`, `fetch` en `localStorage`. Houdt de state in geheugen en bewaart scores en niveau in de browser. |
 | `_work/questions/claude-questions.json` | Vragenbestand: `title`, `language`, `note`, 5 Topics, 100 vragen (20 per Topic: 10 `easy` en 10 `hard`, per vraag `difficulty`). |
 | Browseropslag (`localStorage`) | Externe afhankelijkheid van `app.js`: sleutel `claude-quiz-state-v1`, alleen scores per eenheid en het niveau, per browser en apparaat. Kan ontbreken of falen (privémodus); de quiz werkt dan door. |
-| `_work/app/test.js`, `test-spec002.js`, `test-levels.js`, `test-persistence.js` | `node:test`, 60 tests op de logica in `quiz.js` (17, 17, 16 en 10); lezen het vragenbestand. |
-| `_work/app/test-ui.js`, `test-ui-persistence.js` | `node:test`, 11 UI-tests van `app.js` (1 rooktest en 10 voor bewaren) tegen een nagebootste DOM en `FakeStorage`, geen echte browser of echte `localStorage`. |
-| `_work/app/fake-dom.js` | Hulpbestand (33 regels, geen tests): nagebootste DOM (`El`) en `FakeStorage`. In totaal 71 tests in zes bestanden. |
+| `_work/app/test.js`, `test-spec002.js`, `test-levels.js`, `test-persistence.js` | `node:test`, 69 tests op de logica in `quiz.js` (17, 17, 16 en 19); lezen het vragenbestand. |
+| `_work/app/test-ui.js`, `test-ui-persistence.js` | `node:test`, 16 UI-tests van `app.js` (1 rooktest en 15 voor bewaren) tegen een nagebootste DOM en `FakeStorage`, geen echte browser of echte `localStorage`. |
+| `_work/app/fake-dom.js` | Hulpbestand (33 regels, geen tests): nagebootste DOM (`El`) en `FakeStorage`. In totaal 85 tests in zes bestanden. |
 
 ## Level 2: Component Details
 
@@ -56,6 +56,8 @@ Domeinobjecten: Topic `{id, name, questions}`, Question `{id, topicId, difficult
 | `getResult(round)` | Geeft `{topicId, level, correctCount, totalCount, percentage, rating, wrong, correct}`, of `null`. |
 | `buildProgress(units, results)` | Per eenheid `{topicId, status, correctCount, totalCount, percentage, isWeakest}`; `results` is gekeyed op unit-id. |
 | `serializeState(state)` | Zet `{level, results}` om naar JSON-tekst met `version`; neemt per resultaat alleen `topicId`, `level`, `correctCount`, `totalCount` over. |
+| `mergeState(storedText, state, touched)` | Bepaalt wat er wordt weggeschreven: voegt samen met wat al bewaard is en vervangt alleen de eenheden in `touched`; geeft `{text, blocked}`. Bewaarde gegevens van een andere versie worden niet overschreven (`blocked`). |
+| `hasOtherVersion(text)` | Staat er bewaarde tekst met een andere formaatversie? |
 | `restoreState(text, topics)` | Geeft `{level, results, restoredCount, ignoredCount}`. Negeert stil kapotte tekst, andere versie, onbekend niveau of Topic, verkeerde sleutel en onmogelijke scores; berekent `percentage` en `rating` opnieuw (`wrong` en `correct` leeg). |
 
 ```mermaid
@@ -81,7 +83,7 @@ Verantwoordelijkheid: laden, schermen tonen, gebruikersacties doorgeven aan `Qui
 | `answer` | actie | `Quiz.submitAnswer`; latere klikken doen niets. |
 | `goNext` | actie | `Quiz.next`; bij einde `recordResult` en `showFinished`. |
 | `recordResult` | actie | Bewaart `getResult` als laatste resultaat van die eenheid (`Quiz.unitId`) en roept `saveState` aan. |
-| `readStorage`, `saveState`, `clearState` | opslag | Lezen, schrijven (`Quiz.serializeState`) en verwijderen van `STORAGE_KEY` in `localStorage`; bij een fout `storageOk = false`, zonder de quiz te stoppen. |
+| `readStorage`, `saveState`, `clearState` (geeft `true` bij gelukt wissen) | opslag | Lezen, schrijven (samenvoegen met `Quiz.mergeState`) en verwijderen van `STORAGE_KEY` in `localStorage`; bij een fout `storageOk = false`, zonder de quiz te stoppen. |
 | `clearAll` | actie | Leegt `results`, `clearState`, `confirmClear = false`, terug naar `showTopics`. |
 | `init` | actie | Laadt het vragenbestand, daarna `Quiz.restoreState(readStorage(), topics)` voor `results`, `restoredNotice` en `level`, dan `showTopics`. |
 | `abortRound` | actie | `Quiz.abort`, `recordResult`, terug naar `showTopics`. |

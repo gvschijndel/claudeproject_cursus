@@ -28,7 +28,7 @@ The app is a static web app (vanilla JavaScript, no dependencies, no build) in `
 
 ### Running and testing the app
 
-- Tests: `node --test _work/app` (71 tests: logic, plus UI tests in `test-ui.js` and `test-ui-persistence.js` against a fake DOM and a fake localStorage; there are no real browser tests, so the look, animations and real browser storage are not tested).
+- Tests: `node --test _work/app` (85 tests: logic, plus UI tests in `test-ui.js` and `test-ui-persistence.js` against a fake DOM and a fake localStorage; there are no real browser tests, so the look, animations and real browser storage are not tested).
 - Run: serve `_work` over HTTP, for example `python -m http.server 8000 --directory _work`, then open `http://localhost:8000/app/`. Opening `index.html` via `file://` does not work because the app fetches `../questions/claude-questions.json`. Starting the server may be blocked by the permission settings; the user can start it.
 - Persistence: only the scores per topic and level (the latest completed quiz) and the chosen level are saved, in the browser's `localStorage` under the key `claude-quiz-state-v1` (spec 004, ADR-017). No questions, answers or personal data, no cookies, no server, no accounts. The data is per browser and per device, and the user can erase it with the "Resultaten wissen" button. A running quiz is never saved.
 

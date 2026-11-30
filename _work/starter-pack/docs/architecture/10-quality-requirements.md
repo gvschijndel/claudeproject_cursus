@@ -14,7 +14,10 @@ Quality
 │   ├── Q-15 Vragen zonder geldig niveau worden overgeslagen en gemeld (003 NFR-003)
 │   ├── Q-17 Bewaarde resultaten komen in een nieuwe sessie terug (004)
 │   ├── Q-18 Kapotte of vreemde opslag laat de app niet crashen (004 NFR-002)
-│   └── Q-19 Niet beschikbare opslag laat de quiz gewoon werken (004 NFR-002)
+│   ├── Q-19 Niet beschikbare opslag laat de quiz gewoon werken (004 NFR-002)
+│   ├── Q-22 Twee tabbladen overschrijven elkaars resultaten niet (004 FR-011)
+│   ├── Q-23 Bewaarde gegevens van een andere versie blijven ongemoeid (004 FR-011)
+│   └── Q-24 Mislukt wissen wordt gemeld en de resultaten blijven zichtbaar (004 FR-012)
 ├── Prestaties en schaalbaarheid
 │   ├── Q-04 Feedback na een antwoord binnen 200 ms (001 NFR-001)
 │   ├── Q-05 Start quiz en volgende vraag binnen 1 s (001 NFR-001)
@@ -35,7 +38,7 @@ Quality
 
 ## Quality Scenarios
 
-Status van bewijs: **Getest** = geautomatiseerde test (`node --test _work/app`, 71 tests in zes testbestanden, alle geslaagd); UI-tests draaien tegen een nagebootste DOM en nagebootste localStorage, dus niet in een echte browser en niet met een echt toetsenbord; **Handmatig bekeken** = door de gebruiker apart in de browser bevestigd (nog bij geen enkel scenario het geval; de UI van spec 001 en 002 is wel uitgeprobeerd, de schermen van spec 003 en 004 nog niet bekeken); **Berekend** = eenmalig met een script berekend, niet in de repo en niet geautomatiseerd; **Alleen geclaimd** = in de spec beloofd, niet gemeten of getest.
+Status van bewijs: **Getest** = geautomatiseerde test (`node --test _work/app`, 85 tests in zes testbestanden, alle geslaagd); UI-tests draaien tegen een nagebootste DOM en nagebootste localStorage, dus niet in een echte browser en niet met een echt toetsenbord; **Handmatig bekeken** = door de gebruiker apart in de browser bevestigd (nog bij geen enkel scenario het geval; de UI van spec 001 en 002 is wel uitgeprobeerd, de schermen van spec 003 en 004 nog niet bekeken); **Berekend** = eenmalig met een script berekend, niet in de repo en niet geautomatiseerd; **Alleen geclaimd** = in de spec beloofd, niet gemeten of getest.
 
 | ID   | Quality Goal     | Scenario                                                                                       | Expected Response                                                                                   | Priority | Status |
 | ---- | ---------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- | ------ |
@@ -60,5 +63,8 @@ Status van bewijs: **Getest** = geautomatiseerde test (`node --test _work/app`, 
 | Q-19 | Betrouwbaarheid  | localStorage is niet beschikbaar (geblokkeerd of afwezig).                                     | De quiz werkt door en meldt eenmalig dat resultaten niet worden bewaard. | Hoog     | Getest: [test-ui-persistence.js](../../../app/test-ui-persistence.js), "opslag niet beschikbaar: de quiz werkt door en meldt dat resultaten niet worden bewaard" en "zonder localStorage in de browser werkt de quiz ook" (nagebootste omgeving) |
 | Q-20 | Prestaties       | Alle 15 eenheden (5 onderwerpen x 3 niveaus) zijn afgerond en bewaard.                         | De bewaarde gegevens zijn kleiner dan 5 KB. | Laag     | Getest: [test-persistence.js](../../../app/test-persistence.js), "de bewaarde gegevens blijven klein, ook als alle 15 eenheden zijn afgerond" |
 | Q-21 | Toegankelijkheid | De cursist wist de resultaten met alleen het toetsenbord.                                      | Wissen is bereikbaar en bedienbaar met het toetsenbord; de bevestiging krijgt de focus (op "Ja, wis alles"); meldingen hebben `role="status"`. | Middel   | Alleen geclaimd / deels: `data-autofocus` op de bevestigingsknop en `role: 'status'` staan in [app.js](../../../app/app.js); de wis-flow is getest ("Resultaten wissen vraagt bevestiging, en Annuleren wist niets" in [test-ui-persistence.js](../../../app/test-ui-persistence.js)), maar de nagebootste DOM test geen echt toetsenbord; niet in een echte browser uitgeprobeerd |
+| Q-22 | Betrouwbaarheid  | Twee tabbladen staan open en ronden elk een ander onderwerp af.                                | Beide resultaten blijven bewaard; bij dezelfde eenheid wint de laatste.                              | Middel   | Getest: [test-persistence.js](../../../app/test-persistence.js) ("samenvoegen: …") en [test-ui-persistence.js](../../../app/test-ui-persistence.js) ("twee tabbladen: …"); echte tabbladen niet geprobeerd |
+| Q-23 | Betrouwbaarheid  | Er staan bewaarde gegevens van een andere formaatversie.                                        | Ze worden niet overschreven; de cursist krijgt een melding; de voortgang werkt in de sessie door.     | Laag     | Getest: [test-ui-persistence.js](../../../app/test-ui-persistence.js) ("bewaarde gegevens van een andere versie …") en [test-persistence.js](../../../app/test-persistence.js) |
+| Q-24 | Betrouwbaarheid  | Het verwijderen uit de opslag mislukt bij "Resultaten wissen".                                  | De resultaten blijven zichtbaar en de app meldt dat het wissen niet gelukt is.                       | Middel   | Getest: [test-ui-persistence.js](../../../app/test-ui-persistence.js) ("mislukt het wissen …") |
 
 Er zijn geen browsertests of CI. De logica in [quiz.js](../../../app/quiz.js) wordt geautomatiseerd getest; [test-ui.js](../../../app/test-ui.js) en [test-ui-persistence.js](../../../app/test-ui-persistence.js) testen [app.js](../../../app/app.js) tegen een nagebootste DOM en localStorage, dus geen echte browser of toetsenbord. Spec 004 is nog niet in een echte browser uitgeprobeerd.

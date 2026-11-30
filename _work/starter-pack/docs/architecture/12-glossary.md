@@ -34,6 +34,7 @@
 | rooktest | Test van `app.js` tegen een nagebootste DOM (`test-ui.js`, en `test-ui-persistence.js` voor het bewaren). |
 | SavedResult (bewaard resultaat) | Bewaarde score van één eenheid: `topicId`, `level`, `correctCount`, `totalCount`. |
 | SavedState (bewaarde toestand) | Wat bewaard wordt: `version`, `level` en `results` (SavedResults per eenheid). |
+| samenvoegen (merge) | Bij het opslaan worden de resultaten niet overschreven maar samengevoegd met wat al bewaard is (`mergeState`): alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score. Resultaten uit een ander tabblad en niet herkende onderdelen blijven staan. |
 | SC | Prefix voor acceptatiescenario's in de specs. |
 | Score | Aantal goede antwoorden (`correctCount`) van het totaal (`totalCount`). |
 | sessie | Periode dat de pagina open is. Een lopende quiz (QuizRound) leeft alleen hierin; de afgeronde scores blijven daarna bewaard. |

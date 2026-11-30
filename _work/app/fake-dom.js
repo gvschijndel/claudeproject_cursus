@@ -24,10 +24,10 @@ class El {
 
 // Een nagebootste localStorage. Met `broken: true` gooit elke aanroep een fout (zoals in een privémodus).
 class FakeStorage {
-  constructor(broken = false) { this.map = new Map(); this.broken = broken; }
+  constructor(broken = false) { this.map = new Map(); this.broken = broken; this.removeBroken = false; }
   getItem(k) { if (this.broken) throw new Error('geen toegang'); return this.map.has(k) ? this.map.get(k) : null; }
   setItem(k, v) { if (this.broken) throw new Error('geen toegang'); this.map.set(k, String(v)); }
-  removeItem(k) { if (this.broken) throw new Error('geen toegang'); this.map.delete(k); }
+  removeItem(k) { if (this.broken || this.removeBroken) throw new Error('geen toegang'); this.map.delete(k); }
 }
 
 module.exports = { El, FakeStorage };

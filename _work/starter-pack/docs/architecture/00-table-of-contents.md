@@ -17,6 +17,6 @@ Beschrijft de quiz-webapp "werken met Claude" (code in `_work/app/`), zoals die 
 | 7 | [Deployment View](07-deployment-view.md) | Alleen lokaal; productie en CI nog niet bepaald |
 | 8 | [Cross-cutting Concepts](08-cross-cutting-concepts.md) | Domeinmodel, security, foutafhandeling, testen, toegankelijkheid |
 | 9 | [Architecture Decisions](09-architecture-decisions.md) | ADR-001 t/m ADR-017 |
-| 10 | [Quality Requirements](10-quality-requirements.md) | 21 kwaliteitsscenario's, met bewijsstatus |
+| 10 | [Quality Requirements](10-quality-requirements.md) | 24 kwaliteitsscenario's, met bewijsstatus |
 | 11 | [Risks and Technical Debt](11-risks-and-technical-debt.md) | 14 risico's en 10 schuldpunten |
-| 12 | [Glossary](12-glossary.md) | 47 termen |
+| 12 | [Glossary](12-glossary.md) | 48 termen |

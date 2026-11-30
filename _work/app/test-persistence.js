@@ -120,3 +120,87 @@ test('de bewaarde gegevens blijven klein, ook als alle 15 eenheden zijn afgerond
   assert.ok(text.length < 5000, 'minder dan 5 KB, nu ' + text.length + ' tekens');
   assert.equal(Quiz.restoreState(text, topics).restoredCount, 15);
 });
+
+// --- Samenvoegen bij het schrijven (review-punt 1) ---------------------------------------------
+
+function storedWith(results) {
+  return JSON.stringify({ version: 1, level: 'easy', results });
+}
+function merged(storedText, state, touched) {
+  const m = Quiz.mergeState(storedText, state, touched);
+  return Object.assign({}, m, { parsed: m.text ? JSON.parse(m.text) : null });
+}
+
+test('samenvoegen: er is nog niets bewaard, dus alleen de afgeronde eenheden worden geschreven', () => {
+  const state = { level: 'hard', results: { 'prompting:easy': res('prompting', 'easy', 8, 10), 'context:easy': res('context', 'easy', 3, 10) } };
+  const m = merged(null, state, { 'prompting:easy': true });
+  assert.equal(m.blocked, false);
+  assert.deepEqual(Object.keys(m.parsed.results), ['prompting:easy']);
+  assert.equal(m.parsed.level, 'hard');
+  assert.equal(m.parsed.version, 1);
+});
+
+test('samenvoegen: resultaten uit een ander tabblad blijven bewaard', () => {
+  const stored = storedWith({ 'context:easy': { topicId: 'context', level: 'easy', correctCount: 6, totalCount: 10 } });
+  const state = { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 8, 10) } };
+  const m = merged(stored, state, { 'prompting:easy': true });
+  assert.deepEqual(Object.keys(m.parsed.results).sort(), ['context:easy', 'prompting:easy']);
+  assert.equal(m.parsed.results['context:easy'].correctCount, 6);
+});
+
+test('samenvoegen: eenheden die niet in deze sessie zijn afgerond overschrijven niets', () => {
+  // in het geheugen staat een oude score voor "context:easy", maar een ander tabblad heeft een nieuwere bewaard
+  const stored = storedWith({ 'context:easy': { topicId: 'context', level: 'easy', correctCount: 9, totalCount: 10 } });
+  const state = { level: 'easy', results: { 'context:easy': res('context', 'easy', 2, 10), 'prompting:easy': res('prompting', 'easy', 8, 10) } };
+  const m = merged(stored, state, { 'prompting:easy': true });
+  assert.equal(m.parsed.results['context:easy'].correctCount, 9, 'de nieuwere bewaarde score blijft staan');
+});
+
+test('samenvoegen: een in deze sessie afgeronde eenheid vervangt de bewaarde score', () => {
+  const stored = storedWith({ 'prompting:easy': { topicId: 'prompting', level: 'easy', correctCount: 5, totalCount: 10 } });
+  const state = { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 9, 10) } };
+  const m = merged(stored, state, { 'prompting:easy': true });
+  assert.equal(m.parsed.results['prompting:easy'].correctCount, 9);
+});
+
+test('samenvoegen: onderdelen die bij het terugzetten genegeerd werden, blijven in de opslag staan', () => {
+  const stored = storedWith({
+    'oudonderwerp:easy': { topicId: 'oudonderwerp', level: 'easy', correctCount: 4, totalCount: 10 }, // onderwerp bestaat nu niet
+    'context:easy': { topicId: 'context', level: 'easy', correctCount: 6, totalCount: 10 }
+  });
+  assert.equal(Quiz.restoreState(stored, topics).ignoredCount, 1, 'bij het terugzetten genegeerd');
+  const m = merged(stored, { level: 'easy', results: {} }, {});
+  assert.ok('oudonderwerp:easy' in m.parsed.results, 'maar niet weggegooid bij het opslaan');
+});
+
+test('samenvoegen: bewaarde gegevens van een andere versie worden niet overschreven', () => {
+  const foreign = JSON.stringify({ version: 2, level: 'easy', results: { x: 1 } });
+  assert.equal(Quiz.hasOtherVersion(foreign), true);
+  const m = Quiz.mergeState(foreign, { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 8, 10) } }, { 'prompting:easy': true });
+  assert.equal(m.blocked, true);
+  assert.equal(m.text, null);
+});
+
+test('samenvoegen: kapotte of ontbrekende gegevens worden wel vervangen', () => {
+  ['{kapot', '[1,2]', '"tekst"', 'null', '{}', '', null, undefined].forEach(input => {
+    assert.equal(Quiz.hasOtherVersion(input), false, String(input));
+    const m = Quiz.mergeState(input, { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 8, 10) } }, { 'prompting:easy': true });
+    assert.equal(m.blocked, false, String(input));
+    assert.deepEqual(Object.keys(JSON.parse(m.text).results), ['prompting:easy'], String(input));
+  });
+});
+
+test('samenvoegen: het gekozen niveau is altijd dat van deze sessie, ook zonder afgeronde eenheden', () => {
+  const stored = storedWith({ 'context:easy': { topicId: 'context', level: 'easy', correctCount: 6, totalCount: 10 } });
+  const m = merged(stored, { level: 'mix', results: {} }, {});
+  assert.equal(m.parsed.level, 'mix');
+  assert.equal(m.parsed.results['context:easy'].correctCount, 6);
+});
+
+test('wat is samengevoegd kan weer worden teruggezet', () => {
+  const stored = storedWith({ 'context:easy': { topicId: 'context', level: 'easy', correctCount: 6, totalCount: 10 } });
+  const m = merged(stored, { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 8, 10) } }, { 'prompting:easy': true });
+  const back = Quiz.restoreState(m.text, topics);
+  assert.equal(back.restoredCount, 2);
+  assert.equal(back.ignoredCount, 0);
+});

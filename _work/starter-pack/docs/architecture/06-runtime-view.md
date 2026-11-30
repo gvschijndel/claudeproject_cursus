@@ -68,7 +68,7 @@ sequenceDiagram
     Q-->>A: Score, percentage, beoordeling, foute en goede vragen
     Note over A: recordResult(): results[Quiz.unitId(round.topicId, round.level)] = resultaat
     Note over A: saveState(): alleen onderwerp, niveau en aantallen goed/totaal
-    A->>Q: serializeState({ level, results })
+    A->>Q: mergeState(storedText, { level, results }, touched)
     Q-->>A: tekst
     A->>S: setItem (bij fout: storageOk = false)
     A->>Q: getResult(round)
@@ -124,7 +124,9 @@ sequenceDiagram
 | Herladen of tabblad sluiten | Een lopende quiz gaat verloren. Bij het opnieuw laden zet `init()` via `restoreState` de bewaarde scores en het gekozen niveau terug en meldt eenmalig "Je resultaten van eerdere sessies zijn teruggezet (N)." Zonder bewaarde gegevens start de app met niveau `easy` en "nog niet gedaan" | `app.js` `init`, `showTopics`; `quiz.js` `restoreState` |
 | Kapotte of onbruikbare opslag (geen JSON, andere versie, onbekend Topic of niveau, onmogelijke score) | `restoreState` negeert de onbruikbare onderdelen zonder fout en neemt de rest over; bij een onleesbare tekst start de app leeg. Alleen het aantal gelukte (`restoredCount`) wordt gemeld | `quiz.js` `restoreState` |
 | Opslag niet beschikbaar (privémodus, uitgeschakeld, vol) | `readStorage`, `saveState` of `clearState` vangen de fout op en zetten `storageOk` op `false`; de quiz werkt gewoon door. `showTopics` toont een melding dat resultaten niet worden bewaard en verbergt de tekst dat ze worden bewaard | `app.js` `readStorage`, `saveState`, `clearState`, `showTopics` |
-| Twee tabbladen tegelijk | Elk tabblad schrijft bij `saveState` zijn volledige toestand (`level` en `results`); de laatste opslag wint. Er is geen synchronisatie; een ander tabblad ziet wijzigingen pas bij herladen | `app.js` `saveState` |
+| Twee tabbladen tegelijk | `saveState` voegt samen met wat al bewaard is (`Quiz.mergeState`): alleen de in dit tabblad afgeronde eenheden vervangen de bewaarde score, resultaten uit het andere tabblad blijven staan. Rondt men in beide tabbladen dezelfde eenheid af, dan wint de laatste. Er is geen live synchronisatie; een ander tabblad ziet wijzigingen pas bij herladen | `app.js` `saveState`; `quiz.js` `mergeState` |
+| Bewaarde gegevens van een andere versie | `init()` detecteert dit met `Quiz.hasOtherVersion` en `showTopics` meldt het; `saveState` schrijft niets (`mergeState` geeft `blocked`), zodat de bewaarde gegevens ongemoeid blijven. De voortgang blijft in de sessie wel werken | `app.js` `init`, `saveState`; `quiz.js` `hasOtherVersion`, `mergeState` |
+| Wissen mislukt (`removeItem` gooit) | `clearState` geeft `false`; `clearAll` laat de resultaten in het geheugen staan en zet `clearFailed`; `showTopics` meldt eenmalig dat het wissen niet gelukt is | `app.js` `clearState`, `clearAll`, `showTopics` |
 | Wissen geannuleerd | "Annuleren" zet `confirmClear` terug en toont `showTopics`; resultaten en opslag blijven ongewijzigd | `app.js` `showTopics` |
 
 ## Niet geverifieerd

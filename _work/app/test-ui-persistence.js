@@ -141,3 +141,73 @@ test('de tekst over bewaren in deze browser staat op de onderwerpkeuze', async (
   await startSession(new FakeStorage());
   assert.match(app.textContent, /Je resultaten worden bewaard in deze browser, op dit apparaat\./);
 });
+
+// --- Punten uit de code review (PR #9) ---------------------------------------------------------
+
+test('twee tabbladen: het ene overschrijft de resultaten van het andere niet', async () => {
+  const storage = new FakeStorage();
+  await startSession(storage);
+  const tabA = app;
+  await startSession(storage);          // tabblad B leest dezelfde (lege) opslag
+  const tabB = app;
+
+  app = tabA; playTopic(0);             // A rondt onderwerp 0 af
+  app = tabB; playTopic(1);             // B rondt onderwerp 1 af, zonder het resultaat van A te kennen
+  const saved = JSON.parse(storage.getItem(KEY));
+  assert.deepEqual(Object.keys(saved.results).sort(), ['context:easy', 'prompting:easy'], 'beide resultaten bewaard');
+
+  await startSession(storage);          // een nieuwe sessie ziet allebei
+  assert.match(buttons('topic')[0].textContent, /van 10 goed/);
+  assert.match(buttons('topic')[1].textContent, /van 10 goed/);
+});
+
+test('een bewaard onderdeel dat bij het terugzetten wordt genegeerd, gaat niet verloren bij opslaan', async () => {
+  const storage = new FakeStorage();
+  const old = { topicId: 'oudonderwerp', level: 'easy', correctCount: 4, totalCount: 10 };
+  storage.setItem(KEY, JSON.stringify({ version: 1, level: 'easy', results: { 'oudonderwerp:easy': old } }));
+  await startSession(storage);
+  playTopic(0);
+  const saved = JSON.parse(storage.getItem(KEY));
+  assert.ok('oudonderwerp:easy' in saved.results, 'onbekend onderwerp blijft staan');
+  assert.ok('prompting:easy' in saved.results, 'en het nieuwe resultaat is erbij');
+});
+
+test('bewaarde gegevens van een andere versie worden niet overschreven en de cursist krijgt een melding', async () => {
+  const storage = new FakeStorage();
+  const foreign = JSON.stringify({ version: 2, level: 'hard', results: { 'prompting:easy': { x: 1 } } });
+  storage.setItem(KEY, foreign);
+  await startSession(storage);
+  assert.ok(notices().some(t => /andere versie/.test(t)), 'melding al bij het starten');
+  assert.ok(!/worden bewaard in deze browser, op dit apparaat/.test(app.textContent), 'geen geruststellende tekst');
+  playTopic(0);
+  assert.equal(storage.getItem(KEY), foreign, 'de opslag is ongewijzigd');
+  assert.match(buttons('topic')[0].textContent, /van 10 goed/, 'de voortgang blijft in de sessie wel werken');
+});
+
+test('mislukt het wissen, dan blijven de resultaten zichtbaar en volgt een duidelijke melding', async () => {
+  const storage = new FakeStorage();
+  await startSession(storage);
+  playTopic(0);
+  storage.removeBroken = true;          // lezen en schrijven werken, verwijderen niet
+  byText('Resultaten wissen').click();
+  byText('Ja, wis alles').click();
+  assert.ok(notices().some(t => /wissen is niet gelukt/.test(t)), 'melding dat wissen niet gelukt is');
+  assert.match(buttons('topic')[0].textContent, /van 10 goed/, 'de resultaten blijven zichtbaar: ze zijn niet gewist');
+  assert.ok(storage.getItem(KEY).includes('prompting:easy'), 'en staan nog in de opslag');
+  byText('Moeilijk').click();
+  assert.ok(!notices().some(t => /wissen is niet gelukt/.test(t)), 'de melding komt maar één keer');
+});
+
+test('lukt het wissen daarna wel, dan werkt het gewoon', async () => {
+  const storage = new FakeStorage();
+  await startSession(storage);
+  playTopic(0);
+  storage.removeBroken = true;
+  byText('Resultaten wissen').click();
+  byText('Ja, wis alles').click();
+  storage.removeBroken = false;
+  byText('Resultaten wissen').click();
+  byText('Ja, wis alles').click();
+  assert.ok(buttons('topic').every(b => /nog niet gedaan/.test(b.textContent)));
+  assert.equal(storage.getItem(KEY), null);
+});

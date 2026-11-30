@@ -10,7 +10,7 @@
 
   var data = null;   // { topics, skipped }
   var round = null;  // lopende QuizRound
-  var results = {};  // laatst afgeronde resultaat per onderwerp en niveau, alleen in deze sessie (spec 002)
+  var results = {};  // laatst afgeronde resultaat per onderwerp en niveau; wordt in de browser bewaard (spec 004)
   var level = 'easy'; // gekozen niveau: 'easy' (makkelijk), 'hard' (moeilijk) of 'mix'
 
   var LEVEL_LABELS = { easy: 'Makkelijk', hard: 'Moeilijk', mix: 'Mix' };
@@ -27,17 +27,30 @@
   var storageOk = true;      // false zodra lezen of schrijven mislukt
   var restoredNotice = 0;    // aantal teruggezette resultaten, eenmalig gemeld
   var confirmClear = false;  // wachten op bevestiging voor "Resultaten wissen"
+  var touched = {};          // eenheden die in deze sessie zijn afgerond: alleen die worden bij het opslaan vervangen
+  var storageBlocked = false; // er staat al iets bewaard van een andere versie: dat blijft onaangeraakt
+  var clearFailed = false;   // wissen is mislukt: eenmalig melden
 
   function readStorage() {
     try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { storageOk = false; return null; }
   }
+  // Voegt samen met wat er al bewaard is (ander tabblad, genegeerde onderdelen) in plaats van alles te overschrijven.
   function saveState() {
     try {
-      window.localStorage.setItem(STORAGE_KEY, Quiz.serializeState({ level: level, results: results }));
+      var merged = Quiz.mergeState(window.localStorage.getItem(STORAGE_KEY), { level: level, results: results }, touched);
+      if (merged.blocked) { storageBlocked = true; return; }
+      window.localStorage.setItem(STORAGE_KEY, merged.text);
     } catch (e) { storageOk = false; }
   }
+  // Geeft true als het wissen gelukt is (review-punt 2).
   function clearState() {
-    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { storageOk = false; }
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      return true;
+    } catch (e) {
+      storageOk = false;
+      return false;
+    }
   }
 
   // Alleen sier: pictogrammen per onderwerp. Ze staan niet in het vragenbestand en zijn voor
@@ -140,11 +153,25 @@
       }));
       restoredNotice = 0;
     }
-    if (!storageOk) {
+    if (clearFailed) {
+      nodes.push(el('p', {
+        class: 'notice',
+        role: 'status',
+        text: 'Het wissen is niet gelukt: de bewaarde resultaten staan nog in je browser en komen bij de volgende sessie terug.'
+      }));
+      clearFailed = false;
+    } else if (!storageOk) {
       nodes.push(el('p', {
         class: 'notice',
         role: 'status',
         text: 'Je resultaten kunnen in deze browser niet worden bewaard; ze zijn weg zodra je de pagina sluit.'
+      }));
+    }
+    if (storageBlocked) {
+      nodes.push(el('p', {
+        class: 'notice',
+        role: 'status',
+        text: 'Er staan bewaarde resultaten van een andere versie van deze quiz. Die blijven ongemoeid; je nieuwe resultaten worden niet bewaard.'
       }));
     }
 
@@ -199,16 +226,23 @@
         ]));
       }
     }
-    if (storageOk) {
+    if (storageOk && !storageBlocked) {
       nodes.push(el('p', { class: 'hint small', text: 'Je resultaten worden bewaard in deze browser, op dit apparaat.' }));
     }
     render(nodes);
   }
 
+  // Het geheugen wordt alleen leeggemaakt als het wissen in de opslag gelukt is; anders blijven de
+  // resultaten zichtbaar en melden we dat het niet gelukt is (ze zouden anders bij de volgende sessie terugkomen).
   function clearAll() {
-    results = {};
     confirmClear = false;
-    clearState();
+    if (clearState()) {
+      results = {};
+      touched = {};
+      storageBlocked = false;
+    } else {
+      clearFailed = true;
+    }
     showTopics();
   }
 
@@ -339,7 +373,9 @@
   function recordResult() {
     var result = Quiz.getResult(round);
     if (result) {
-      results[Quiz.unitId(round.topicId, round.level)] = result;
+      var id = Quiz.unitId(round.topicId, round.level);
+      results[id] = result;
+      touched[id] = true;
       saveState();
     }
   }
@@ -434,7 +470,9 @@
       })
       .then(function (raw) {
         data = Quiz.loadData(raw);
-        var saved = Quiz.restoreState(readStorage(), data.topics);
+        var storedText = readStorage();
+        storageBlocked = Quiz.hasOtherVersion(storedText);
+        var saved = Quiz.restoreState(storedText, data.topics);
         results = saved.results;
         restoredNotice = saved.restoredCount;
         if (saved.level) level = saved.level;

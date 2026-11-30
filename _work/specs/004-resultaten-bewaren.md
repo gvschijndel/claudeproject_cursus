@@ -70,6 +70,8 @@ De scores van afgeronde quizzen blijven bewaard in de browser en staan bij een v
 | FR-008 | Bewaarde gegevens die onbruikbaar zijn (kapot, van een andere versie, met onmogelijke scores of onbekende onderwerpen) worden genegeerd, zonder foutmelding. Geldige delen blijven bruikbaar. | Must     | US-010     |
 | FR-009 | Kan het systeem niet bewaren (opslag niet beschikbaar of geweigerd), dan werkt de quiz gewoon door en meldt het systeem dat resultaten niet worden bewaard.            | Must     | US-010     |
 | FR-010 | Het systeem bewaart alleen scores per onderwerp en niveau en het gekozen niveau; geen vragen, antwoorden of persoonsgegevens.                                        | Must     | US-010     |
+| FR-011 | Bij het bewaren wordt samengevoegd met wat al bewaard is: resultaten uit een ander tabblad en niet herkende onderdelen blijven staan, en alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score. Bewaarde gegevens van een andere versie worden niet overschreven; de cursist krijgt daar een melding van. | Must     | US-010     |
+| FR-012 | Lukt het wissen niet, dan blijven de resultaten zichtbaar en meldt het systeem dat het wissen niet gelukt is.                                                      | Must     | US-010     |
 
 ## 4. Acceptance Scenarios
 
@@ -178,6 +180,35 @@ Then bevatten de bewaarde gegevens alleen het gekozen niveau en per onderwerp en
   And bevatten ze geen vraagteksten, antwoorden of persoonsgegevens
 ```
 
+### SC-013: Twee tabbladen overschrijven elkaars resultaten niet (FR-011)
+
+```gherkin
+Given de app staat in twee tabbladen open
+When de cursist in het ene tabblad "Prompten" afrondt en in het andere tabblad "Context en geheugen"
+Then zijn beide resultaten bewaard
+  And zien beide resultaten bij een volgende sessie
+```
+
+### SC-014: Gegevens van een andere versie blijven ongemoeid (FR-011)
+
+```gherkin
+Given er staan bewaarde gegevens van een andere versie van het formaat
+When de cursist de app opent en een quiz afrondt
+Then meldt het systeem dat er bewaarde resultaten van een andere versie staan
+  And blijven die bewaarde gegevens ongewijzigd
+  And blijft de voortgang binnen de sessie wel zichtbaar
+```
+
+### SC-015: Wissen lukt niet (FR-012)
+
+```gherkin
+Given er zijn resultaten bewaard
+  And de browser staat het verwijderen van opgeslagen gegevens niet toe
+When de cursist de resultaten probeert te wissen en bevestigt
+Then meldt het systeem dat het wissen niet gelukt is
+  And blijven de resultaten zichtbaar
+```
+
 ## 5. Domain Model
 
 _Dit spec bouwt voort op het domeinmodel van [spec 002](002-eindscore-en-voortgang.md) en [spec 003](003-niveaus.md). Hieronder staat wat nieuw is._
@@ -220,6 +251,9 @@ Geen nieuwe waardeobjecten.
 - **Laatste score telt**: per eenheid is alleen de laatst afgeronde score bewaard (FR-004).
 - **Alleen afgeronde quizzen**: een quiz die niet is afgerond, wordt niet bewaard (FR-005).
 - **Lokaal**: de gegevens staan alleen in de browser op dit apparaat en verlaten het apparaat niet.
+- **Samenvoegen bij het opslaan**: de opslag wordt niet overschreven met wat in het geheugen staat, maar samengevoegd met wat al bewaard is; alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score (FR-011).
+- **Andere versie blijft ongemoeid**: bewaarde gegevens met een andere formaatversie worden niet overschreven, omdat ze van een nieuwere versie van de quiz kunnen zijn.
+- **Wissen is eerlijk**: het geheugen wordt alleen leeggemaakt als het wissen in de opslag gelukt is (FR-012).
 
 ## 6. Non-Functional Requirements
 
@@ -239,7 +273,7 @@ Geen nieuwe waardeobjecten.
 | EC-3 | Een bewaard onderwerp bestaat niet meer in het vragenbestand                           | Dat resultaat wordt genegeerd; de rest blijft bruikbaar.                                                                  |
 | EC-4 | De cursist wist de browsergegevens                                                     | De resultaten zijn weg; de app start met een lege voortgang.                                                              |
 | EC-5 | De cursist gebruikt een andere browser of een ander apparaat                           | Daar zijn de resultaten niet beschikbaar; ze zijn niet gesynchroniseerd.                                                  |
-| EC-6 | Twee tabbladen van de app staan tegelijk open                                          | Elk tabblad schrijft de volledige toestand weg; het laatst opgeslagen tabblad bepaalt wat bewaard blijft. Zie open vraag 2. |
+| EC-6 | Twee tabbladen van de app staan tegelijk open                                          | Bij het opslaan wordt per eenheid samengevoegd: resultaten van het andere tabblad blijven bewaard. Rondt men in beide dezelfde eenheid af, dan wint de laatste. Het andere tabblad ziet nieuwe resultaten pas na herladen (zie SC-013). |
 | EC-7 | De cursist rondt een quiz af terwijl de opslag vol is of schrijven mislukt             | De score blijft binnen de sessie zichtbaar; het systeem meldt dat bewaren niet lukt.                                      |
 | EC-8 | De cursist breekt een quiz af nadat alle vragen zijn beantwoord                        | De quiz telt als afgerond (spec 002, EC-2) en wordt dus wel bewaard.                                                      |
 
@@ -247,7 +281,7 @@ Geen nieuwe waardeobjecten.
 
 | ID      | Criterion                                                                                                          |
 | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| SUC-001 | Alle acceptatiescenario's (SC-001 t/m SC-012) slagen.                                                              |
+| SUC-001 | Alle acceptatiescenario's (SC-001 t/m SC-015) slagen.                                                              |
 | SUC-002 | Na het sluiten en opnieuw openen van de app staan alle afgeronde scores en het niveau weer zoals ze waren.          |
 | SUC-003 | De bewaarde gegevens zijn kleiner dan 5 KB bij 15 afgeronde eenheden.                                              |
 | SUC-004 | De cursist kan alle bewaarde resultaten in twee stappen (wissen, bevestigen) verwijderen.                           |
@@ -281,7 +315,7 @@ Geen nieuwe waardeobjecten.
 | #   | Question                                                                                                                                  | Owner | Status | Resolution |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----- | ------ | ---------- |
 | 1   | Het bewaren en terugzetten is nog niet door de cursist in een echte browser uitgeprobeerd (de tests gebruiken een nagebootste opslag).      | gjvs  | Open   |            |
-| 2   | Bij twee tabbladen tegelijk wint het laatst opgeslagen tabblad. Is dat acceptabel, of moet het tabblad eerst de bewaarde toestand samenvoegen? | gjvs  | Open   |            |
+| 2   | Bij twee tabbladen tegelijk wint het laatst opgeslagen tabblad. Is dat acceptabel, of moet het tabblad eerst de bewaarde toestand samenvoegen? | gjvs  | Closed | Samenvoegen per eenheid bij het opslaan (naar aanleiding van de code review van PR #9); zie FR-011 en SC-013. |
 
 ---
 

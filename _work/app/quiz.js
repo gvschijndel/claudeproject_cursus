@@ -333,9 +333,54 @@
     return out;
   }
 
+  function parseObject(text) {
+    try {
+      var value = JSON.parse(text);
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Staat er al iets bewaard van een andere versie van het formaat? Dan blijft dat onaangeraakt:
+  // het kan van een nieuwere versie van de quiz zijn.
+  function hasOtherVersion(text) {
+    if (typeof text !== 'string') return false;
+    var raw = parseObject(text);
+    return !!raw && typeof raw.version === 'number' && raw.version !== STORAGE_VERSION;
+  }
+
+  // Bepaalt wat er wordt weggeschreven. In plaats van de hele opslag te overschrijven met wat in het
+  // geheugen staat, wordt er samengevoegd: wat al is bewaard blijft staan (ook resultaten uit een
+  // ander tabblad en onderdelen die bij het terugzetten zijn genegeerd), en alleen de eenheden in
+  // `touched` (in deze sessie afgerond) worden vervangen. Bewaarde gegevens van een andere versie
+  // worden niet overschreven (blocked). Kapotte gegevens worden wel vervangen.
+  function mergeState(storedText, state, touched) {
+    if (hasOtherVersion(storedText)) return { text: null, blocked: true };
+    var stored = typeof storedText === 'string' ? parseObject(storedText) : null;
+    var results = {};
+    if (stored && stored.version === STORAGE_VERSION && stored.results &&
+        typeof stored.results === 'object' && !Array.isArray(stored.results)) {
+      Object.keys(stored.results).forEach(function (id) {
+        var r = stored.results[id];
+        if (r && typeof r === 'object') results[id] = r;
+      });
+    }
+    Object.keys(touched || {}).forEach(function (id) {
+      var r = state && state.results && state.results[id];
+      if (r) results[id] = { topicId: r.topicId, level: r.level, correctCount: r.correctCount, totalCount: r.totalCount };
+    });
+    return {
+      text: JSON.stringify({ version: STORAGE_VERSION, level: state ? state.level : null, results: results }),
+      blocked: false
+    };
+  }
+
   return {
     OPTION_COUNT: OPTION_COUNT,
     STORAGE_VERSION: STORAGE_VERSION,
+    hasOtherVersion: hasOtherVersion,
+    mergeState: mergeState,
     serializeState: serializeState,
     restoreState: restoreState,
     LEVELS: LEVELS,
