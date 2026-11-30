@@ -10,6 +10,7 @@
 
   var data = null;   // { topics, skipped }
   var round = null;  // lopende QuizRound
+  var results = {};  // laatst afgeronde resultaat per onderwerp, alleen in deze sessie (spec 002)
 
   // Kleine helper om elementen te bouwen. Tekst gaat via textContent, nooit via innerHTML.
   function el(tag, props, children) {
@@ -51,15 +52,31 @@
       }));
     }
 
+    var progressById = {};
+    Quiz.buildProgress(data.topics, results).forEach(function (p) { progressById[p.topicId] = p; });
+
     var list = el('ul', { class: 'list' });
     data.topics.forEach(function (topic) {
       var count = topic.questions.length;
       var empty = count === 0; // EC-3
+      var p = progressById[topic.id];
+      var status;
+      // Voortgang per onderwerp (spec 002, FR-007 t/m FR-009); goed/fout/zwakste ook als tekst (NFR-004).
+      if (p.status === 'done') {
+        status = p.correctCount + ' van ' + p.totalCount + ' goed';
+        if (p.isWeakest) status += ' · zwakste onderwerp';
+      } else {
+        status = 'nog niet gedaan';
+      }
+      var classes = p.isWeakest ? 'topic is-weakest' : 'topic';
       var button = el('button', {
         type: 'button',
-        text: empty ? topic.name + ' (geen vragen beschikbaar)' : topic.name + ' (' + count + ' vragen)',
+        class: classes,
         onclick: function () { startTopic(topic.id); }
-      });
+      }, [
+        el('span', { class: 'topic-name', text: empty ? topic.name + ' (geen vragen beschikbaar)' : topic.name + ' (' + count + ' vragen)' }),
+        el('span', { class: 'tag', text: status })
+      ]);
       if (empty) button.disabled = true;
       list.appendChild(el('li', {}, [button]));
     });
@@ -162,31 +179,80 @@
 
   function goNext() {
     if (!Quiz.next(round)) return;
-    if (round.status === 'completed') showFinished();
-    else showQuestion(null);
+    if (Quiz.isFinished(round)) {
+      recordResult();
+      showFinished();
+    } else {
+      showQuestion(null);
+    }
   }
 
-  // FR-013: terug naar de onderwerpkeuze, de ronde wordt afgebroken en niet bewaard
+  // Een afgeronde ronde telt mee voor de voortgang; per onderwerp telt de laatst afgeronde (FR-010).
+  // Een afgebroken ronde telt nergens mee (FR-006, EC-8).
+  function recordResult() {
+    var result = Quiz.getResult(round);
+    if (result) results[round.topicId] = result;
+  }
+
+  // FR-013 (spec 001): terug naar de onderwerpkeuze, een onvoltooide ronde wordt afgebroken.
+  // Spec 002, EC-2: is de laatste vraag al beantwoord, dan is de ronde afgerond en telt hij mee.
   function abortRound() {
     Quiz.abort(round);
+    recordResult();
     showTopics();
   }
 
-  // --- Scherm: quiz afgerond (FR-007) -----------------------------------------
+  // --- Scherm: quiz afgerond met eindscore (spec 001 FR-007, spec 002 FR-001 t/m FR-005) ----
+  function answerDetails(item, showCorrect) {
+    var children = [
+      el('p', { class: 'review-question', text: item.text }),
+      el('p', { text: 'Jouw antwoord: ' + item.chosenText })
+    ];
+    if (showCorrect) children.push(el('p', { text: 'Juiste antwoord: ' + item.correctText }));
+    children.push(el('p', { class: 'hint', text: item.explanation }));
+    return el('li', { class: 'review-item' }, children);
+  }
+
   function showFinished() {
     var topic = topicById(round.topicId);
-    render([
+    var result = Quiz.getResult(round);
+
+    var nodes = [
       el('h2', { text: 'Quiz afgerond', tabindex: '-1', 'data-autofocus': '' }),
-      el('p', { text: 'Je hebt alle ' + round.questions.length + ' vragen over “' + topic.name + '” beantwoord.' }),
-      el('div', { class: 'actions' }, [
-        el('button', {
-          type: 'button',
-          class: 'primary',
-          text: 'Kies een nieuw onderwerp',
-          onclick: showTopics
-        })
+      el('p', { text: 'Je hebt alle ' + result.totalCount + ' vragen over “' + topic.name + '” beantwoord.' }),
+      el('div', { class: 'score', role: 'status' }, [
+        el('p', { class: 'score-main', text: result.correctCount + ' van ' + result.totalCount + ' goed' }),
+        el('p', { text: result.percentage + '% · ' + result.rating })
       ])
-    ]);
+    ];
+
+    // Foute vragen (FR-004); alles goed meldt dat (SC-005)
+    if (result.wrong.length === 0) {
+      nodes.push(el('p', { class: 'feedback good', text: 'Alle vragen waren goed!' }));
+    } else {
+      nodes.push(el('h3', { text: 'Foute vragen (' + result.wrong.length + ')' }));
+      nodes.push(el('ul', { class: 'review' }, result.wrong.map(function (item) { return answerDetails(item, true); })));
+    }
+
+    // Goed beantwoorde vragen terugkijken (FR-005); geen goede vragen meldt dat (EC-3)
+    if (result.correct.length === 0) {
+      nodes.push(el('p', { class: 'hint', text: 'Er waren geen goed beantwoorde vragen.' }));
+    } else {
+      nodes.push(el('details', {}, [
+        el('summary', { text: 'Goed beantwoorde vragen (' + result.correct.length + ')' }),
+        el('ul', { class: 'review' }, result.correct.map(function (item) { return answerDetails(item, false); }))
+      ]));
+    }
+
+    nodes.push(el('div', { class: 'actions' }, [
+      el('button', {
+        type: 'button',
+        class: 'primary',
+        text: 'Kies een nieuw onderwerp',
+        onclick: showTopics
+      })
+    ]));
+    render(nodes);
   }
 
   // --- Fout bij laden (EC-1) --------------------------------------------------
