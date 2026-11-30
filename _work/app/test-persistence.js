@@ -204,3 +204,18 @@ test('wat is samengevoegd kan weer worden teruggezet', () => {
   assert.equal(back.restoredCount, 2);
   assert.equal(back.ignoredCount, 0);
 });
+
+test('een niet-numerieke of vreemde versie telt ook als "andere versie" en wordt niet overschreven', () => {
+  ['{"version":"2"}', '{"version":null}', '{"version":[1]}', '{"version":2.5}', '{"version":0}', '{"version":false}'].forEach(text => {
+    assert.equal(Quiz.hasOtherVersion(text), true, text);
+    const m = Quiz.mergeState(text, { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 8, 10) } }, { 'prompting:easy': true });
+    assert.equal(m.blocked, true, text);
+    assert.equal(m.text, null, text);
+  });
+});
+
+test('een object zonder versie of met onze versie telt niet als "andere versie"', () => {
+  ['{}', '{"results":{}}', '{"version":1}'].forEach(text => {
+    assert.equal(Quiz.hasOtherVersion(text), false, text);
+  });
+});

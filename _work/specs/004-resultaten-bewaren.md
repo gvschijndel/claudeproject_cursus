@@ -65,12 +65,12 @@ De scores van afgeronde quizzen blijven bewaard in de browser en staan bij een v
 | FR-003 | Het systeem onthoudt het laatst gekozen niveau en gebruikt dat bij het starten.                                                                                      | Must     | US-010     |
 | FR-004 | Per onderwerp en niveau is alleen de laatst afgeronde score bewaard; een nieuwe score vervangt de vorige.                                                            | Must     | US-010     |
 | FR-005 | Een afgebroken quiz wordt niet bewaard.                                                                                                                              | Must     | US-010     |
-| FR-006 | De cursist kan alle bewaarde resultaten wissen. Het systeem vraagt eerst om bevestiging.                                                                             | Must     | US-010     |
+| FR-006 | De cursist kan alle bewaarde resultaten wissen. Het systeem vraagt eerst om bevestiging. Dit kan ook als er bewaarde gegevens van een andere versie staan; de bevestiging waarschuwt dan dat die ook verdwijnen. | Must     | US-010     |
 | FR-007 | Na het terugzetten meldt het systeem eenmalig dat er resultaten zijn teruggezet, en de onderwerpkeuze meldt dat resultaten in deze browser worden bewaard.            | Should   | US-010     |
 | FR-008 | Bewaarde gegevens die onbruikbaar zijn (kapot, van een andere versie, met onmogelijke scores of onbekende onderwerpen) worden genegeerd, zonder foutmelding. Geldige delen blijven bruikbaar. | Must     | US-010     |
 | FR-009 | Kan het systeem niet bewaren (opslag niet beschikbaar of geweigerd), dan werkt de quiz gewoon door en meldt het systeem dat resultaten niet worden bewaard.            | Must     | US-010     |
 | FR-010 | Het systeem bewaart alleen scores per onderwerp en niveau en het gekozen niveau; geen vragen, antwoorden of persoonsgegevens.                                        | Must     | US-010     |
-| FR-011 | Bij het bewaren wordt samengevoegd met wat al bewaard is: resultaten uit een ander tabblad en niet herkende onderdelen blijven staan, en alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score. Bewaarde gegevens van een andere versie worden niet overschreven; de cursist krijgt daar een melding van. | Must     | US-010     |
+| FR-011 | Bij het bewaren wordt samengevoegd met wat al bewaard is: resultaten uit een ander tabblad en niet herkende onderdelen blijven staan, en alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score. Bewaarde gegevens die een andere versie van het formaat opgeven (ook als die geen getal is) worden niet overschreven; de cursist krijgt daar een melding van. | Must     | US-010     |
 | FR-012 | Lukt het wissen niet, dan blijven de resultaten zichtbaar en meldt het systeem dat het wissen niet gelukt is.                                                      | Must     | US-010     |
 
 ## 4. Acceptance Scenarios
@@ -209,6 +209,17 @@ Then meldt het systeem dat het wissen niet gelukt is
   And blijven de resultaten zichtbaar
 ```
 
+### SC-016: Gegevens van een andere versie wissen (FR-006, FR-011)
+
+```gherkin
+Given er staan bewaarde gegevens van een andere versie van het formaat
+When de cursist "Resultaten wissen" kiest
+Then waarschuwt de bevestiging dat ook die gegevens verdwijnen
+When de cursist "Ja, wis alles" bevestigt
+Then zijn de gegevens van de andere versie gewist
+  And worden nieuwe resultaten daarna weer bewaard
+```
+
 ## 5. Domain Model
 
 _Dit spec bouwt voort op het domeinmodel van [spec 002](002-eindscore-en-voortgang.md) en [spec 003](003-niveaus.md). Hieronder staat wat nieuw is._
@@ -252,7 +263,7 @@ Geen nieuwe waardeobjecten.
 - **Alleen afgeronde quizzen**: een quiz die niet is afgerond, wordt niet bewaard (FR-005).
 - **Lokaal**: de gegevens staan alleen in de browser op dit apparaat en verlaten het apparaat niet.
 - **Samenvoegen bij het opslaan**: de opslag wordt niet overschreven met wat in het geheugen staat, maar samengevoegd met wat al bewaard is; alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score (FR-011).
-- **Andere versie blijft ongemoeid**: bewaarde gegevens met een andere formaatversie worden niet overschreven, omdat ze van een nieuwere versie van de quiz kunnen zijn.
+- **Andere versie blijft ongemoeid**: bewaarde gegevens die een andere formaatversie opgeven (ook een niet-numerieke) worden niet overschreven, omdat ze van een nieuwere versie van de quiz kunnen zijn. Een object zonder versie telt als kapot en wordt wel vervangen. De cursist kan ze wel zelf wissen (FR-006).
 - **Wissen is eerlijk**: het geheugen wordt alleen leeggemaakt als het wissen in de opslag gelukt is (FR-012).
 
 ## 6. Non-Functional Requirements
@@ -281,7 +292,7 @@ Geen nieuwe waardeobjecten.
 
 | ID      | Criterion                                                                                                          |
 | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| SUC-001 | Alle acceptatiescenario's (SC-001 t/m SC-015) slagen.                                                              |
+| SUC-001 | Alle acceptatiescenario's (SC-001 t/m SC-016) slagen.                                                              |
 | SUC-002 | Na het sluiten en opnieuw openen van de app staan alle afgeronde scores en het niveau weer zoals ze waren.          |
 | SUC-003 | De bewaarde gegevens zijn kleiner dan 5 KB bij 15 afgeronde eenheden.                                              |
 | SUC-004 | De cursist kan alle bewaarde resultaten in twee stappen (wissen, bevestigen) verwijderen.                           |

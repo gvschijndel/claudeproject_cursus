@@ -211,3 +211,26 @@ test('lukt het wissen daarna wel, dan werkt het gewoon', async () => {
   assert.ok(buttons('topic').every(b => /nog niet gedaan/.test(b.textContent)));
   assert.equal(storage.getItem(KEY), null);
 });
+
+test('bij gegevens van een andere versie kan de cursist die toch wissen, en daarna wordt weer bewaard', async () => {
+  const storage = new FakeStorage();
+  const foreign = JSON.stringify({ version: 'x2', level: 'hard', results: {} });
+  storage.setItem(KEY, foreign);
+  await startSession(storage);
+  assert.ok(notices().some(t => /andere versie/.test(t)));
+  assert.ok(byText('Resultaten wissen'), 'de wisknop is er ook als er niets terug te zetten viel');
+
+  byText('Resultaten wissen').click();
+  assert.match(app.textContent, /ook de bewaarde gegevens van de andere versie/, 'de bevestiging waarschuwt hiervoor');
+  byText('Ja, wis alles').click();
+  assert.equal(storage.getItem(KEY), null, 'de gegevens van de andere versie zijn gewist');
+  assert.ok(!notices().some(t => /andere versie/.test(t)), 'de melding verdwijnt');
+
+  playTopic(0);
+  assert.ok(JSON.parse(storage.getItem(KEY)).results['prompting:easy'], 'daarna wordt weer bewaard');
+});
+
+test('zonder bewaarde gegevens en zonder resultaten is er geen wisknop', async () => {
+  await startSession(new FakeStorage());
+  assert.equal(byText('Resultaten wissen'), undefined);
+});

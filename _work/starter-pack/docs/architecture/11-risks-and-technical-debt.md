@@ -25,7 +25,7 @@ Gesorteerd op prioriteit (hoogste eerst). Kans en impact zijn een inschatting.
 
 | Item | Description | Effort | Priority |
 | ---- | ----------- | ------ | -------- |
-| Geen browsertests voor `app.js` | 85 tests, alle geslaagd; `app.js` heeft alleen rooktests met nagebootste DOM en nagebootste `localStorage` (`test-ui.js`, `test-ui-persistence.js`). Uiterlijk, animaties, confetti en echte toetsenbordbediening zijn niet getest | Midden | Midden |
+| Geen browsertests voor `app.js` | 89 tests, alle geslaagd; `app.js` heeft alleen rooktests met nagebootste DOM en nagebootste `localStorage` (`test-ui.js`, `test-ui-persistence.js`). Uiterlijk, animaties, confetti en echte toetsenbordbediening zijn niet getest | Midden | Midden |
 | Niet-functionele eisen niet gemeten | Prestatie (200 ms, 1 s) en schaalbaarheid (200 vragen) niet gemeten; contrast eenmalig berekend met een script dat niet in de repo staat, geen geautomatiseerde test | Midden | Midden |
 | Spec 003 en 004 achteraf geschreven | Spec 003 (niveaus) en spec 004 (resultaten bewaren) zijn zonder het interview van `/spec` geschreven en staan op In Review (issue #7 en #8 open); schermen van spec 003 niet door de gebruiker bekeken, bewaren niet in een echte browser geprobeerd | Laag | Midden |
 | Specs 001-003 aangepast voor spec 004 | Het niet-doel "niets bewaren" is vervallen en NFR-003 is herschreven; de wiki-kopie en andere verwijzingen moeten dit volgen | Laag | Laag |

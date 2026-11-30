@@ -211,10 +211,10 @@
     nodes.push(list);
 
     // Bewaarde resultaten kunnen worden gewist; eerst vragen we om bevestiging.
-    if (Object.keys(results).length > 0) {
+    if (Object.keys(results).length > 0 || storageBlocked) {
       if (confirmClear) {
         nodes.push(el('div', { class: 'clear-box', role: 'group', 'aria-label': 'Resultaten wissen' }, [
-          el('p', { text: 'Alle bewaarde resultaten wissen? Dit kan niet ongedaan worden gemaakt.' }),
+          el('p', { text: 'Alle bewaarde resultaten wissen? Dit kan niet ongedaan worden gemaakt.' + (storageBlocked ? ' Hiermee verdwijnen ook de bewaarde gegevens van de andere versie.' : '') }),
           el('div', { class: 'actions' }, [
             el('button', { type: 'button', class: 'danger', 'data-autofocus': '', text: 'Ja, wis alles', onclick: clearAll }),
             el('button', { type: 'button', class: 'secondary', text: 'Annuleren', onclick: function () { confirmClear = false; showTopics(); } })
