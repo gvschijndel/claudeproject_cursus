@@ -21,7 +21,7 @@
 | --------------- | ----------------------------------------------------------------------- |
 | Feature ID      | 001                                                                     |
 | Stories         | 001, 002, 003                                                           |
-| Status          | Draft                                                                   |
+| Status          | Implemented                                                             |
 | Author          | gjvs                                                                    |
 | Created         | 2026-11-30                                                              |
 | Last updated    | 2026-11-30                                                              |
