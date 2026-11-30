@@ -26,9 +26,9 @@ flowchart LR
 | `_work/app/app.js` | UI (449 regels) in een IIFE. Gebruikt `window.Quiz`, `fetch` en `localStorage`. Houdt de state in geheugen en bewaart scores en niveau in de browser. |
 | `_work/questions/claude-questions.json` | Vragenbestand: `title`, `language`, `note`, 5 Topics, 100 vragen (20 per Topic: 10 `easy` en 10 `hard`, per vraag `difficulty`). |
 | Browseropslag (`localStorage`) | Externe afhankelijkheid van `app.js`: sleutel `claude-quiz-state-v1`, alleen scores per eenheid en het niveau, per browser en apparaat. Kan ontbreken of falen (privémodus); de quiz werkt dan door. |
-| `_work/app/test.js`, `test-spec002.js`, `test-levels.js`, `test-persistence.js` | `node:test`, 69 tests op de logica in `quiz.js` (17, 17, 16 en 19); lezen het vragenbestand. |
-| `_work/app/test-ui.js`, `test-ui-persistence.js` | `node:test`, 16 UI-tests van `app.js` (1 rooktest en 15 voor bewaren) tegen een nagebootste DOM en `FakeStorage`, geen echte browser of echte `localStorage`. |
-| `_work/app/fake-dom.js` | Hulpbestand (33 regels, geen tests): nagebootste DOM (`El`) en `FakeStorage`. In totaal 85 tests in zes bestanden. |
+| `_work/app/test.js`, `test-spec002.js`, `test-levels.js`, `test-persistence.js` | `node:test`, 73 tests op de logica in `quiz.js` (17, 17, 16 en 23); lezen het vragenbestand. |
+| `_work/app/test-ui.js`, `test-ui-persistence.js` | `node:test`, 19 UI-tests van `app.js` (1 rooktest en 18 voor bewaren) tegen een nagebootste DOM en `FakeStorage`, geen echte browser of echte `localStorage`. |
+| `_work/app/fake-dom.js` | Hulpbestand (33 regels, geen tests): nagebootste DOM (`El`) en `FakeStorage`. In totaal 92 tests in zes bestanden. |
 
 ## Level 2: Component Details
 

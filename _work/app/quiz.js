@@ -342,12 +342,13 @@
     }
   }
 
-  // Staat er al iets bewaard van een andere versie van het formaat? Dan blijft dat onaangeraakt:
-  // het kan van een nieuwere versie van de quiz zijn.
+  // Staat er al iets bewaard dat een andere versie van het formaat opgeeft? Dan blijft dat onaangeraakt:
+  // het kan van een nieuwere versie van de quiz zijn. Dat geldt voor elke opgegeven versie die niet de onze
+  // is, ook als die geen getal is (bijvoorbeeld "2"). Een object zonder versie telt als kapot.
   function hasOtherVersion(text) {
     if (typeof text !== 'string') return false;
     var raw = parseObject(text);
-    return !!raw && typeof raw.version === 'number' && raw.version !== STORAGE_VERSION;
+    return !!raw && raw.version !== undefined && raw.version !== STORAGE_VERSION;
   }
 
   // Bepaalt wat er wordt weggeschreven. In plaats van de hele opslag te overschrijven met wat in het

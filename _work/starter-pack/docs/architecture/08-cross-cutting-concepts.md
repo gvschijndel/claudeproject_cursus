@@ -146,7 +146,7 @@ Niet van toepassing: geen configuratiebestand en geen omgevingen. Het pad van he
 | Aspect | Stand |
 |---|---|
 | Framework | `node:test`; uitvoeren met `node --test _work/app` |
-| Omvang | 85 tests in zes bestanden: [test.js](../../../app/test.js), [test-spec002.js](../../../app/test-spec002.js), [test-levels.js](../../../app/test-levels.js), [test-ui.js](../../../app/test-ui.js), [test-persistence.js](../../../app/test-persistence.js) en [test-ui-persistence.js](../../../app/test-ui-persistence.js); hulpbestand [fake-dom.js](../../../app/fake-dom.js) (nagebootste DOM en `FakeStorage`) |
+| Omvang | 92 tests in zes bestanden: [test.js](../../../app/test.js), [test-spec002.js](../../../app/test-spec002.js), [test-levels.js](../../../app/test-levels.js), [test-ui.js](../../../app/test-ui.js), [test-persistence.js](../../../app/test-persistence.js) en [test-ui-persistence.js](../../../app/test-ui-persistence.js); hulpbestand [fake-dom.js](../../../app/fake-dom.js) (nagebootste DOM en `FakeStorage`) |
 | Dekking | Logica in `quiz.js` (ook bewaren/terugzetten: validatie, grootte) en de echte vragen (100 geldig: 5 Topics van 20, per Topic 10 easy + 10 hard) |
 | UI-tests / browsertests | Geen browsertests. `test-ui.js` en `test-ui-persistence.js` draaien `app.js` tegen een nagebootste DOM en `localStorage` (bewaren, terugzetten, wissen met bevestiging, kapotte of ontbrekende opslag); toetsen geen uiterlijk |
 | Handmatig | UI van spec 001 en 002 door de gebruiker in de browser uitgeprobeerd (gemeld: werkt); de nieuwe schermen van spec 003 (In Review) en van spec 004 (In Review, bewaren en wissen) nog niet in een browser bekeken; toetsenbord niet apart bevestigd |

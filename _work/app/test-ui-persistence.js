@@ -211,3 +211,40 @@ test('lukt het wissen daarna wel, dan werkt het gewoon', async () => {
   assert.ok(buttons('topic').every(b => /nog niet gedaan/.test(b.textContent)));
   assert.equal(storage.getItem(KEY), null);
 });
+
+test('bij gegevens van een andere versie kan de cursist die toch wissen, en daarna wordt weer bewaard', async () => {
+  const storage = new FakeStorage();
+  const foreign = JSON.stringify({ version: 'x2', level: 'hard', results: {} });
+  storage.setItem(KEY, foreign);
+  await startSession(storage);
+  assert.ok(notices().some(t => /andere versie/.test(t)));
+  assert.ok(byText('Resultaten wissen'), 'de wisknop is er ook als er niets terug te zetten viel');
+
+  byText('Resultaten wissen').click();
+  assert.match(app.textContent, /ook de bewaarde gegevens van de andere versie/, 'de bevestiging waarschuwt hiervoor');
+  byText('Ja, wis alles').click();
+  assert.equal(storage.getItem(KEY), null, 'de gegevens van de andere versie zijn gewist');
+  assert.ok(!notices().some(t => /andere versie/.test(t)), 'de melding verdwijnt');
+
+  playTopic(0);
+  assert.ok(JSON.parse(storage.getItem(KEY)).results['prompting:easy'], 'daarna wordt weer bewaard');
+});
+
+test('zonder bewaarde gegevens en zonder resultaten is er geen wisknop', async () => {
+  await startSession(new FakeStorage());
+  assert.equal(byText('Resultaten wissen'), undefined);
+});
+
+test('mislukt het wissen terwijl gegevens van een andere versie blokkeren, dan blijft alles zoals het was', async () => {
+  const storage = new FakeStorage();
+  const foreign = JSON.stringify({ version: 2, level: 'easy', results: {} });
+  storage.setItem(KEY, foreign);
+  await startSession(storage);
+  storage.removeBroken = true;
+  byText('Resultaten wissen').click();
+  byText('Ja, wis alles').click();
+  assert.ok(notices().some(t => /wissen is niet gelukt/.test(t)), 'melding dat wissen niet gelukt is');
+  assert.ok(notices().some(t => /andere versie/.test(t)), 'de blokkade blijft gemeld');
+  assert.equal(storage.getItem(KEY), foreign, 'de opslag is ongewijzigd');
+  assert.ok(byText('Resultaten wissen'), 'de cursist kan het opnieuw proberen');
+});
