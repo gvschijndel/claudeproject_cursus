@@ -26,7 +26,7 @@
 | Created         | 2026-11-30                                                              |
 | Last updated    | 2026-11-30                                                              |
 | Epic / Parent   | Story map: [_work/product/story-map.md](../product/story-map.md)        |
-| Arc42 reference | Nog niet ingevuld (de architectuurdocs zijn nog leeg)                   |
+| Arc42 reference | [Architectuurdocs](../starter-pack/docs/architecture/00-table-of-contents.md): secties 3, 5, 6, 8, 9 en 10 |
 
 ### 1.1 Problem Statement
 
@@ -329,12 +329,12 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 
 | Arc42 Section                      | Relevance to This Feature                                  |
 | ---------------------------------- | ---------------------------------------------------------- |
-| 3. Context & Scope                 | Nog niet ingevuld                                          |
-| 5. Building Block View             | Nog niet ingevuld                                          |
-| 6. Runtime View                    | Nog niet ingevuld                                          |
-| 8. Crosscutting Concepts           | Nog niet ingevuld                                          |
-| 9. Architecture Decisions (ADRs)   | Nog niet ingevuld; het platform is gekozen: webapp in de browser (zie sectie 10) |
-| 10. Quality Requirements           | Nog niet ingevuld                                          |
+| 3. Context & Scope                 | [System Scope and Context](../starter-pack/docs/architecture/03-system-scope-and-context.md): de cursist en het vragenbestand, geen externe systemen |
+| 5. Building Block View             | [Building Block View](../starter-pack/docs/architecture/05-building-block-view.md): `quiz.js` (logica), `app.js` (scherm) en het vragenbestand |
+| 6. Runtime View                    | [Runtime View](../starter-pack/docs/architecture/06-runtime-view.md): een onderwerp kiezen, een vraag beantwoorden, quiz afronden of stoppen |
+| 8. Crosscutting Concepts           | [Cross-cutting Concepts](../starter-pack/docs/architecture/08-cross-cutting-concepts.md): domeinmodel, foutafhandeling, testen, toegankelijkheid |
+| 9. Architecture Decisions (ADRs)   | [Architecture Decisions](../starter-pack/docs/architecture/09-architecture-decisions.md): ADR-001 (webapp), ADR-002, ADR-003, ADR-005, ADR-006, ADR-007, ADR-008, ADR-011, ADR-012 |
+| 10. Quality Requirements           | [Quality Requirements](../starter-pack/docs/architecture/10-quality-requirements.md): Q-01 t/m Q-11 (NFR-001 t/m NFR-005 van dit spec) |
 
 ## 10. Open Questions
 
@@ -355,7 +355,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
   - [x] Domain rules and invariants are listed
   - [x] Edge cases cover failure modes, not just happy paths
   - [x] Non-functional requirements are specific and measurable
-  - [ ] Arc42 references point to the right sections (arc42 docs nog leeg)
+  - [x] Arc42 references point to the right sections
   - [x] No more than 3 [NEEDS CLARIFICATION] markers remain
   - [x] Open questions are assigned and have a resolution path
 -->
