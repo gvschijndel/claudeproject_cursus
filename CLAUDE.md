@@ -13,6 +13,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `labs/starter-pack/` is the untouched original. Work on the copy in `_work/starter-pack/` (same structure).
 - The repo is a git repository (branch `main`, remote `origin` = `https://github.com/gvschijndel/claudeproject_cursus`). Commit and push only when asked.
 
+## Integrations (GitHub)
+
+- Issue tracker (project key / board): `gvschijndel/claudeproject_cursus` (GitHub Issues of the repo).
+- Wiki (space key / wiki name): `gvschijndel/claudeproject_cursus` (the repo's Wiki tab).
+- Repositories (organization / project): `gvschijndel` (personal account, no organization).
+
 ## Structure of `labs/starter-pack/`
 
 - `docs/architecture/` — empty arc42 template (sections 00–12: goals, constraints, context, solution strategy, building blocks, runtime, deployment, cross-cutting concepts, decisions, quality, risks, glossary). The files hold only headings, HTML-comment hints and blank tables; filling them in is part of the labs.
