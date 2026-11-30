@@ -274,10 +274,10 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 
 | ID      | Category      | Requirement                                                                                                                                                              |
 | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| NFR-001 | Performance   | Het eindscherm met score, percentage en beoordeling, en de onderwerpkeuze met voortgang, zijn binnen 1 s zichtbaar nadat de cursist ze opent.                           |
+| NFR-001 | Performance   | In een gangbare, actuele browser zijn het eindscherm met score, percentage en beoordeling, en de onderwerpkeuze met voortgang, binnen 1 s zichtbaar nadat de cursist ze opent. |
 | NFR-002 | Correctness   | In 100% van de afgeronde rondes is het aantal goed in de score gelijk aan het aantal antwoorden met isCorrect = waar; percentage en beoordeling kloppen daarmee.        |
 | NFR-003 | Privacy       | Resultaten en voortgang worden niet bewaard buiten de lopende sessie (zie spec 001, NFR-003).                                                                            |
-| NFR-004 | Accessibility | Goed/fout in de terugkijklijst en de markering "zwakste onderwerp" worden niet alleen met kleur getoond maar ook met tekst; het terugkijken is met het toetsenbord te bedienen. |
+| NFR-004 | Accessibility | Goed/fout in de terugkijklijst en de markering "zwakste onderwerp" worden niet alleen met kleur getoond maar ook met tekst; het terugkijken is met het toetsenbord te bedienen en tekst heeft een kleurcontrast van minimaal 4,5:1. |
 
 ## 7. Edge Cases and Error Scenarios
 
@@ -288,7 +288,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 | EC-3 | De cursist heeft alle vragen fout (0 van 10)                                                | Het systeem toont 0%, de beoordeling "Herhaal dit onderwerp" en alle 10 vragen als fout, en meldt dat er geen goed beantwoorde vragen zijn.    |
 | EC-4 | Alle vijf onderwerpen zijn afgerond                                                         | Geen enkel onderwerp staat nog op "nog niet gedaan" en het zwakste onderwerp wordt gemarkeerd (tenzij alle scores gelijk zijn, zie EC-5).      |
 | EC-5 | Alle afgeronde onderwerpen hebben dezelfde score                                            | Er wordt geen zwakste onderwerp gemarkeerd, want niemand is zwakker dan een ander (zie SC-014).                                                |
-| EC-6 | De cursist herlaadt of sluit de app                                                         | Alle resultaten en voortgang zijn weg; bij de volgende start staat elk onderwerp op "nog niet gedaan".                                         |
+| EC-6 | De cursist herlaadt de pagina of sluit het tabblad                                          | Alle resultaten en voortgang zijn weg; bij de volgende start staat elk onderwerp op "nog niet gedaan".                                         |
 | EC-7 | Een vraag in de ronde was ongeldig en is overgeslagen (spec 001, EC-2)                      | De score en het percentage gaan uit van het werkelijke aantal vragen in de ronde, bijvoorbeeld "7 van 9 goed".                                  |
 | EC-8 | De cursist doet een onderwerp opnieuw en breekt die tweede ronde af                         | De eerder afgeronde ronde blijft de voortgang van dat onderwerp.                                                                                |
 
@@ -313,6 +313,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 
 - Er wordt niets bewaard buiten de lopende sessie.
 - De inhoud is in het Nederlands.
+- De app is een webapp die in de browser draait (zie spec 001).
 
 ### 9.3 Architecture References
 
@@ -322,14 +323,14 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 | 5. Building Block View             | Nog niet ingevuld                                          |
 | 6. Runtime View                    | Nog niet ingevuld                                          |
 | 8. Crosscutting Concepts           | Nog niet ingevuld                                          |
-| 9. Architecture Decisions (ADRs)   | Nog niet ingevuld; het platform is nog niet gekozen        |
+| 9. Architecture Decisions (ADRs)   | Nog niet ingevuld; het platform is gekozen: webapp in de browser (zie sectie 10) |
 | 10. Quality Requirements           | Nog niet ingevuld                                          |
 
 ## 10. Open Questions
 
 | #   | Question                                                                                                                             | Owner | Status | Resolution |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------ | ----- | ------ | ---------- |
-| 1   | Op welk platform draait de app (webapp of terminal)? Zie ook open vraag 1 van spec 001. Dit raakt NFR-001 (snelheid) en NFR-004 (toetsenbord). | gjvs  | Open   |            |
+| 1   | Op welk platform draait de app (webapp of terminal)? Zie ook open vraag 1 van spec 001. Dit raakt NFR-001 (snelheid) en NFR-004 (toetsenbord). | gjvs  | Closed | Webapp in de browser (besloten op 2026-11-30); NFR-001, NFR-004, EC-6 en de randvoorwaarden zijn hierop aangepast. |
 
 ---
 

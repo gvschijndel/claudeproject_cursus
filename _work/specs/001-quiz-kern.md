@@ -282,10 +282,10 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 
 | ID      | Category         | Requirement                                                                                                                                                        |
 | ------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| NFR-001 | Performance      | De feedback na het kiezen van een antwoord is binnen 200 ms zichtbaar; het starten van een quiz en het tonen van de volgende vraag duren niet langer dan 1 s.    |
+| NFR-001 | Performance      | In een gangbare, actuele browser is de feedback na het kiezen van een antwoord binnen 200 ms zichtbaar; het starten van een quiz en het tonen van de volgende vraag duren niet langer dan 1 s. |
 | NFR-002 | Reliability      | Bij het laden worden alle vragen gecontroleerd op de domeinregels (4 opties, precies 1 juist, niet-lege uitleg); ongeldige vragen worden niet getoond.            |
 | NFR-003 | Privacy          | Het systeem verzamelt en bewaart geen persoonsgegevens en slaat geen antwoorden op buiten de lopende sessie.                                                      |
-| NFR-004 | Accessibility    | De quiz is volledig met het toetsenbord te bedienen, en goed/fout wordt niet alleen met kleur getoond maar ook met tekst.                                         |
+| NFR-004 | Accessibility    | De webapp is volledig met het toetsenbord te bedienen, tekst heeft een kleurcontrast van minimaal 4,5:1, en goed/fout wordt niet alleen met kleur getoond maar ook met tekst. |
 | NFR-005 | Scalability      | Het systeem werkt zonder merkbare vertraging met ten minste 200 vragen, zodat het vragenbestand kan groeien.                                                      |
 
 ## 7. Edge Cases and Error Scenarios
@@ -296,7 +296,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | EC-2 | Een vraag is ongeldig (niet 4 opties, geen of meerdere juiste antwoorden, geen uitleg) | Die vraag wordt niet getoond en dat wordt gemeld; de ronde bevat de overige geldige vragen.                    |
 | EC-3 | Een onderwerp heeft geen geldige vragen                                                | Het onderwerp is niet te starten en toont een melding dat er geen vragen zijn.                                 |
 | EC-4 | De cursist klikt snel meerdere keren op opties                                         | Alleen de eerste keuze telt; latere klikken veranderen niets (zie FR-005).                                     |
-| EC-5 | De cursist herlaadt of sluit de app midden in een quiz                                 | De ronde gaat verloren, omdat er niets wordt opgeslagen; de cursist begint opnieuw bij de onderwerpkeuze.      |
+| EC-5 | De cursist herlaadt de pagina of sluit het tabblad midden in een quiz                                 | De ronde gaat verloren, omdat er niets wordt opgeslagen; de cursist begint opnieuw bij de onderwerpkeuze.      |
 | EC-6 | De cursist wil midden in een quiz stoppen                                              | De cursist kan terug naar de onderwerpkeuze; de lopende ronde wordt afgebroken en niet opgeslagen (zie FR-013).|
 | EC-7 | Een vraag of antwoordoptie bevat lange tekst                                           | De tekst wordt volledig getoond, niet afgekapt, en blijft leesbaar.                                            |
 
@@ -321,6 +321,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 - De vragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan.
 - Er is geen opslag en er zijn geen accounts.
 - De quizinhoud is in het Nederlands.
+- De app is een webapp die in de browser draait.
 
 ### 9.3 Architecture References
 
@@ -330,14 +331,14 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | 5. Building Block View             | Nog niet ingevuld                                          |
 | 6. Runtime View                    | Nog niet ingevuld                                          |
 | 8. Crosscutting Concepts           | Nog niet ingevuld                                          |
-| 9. Architecture Decisions (ADRs)   | Nog niet ingevuld; het platform is nog niet gekozen        |
+| 9. Architecture Decisions (ADRs)   | Nog niet ingevuld; het platform is gekozen: webapp in de browser (zie sectie 10) |
 | 10. Quality Requirements           | Nog niet ingevuld                                          |
 
 ## 10. Open Questions
 
 | #   | Question                                                                                                              | Owner | Status | Resolution |
 | --- | --------------------------------------------------------------------------------------------------------------------- | ----- | ------ | ---------- |
-| 1   | Op welk platform draait de app (webapp of terminal)? Dit raakt NFR-001 (snelheid) en NFR-004 (toetsenbordbediening).  | gjvs  | Open   |            |
+| 1   | Op welk platform draait de app (webapp of terminal)? Dit raakt NFR-001 (snelheid) en NFR-004 (toetsenbordbediening).  | gjvs  | Closed | Webapp in de browser (besloten op 2026-11-30); NFR-001, NFR-004, EC-5 en de randvoorwaarden zijn hierop aangepast. |
 
 ---
 
