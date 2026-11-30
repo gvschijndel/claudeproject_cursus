@@ -1,0 +1,26 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [aria-hidden] [ref=e3]: ✨
+    - generic [ref=e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=e5]'
+      - paragraph [ref=e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=e7]:
+    - paragraph [ref=e96]: Prompten · Moeilijk · Vraag 1 van 10
+    - progressbar "Voortgang in de quiz" [ref=e97]
+    - generic [ref=e98]:
+      - generic [aria-hidden] [ref=e99]: "?"
+      - heading "Waarom werkt \"doe niet X\" vaak minder goed dan zeggen wat Claude wél moet doen?" [active] [level=2] [ref=e100]
+    - list [ref=e101]:
+      - listitem [ref=e102]:
+        - button "Verboden worden altijd genegeerd" [ref=e103] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e104]: A
+      - listitem [ref=e107]:
+        - button "Positieve instructies zijn altijd korter" [ref=e108] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e109]: B
+      - listitem [ref=e112]:
+        - button "Een positieve instructie is duidelijk over het gewenste resultaat; een verbod laat open wat de bedoeling dan wel is" [ref=e113] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e114]: C
+      - listitem [ref=e117]:
+        - button "Claude begrijpt het woord \"niet\" niet" [ref=e118] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e119]: D
+    - button "Stoppen en terug naar onderwerpen" [ref=e123] [cursor=pointer]

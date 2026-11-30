@@ -1,0 +1,38 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [aria-hidden] [ref=e3]: ✨
+    - generic [ref=e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=e5]'
+      - paragraph [ref=e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=e7]:
+    - paragraph [ref=e187]: Prompten · Moeilijk · Vraag 2 van 10
+    - progressbar "Voortgang in de quiz" [ref=e188]
+    - generic [ref=e190]:
+      - generic [aria-hidden] [ref=e191]: "?"
+      - heading "Wanneer voegt few-shot prompting het meeste toe ten opzichte van alleen een instructie?" [level=2] [ref=e192]
+    - list [ref=e193]:
+      - listitem [ref=e194]:
+        - 'button "Bij heel korte vragen waarop het antwoord één woord is Jouw antwoord: fout" [disabled] [ref=e195]':
+          - generic [aria-hidden] [ref=e196]: A
+          - generic [ref=e197]:
+            - generic [ref=e198]: Bij heel korte vragen waarop het antwoord één woord is
+            - generic [ref=e199]: "Jouw antwoord: fout"
+      - listitem [ref=e200]:
+        - button "Alleen als het model nog nooit tekst heeft gezien" [disabled] [ref=e201]:
+          - generic [aria-hidden] [ref=e202]: B
+      - listitem [ref=e205]:
+        - button "Wanneer je willekeurige antwoorden wilt" [disabled] [ref=e206]:
+          - generic [aria-hidden] [ref=e207]: C
+      - listitem [ref=e210]:
+        - button "Bij een specifiek formaat of stijl die moeilijk in woorden te vangen is Het juiste antwoord" [disabled] [ref=e211]:
+          - generic [aria-hidden] [ref=e212]: D
+          - generic [ref=e213]:
+            - generic [ref=e214]: Bij een specifiek formaat of stijl die moeilijk in woorden te vangen is
+            - generic [ref=e215]: Het juiste antwoord
+    - status [ref=e216]:
+      - paragraph [ref=e217]: Fout.
+      - paragraph [ref=e218]: "Het juiste antwoord is: Bij een specifiek formaat of stijl die moeilijk in woorden te vangen is"
+      - paragraph [ref=e219]: Voorbeelden laten zien wat je bedoelt als het lastig te beschrijven is, zoals een bepaald formaat, toon of redeneerstijl.
+    - generic [ref=e220]:
+      - button "Volgende vraag" [active] [ref=e221] [cursor=pointer]
+      - button "Stoppen en terug naar onderwerpen" [ref=e222] [cursor=pointer]
