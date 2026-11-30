@@ -31,7 +31,6 @@ Gesorteerd op prioriteit (hoogste eerst). Kans en impact zijn een inschatting.
 | Specs 001-003 aangepast voor spec 004 | Het niet-doel "niets bewaren" is vervallen en NFR-003 is herschreven; de wiki-kopie en andere verwijzingen moeten dit volgen | Laag | Laag |
 | Open vragen spec 004 | Open vraag 1 (uitproberen in een echte browser) staat nog open; vraag 2 (twee tabbladen) is gesloten door samenvoegen per eenheid | Laag | Midden |
 | Vragen niet gereviewd | 100 vragen, waarvan 50 door een AI-agent geschreven; makkelijk/moeilijk-indeling is een inschatting, niets onafhankelijk gecontroleerd | Midden | Midden |
-| Verouderde arc42-verwijzing in specs | Sectie 9.3 van spec 001 en 002 zegt "arc42 nog niet ingevuld"; dit is nu ingevuld | Laag | Laag |
 | Geen CI | Tests worden niet automatisch gedraaid | Midden | Laag |
 | Ongespecificeerde stories | Stories 004 (mix-quiz), 005 (streak), 008 (foute vragen opnieuw oefenen) zijn niet gespecificeerd en niet gebouwd (zie [story map](../../../product/story-map.md)) | Hoog | Laag |
 | Wiki handmatig synchroon houden | Kopie van specs en story map in aparte git-repo; geen automatische publicatie | Laag | Laag |
