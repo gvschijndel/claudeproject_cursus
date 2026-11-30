@@ -11,7 +11,7 @@
 | Geen server of backend | Enige netwerkverkeer is de `fetch` van `../questions/claude-questions.json`. |
 | Draaien via webserver | `file://` werkt niet door de `fetch`. Voorbeeld: `python -m http.server 8000 --directory _work`, daarna `http://localhost:8000/app/`. |
 | Vragen in apart JSON-bestand | `_work/questions/claude-questions.json`, 100 vragen (5 Topics x 20: 10 makkelijk en 10 moeilijk), per vraag `id`, `topic`, `difficulty` (`easy` of `hard`), `question`, 4 `options`, `answer`-index, `explanation`. Wordt bij laden gevalideerd. |
-| Node alleen voor tests | `node --test _work/app` (node:test, 89 tests: logica en persistentie, plus UI-tests tegen een nagebootste DOM en localStorage, `fake-dom.js`). Nog niet in een echte browser uitgeprobeerd. Niet nodig om de app te draaien. |
+| Node alleen voor tests | `node --test _work/app` (node:test, 92 tests: logica en persistentie, plus UI-tests tegen een nagebootste DOM en localStorage, `fake-dom.js`). Nog niet in een echte browser uitgeprobeerd. Niet nodig om de app te draaien. |
 | Toegankelijkheid | Native knoppen, toetsenbord, focusbeheer, goed/fout ook in tekst. Kleuren gekozen voor contrast >= 4,5:1 (eenmalig berekend, geen geautomatiseerde test). Animaties alleen bij `prefers-reduced-motion: no-preference`. |
 | Geen CI, geen productie-deployment | Niet van toepassing: er is geen pipeline of hostingomgeving. |
 

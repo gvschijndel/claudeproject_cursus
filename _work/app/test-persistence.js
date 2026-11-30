@@ -219,3 +219,21 @@ test('een object zonder versie of met onze versie telt niet als "andere versie"'
     assert.equal(Quiz.hasOtherVersion(text), false, text);
   });
 });
+
+test('onze versie maar verder onbruikbare gegevens blokkeren niet en worden vervangen', () => {
+  ['{"version":1}', '{"version":1,"results":[]}', '{"version":1,"results":"tekst"}', '{"version":1,"results":null}', '{"version":1,"level":"x","results":{"a":1,"b":null}}'].forEach(text => {
+    assert.equal(Quiz.hasOtherVersion(text), false, text);
+    const m = Quiz.mergeState(text, { level: 'easy', results: { 'prompting:easy': res('prompting', 'easy', 8, 10) } }, { 'prompting:easy': true });
+    assert.equal(m.blocked, false, text);
+    const parsed = JSON.parse(m.text);
+    assert.equal(parsed.version, 1, text);
+    assert.ok(parsed.results['prompting:easy'], text);
+    assert.ok(!('a' in parsed.results) && !('b' in parsed.results), 'onbruikbare onderdelen worden niet meegenomen: ' + text);
+  });
+});
+
+test('een tekstwaarde "1" als versie telt als andere versie, net als null: ze zijn niet onze versie 1', () => {
+  assert.equal(Quiz.hasOtherVersion('{"version":"1"}'), true);
+  assert.equal(Quiz.hasOtherVersion('{"version":null}'), true);
+  assert.equal(Quiz.hasOtherVersion('{"version":1}'), false);
+});

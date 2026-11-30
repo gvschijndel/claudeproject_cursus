@@ -263,7 +263,7 @@ Geen nieuwe waardeobjecten.
 - **Alleen afgeronde quizzen**: een quiz die niet is afgerond, wordt niet bewaard (FR-005).
 - **Lokaal**: de gegevens staan alleen in de browser op dit apparaat en verlaten het apparaat niet.
 - **Samenvoegen bij het opslaan**: de opslag wordt niet overschreven met wat in het geheugen staat, maar samengevoegd met wat al bewaard is; alleen de in deze sessie afgeronde eenheden vervangen een bewaarde score (FR-011).
-- **Andere versie blijft ongemoeid**: bewaarde gegevens die een andere formaatversie opgeven (ook een niet-numerieke) worden niet overschreven, omdat ze van een nieuwere versie van de quiz kunnen zijn. Een object zonder versie telt als kapot en wordt wel vervangen. De cursist kan ze wel zelf wissen (FR-006).
+- **Andere versie blijft ongemoeid**: bewaarde gegevens die een andere formaatversie opgeven (ook een niet-numerieke) worden niet overschreven, omdat ze van een nieuwere versie van de quiz kunnen zijn. Een object zonder versie telt als kapot en wordt wel vervangen; een expliciet opgegeven versie die niet het getal 1 is (ook `null` of de tekst "1") telt als andere versie. Een bewaarde toestand met `version: 1` die verder onbruikbaar is, blokkeert niet en wordt vervangen. De cursist kan ze wel zelf wissen (FR-006).
 - **Wissen is eerlijk**: het geheugen wordt alleen leeggemaakt als het wissen in de opslag gelukt is (FR-012).
 
 ## 6. Non-Functional Requirements

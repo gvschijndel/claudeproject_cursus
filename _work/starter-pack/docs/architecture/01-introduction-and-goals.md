@@ -8,8 +8,8 @@ Een quiz-webapp waarmee een cursist zijn kennis van werken met Claude test met m
 | ----- | --------- | ---- | ------ |
 | 001-003 | Topic kiezen, vragen een voor een beantwoorden, direct feedback met uitleg | [001-quiz-kern](../../../specs/001-quiz-kern.md) | Gebouwd (spec: Implemented) |
 | 006-007 | Eindscore (x van 10, %, beoordeling), foute en goede vragen terugkijken, voortgang per Topic (nu per niveau, zie 009) met "zwakste"-markering | [002-eindscore-en-voortgang](../../../specs/002-eindscore-en-voortgang.md) | Gebouwd (spec: Implemented) |
-| 009 | Niveau kiezen (makkelijk, moeilijk of mix); voortgang en zwakste Topic per niveau; standaard makkelijk | [003-niveaus](../../../specs/003-niveaus.md) | Gebouwd, 89 tests geslaagd (test-ui.js is een rooktest tegen een nagebootste DOM); spec: In Review, nog niet in een browser bekeken; issue #7 open |
-| 010 | Resultaten bewaren en terugzetten: scores per Topic en niveau plus gekozen niveau in de browser (localStorage), wissen met bevestiging, kapotte opslag negeren | [004-resultaten-bewaren](../../../specs/004-resultaten-bewaren.md) | Gebouwd, 89 tests geslaagd (nagebootste DOM en localStorage); spec: In Review, nog niet in een echte browser uitgeprobeerd; issue #8 open |
+| 009 | Niveau kiezen (makkelijk, moeilijk of mix); voortgang en zwakste Topic per niveau; standaard makkelijk | [003-niveaus](../../../specs/003-niveaus.md) | Gebouwd, 92 tests geslaagd (test-ui.js is een rooktest tegen een nagebootste DOM); spec: In Review, nog niet in een browser bekeken; issue #7 open |
+| 010 | Resultaten bewaren en terugzetten: scores per Topic en niveau plus gekozen niveau in de browser (localStorage), wissen met bevestiging, kapotte opslag negeren | [004-resultaten-bewaren](../../../specs/004-resultaten-bewaren.md) | Gebouwd, 92 tests geslaagd (nagebootste DOM en localStorage); spec: In Review, nog niet in een echte browser uitgeprobeerd; issue #8 open |
 | 004 | Mix-quiz over alle Topics | Geen spec | Niet gebouwd |
 | 005 | Streak van goede antwoorden | Geen spec | Niet gebouwd |
 | 008 | Foute vragen opnieuw oefenen | Geen spec | Niet gebouwd |

@@ -28,7 +28,7 @@ The app is a static web app (vanilla JavaScript, no dependencies, no build) in `
 
 ### Running and testing the app
 
-- Tests: `node --test _work/app` (89 tests: logic, plus UI tests in `test-ui.js` and `test-ui-persistence.js` against a fake DOM and a fake localStorage; there are no real browser tests, so the look, animations and real browser storage are not tested).
+- Tests: `node --test _work/app` (92 tests: logic, plus UI tests in `test-ui.js` and `test-ui-persistence.js` against a fake DOM and a fake localStorage; there are no real browser tests, so the look, animations and real browser storage are not tested).
 - Run: serve `_work` over HTTP, for example `python -m http.server 8000 --directory _work`, then open `http://localhost:8000/app/`. Opening `index.html` via `file://` does not work because the app fetches `../questions/claude-questions.json`. Starting the server may be blocked by the permission settings; the user can start it.
 - Persistence: only the scores per topic and level (the latest completed quiz) and the chosen level are saved, in the browser's `localStorage` under the key `claude-quiz-state-v1` (spec 004, ADR-017). No questions, answers or personal data, no cookies, no server, no accounts. The data is per browser and per device, and the user can erase it with the "Resultaten wissen" button. A running quiz is never saved.
 
@@ -50,12 +50,12 @@ Claude Code loads project skills from the repo root `.claude/skills/`:
 - `spec`: invoked as `/spec <story numbers or name>` (e.g. `4`, `4-6`, `1,5,6`). User-invoked only (`disable-model-invocation: true`). Produces exactly one spec file in `_work/specs/`, based on `spec-template.md` and the stories in the story map.
 - `update-arc42`: invoked as `/update-arc42`. User-invoked only. Reads the code, specs and story map, then updates arc42 sections 01-12 in `_work/starter-pack/docs/architecture/` with one parallel subagent per section, and finishes with `00` (table of contents) and a consistency check. It does not commit.
 
+These are copies of the originals in `labs/starter-pack/.claude/skills/` (`story-mapping`, `spec`), adjusted to read and write under `_work/` instead of `docs/`. `.github/agents/` and `.github/skills/` (in `labs/starter-pack/` and in `_work/starter-pack/`) hold Copilot-side counterparts of `story-mapping` and `spec` and still use the original `docs/` paths. When changing a skill, keep the counterparts in sync, apart from that path difference. `update-arc42` has no Copilot counterpart.
+
 ## Agents and branches
 
 - `.claude/agents/reviewer.md`: a code review subagent (`reviewer`). Ask "review my code" or "review this PR" and it reads the pull request through the `github` MCP server and posts inline review comments (as a `COMMENT` review, since the PR author and the reviewer are the same GitHub account). It never edits files or merges. After adding or changing an agent file, run `/reload-plugins`.
 - Features are built on a branch (`feature/<name>` or `fix/<name>`), pushed, and merged through a pull request after a review. The wiki is a separate repo and is published after the merge.
-
-The skills above are copies of the originals in `labs/starter-pack/.claude/skills/` (`story-mapping`, `spec`), adjusted to read and write under `_work/` instead of `docs/`. `.github/agents/` and `.github/skills/` (in `labs/starter-pack/` and in `_work/starter-pack/`) hold Copilot-side counterparts of `story-mapping` and `spec` and still use the original `docs/` paths. When changing a skill, keep the counterparts in sync, apart from that path difference. `update-arc42` has no Copilot counterpart.
 
 ## Workflow
 

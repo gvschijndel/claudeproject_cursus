@@ -41,7 +41,7 @@ flowchart LR
 | Browser (cursist) | Draait `app/index.html`, `style.css`, `quiz.js` (pure logica) en `app.js` (UI, state in geheugen, bewaren in localStorage). Spec noemt een "gangbare, actuele browser"; er is geen browserlijst vastgesteld of getest |
 | Webserver (statisch) | Serveert de bestanden vanuit `_work`, bijv. `python -m http.server 8000 --directory _work`, daarna `http://localhost:8000/app/`. Openen via `file://` werkt niet vanwege `fetch` |
 | `fetch` van het vragenbestand | HTTP GET van `../questions/claude-questions.json` (zelfde herkomst, JSON). Enige netwerkverkeer van de app; zonder webserver toont de app een hint om er een te starten |
-| Node.js | Alleen voor tests (`app/test*.js`, `node:test`, 89 tests); geen runtime-onderdeel |
+| Node.js | Alleen voor tests (`app/test*.js`, `node:test`, 92 tests); geen runtime-onderdeel |
 | Opslag | `localStorage` van de browser (sleutel `claude-quiz-state-v1`, lokaal, dit apparaat; technische interface van de browser, geen extern systeem): alleen laatst afgeronde scores per Topic en niveau en het gekozen niveau; geen vragen, antwoorden of persoonsgegevens. Wissen kan met bevestiging. Geen cookies of server [spec 004] |
 
 De UI van spec 001 en 002 is door de gebruiker in een browser als werkend bevestigd; het bewaren (spec 004, In Review) is nog niet in een echte browser uitgeprobeerd. Er is geen browserlijst vastgesteld of getest.

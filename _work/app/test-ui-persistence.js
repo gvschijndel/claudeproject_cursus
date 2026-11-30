@@ -234,3 +234,17 @@ test('zonder bewaarde gegevens en zonder resultaten is er geen wisknop', async (
   await startSession(new FakeStorage());
   assert.equal(byText('Resultaten wissen'), undefined);
 });
+
+test('mislukt het wissen terwijl gegevens van een andere versie blokkeren, dan blijft alles zoals het was', async () => {
+  const storage = new FakeStorage();
+  const foreign = JSON.stringify({ version: 2, level: 'easy', results: {} });
+  storage.setItem(KEY, foreign);
+  await startSession(storage);
+  storage.removeBroken = true;
+  byText('Resultaten wissen').click();
+  byText('Ja, wis alles').click();
+  assert.ok(notices().some(t => /wissen is niet gelukt/.test(t)), 'melding dat wissen niet gelukt is');
+  assert.ok(notices().some(t => /andere versie/.test(t)), 'de blokkade blijft gemeld');
+  assert.equal(storage.getItem(KEY), foreign, 'de opslag is ongewijzigd');
+  assert.ok(byText('Resultaten wissen'), 'de cursist kan het opnieuw proberen');
+});
