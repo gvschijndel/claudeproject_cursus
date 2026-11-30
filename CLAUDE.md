@@ -10,6 +10,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Put all working documents (drafts, notes, generated files, virtual environments) only in `_work/`. Do not create or modify files elsewhere unless explicitly asked.
 
+- `labs/starter-pack/` is the untouched original. Work on the copy in `_work/starter-pack/` (same structure).
+- The repo is a git repository (branch `main`, remote `origin` = `https://github.com/gvschijndel/claudeproject_cursus`). Commit and push only when asked.
+
 ## Structure of `labs/starter-pack/`
 
 - `docs/architecture/` — empty arc42 template (sections 00–12: goals, constraints, context, solution strategy, building blocks, runtime, deployment, cross-cutting concepts, decisions, quality, risks, glossary). The files hold only headings, HTML-comment hints and blank tables; filling them in is part of the labs.
