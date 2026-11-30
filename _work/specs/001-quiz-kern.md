@@ -71,11 +71,11 @@ Never renumber from US-001._
 | ID     | Requirement                                                                                                                                          | Priority | User Story |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
 | FR-001 | Het systeem toont de vijf onderwerpen van de quiz als keuze.                                                                                         | Must     | US-001     |
-| FR-002 | Bij het kiezen van een onderwerp start het systeem een quiz met alle vragen van dat onderwerp (nu 8).                                                | Must     | US-001     |
+| FR-002 | Bij het kiezen van een onderwerp start het systeem een quiz met alle vragen van dat onderwerp (nu 10).                                                | Must     | US-001     |
 | FR-003 | Het systeem toont steeds één vraag met haar vier antwoordopties.                                                                                     | Must     | US-002     |
 | FR-004 | De cursist kan precies één antwoordoptie kiezen; het kiezen van een optie is het indienen van het antwoord.                                          | Must     | US-002     |
 | FR-005 | Na het indienen kan de cursist het antwoord niet meer wijzigen.                                                                                      | Must     | US-002     |
-| FR-006 | Het systeem toont de voortgang in de quiz (bijvoorbeeld "vraag 3 van 8").                                                                            | Should   | US-002     |
+| FR-006 | Het systeem toont de voortgang in de quiz (bijvoorbeeld "vraag 3 van 10").                                                                            | Should   | US-002     |
 | FR-007 | Na de laatste vraag meldt het systeem dat de quiz is afgerond en biedt het aan een nieuw onderwerp te kiezen.                                        | Must     | US-002     |
 | FR-008 | Direct na het indienen toont het systeem of het antwoord goed of fout is.                                                                            | Must     | US-003     |
 | FR-009 | Bij een fout antwoord toont het systeem ook het juiste antwoord.                                                                                     | Must     | US-003     |
@@ -98,7 +98,7 @@ Then ziet de cursist vijf onderwerpen: "Prompten", "Context en geheugen", "Betro
 ```gherkin
 Given de cursist ziet de onderwerpen
 When de cursist het onderwerp "Prompten" kiest
-Then start een quiz met de 8 vragen van het onderwerp "Prompten"
+Then start een quiz met de 10 vragen van het onderwerp "Prompten"
   And geen enkele vraag uit een ander onderwerp komt voor
 ```
 
@@ -131,9 +131,9 @@ Then verandert het ingediende antwoord niet
 ### SC-006: Voortgang tonen (FR-006)
 
 ```gherkin
-Given een quiz van 8 vragen is gestart
+Given een quiz van 10 vragen is gestart
 When de cursist de derde vraag ziet
-Then toont het systeem de voortgang "vraag 3 van 8"
+Then toont het systeem de voortgang "vraag 3 van 10"
 ```
 
 ### SC-007: Quiz afronden (FR-007)
@@ -250,7 +250,7 @@ _Het antwoord op één vraag in een ronde._
 
 ### 5.2 Relationships
 
-- Een **Topic** heeft meerdere **Questions** (nu 8).
+- Een **Topic** heeft meerdere **Questions** (nu 10).
 - Een **Question** hoort bij precies één **Topic**.
 - Een **QuizRound** hoort bij precies één **Topic** en bevat alle **Questions** daarvan in een eigen volgorde.
 - Een **QuizRound** heeft hoogstens één **Answer** per **Question**.
@@ -307,7 +307,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | SUC-001 | Alle acceptatiescenario's (SC-001 t/m SC-014) slagen.                                      |
 | SUC-002 | Een cursist is na één keuze (het onderwerp) bij de eerste vraag.                           |
 | SUC-003 | Elk van de 5 onderwerpen is van begin tot eind te doorlopen zonder foutmelding.            |
-| SUC-004 | Bij elk van de 40 vragen toont het systeem na het antwoord een niet-lege uitleg.           |
+| SUC-004 | Bij elk van de 50 vragen toont het systeem na het antwoord een niet-lege uitleg.           |
 
 ## 9. Dependencies and Constraints
 

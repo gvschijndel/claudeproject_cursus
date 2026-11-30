@@ -4,7 +4,7 @@
 Een quiz-app waarmee een cursist zijn kennis van werken met Claude test met meerkeuzevragen en direct ziet bij welke onderwerpen de kennis nog niet blijft hangen.
 
 ## Primary User
-Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof is blijven hangen. De quizvragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan. De quiz heeft 40 vragen (`_work/questions/claude-questions.json`) in 5 onderwerpen: prompten, context en geheugen, betrouwbaarheid en beperkingen, tools/MCP/agents, veilig en verantwoord gebruik.
+Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof is blijven hangen. De quizvragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan. De quiz heeft 50 vragen (`_work/questions/claude-questions.json`) in 5 onderwerpen van elk 10 vragen: prompten, context en geheugen, betrouwbaarheid en beperkingen, tools/MCP/agents, veilig en verantwoord gebruik.
 
 ## Story Map
 

@@ -3,11 +3,26 @@
   "language": "nl",
   "note": "Meerkeuzevragen over het gebruik van Claude in het algemeen. 'answer' is de index (0-3) van het juiste antwoord in 'options'. De vragen gaan over stabiele principes (prompten, context, betrouwbaarheid, tools, verantwoord gebruik) en niet over modelnamen, prijzen of limieten, omdat die veranderen.",
   "topics": [
-    { "id": "prompting", "name": "Prompten" },
-    { "id": "context", "name": "Context en geheugen" },
-    { "id": "reliability", "name": "Betrouwbaarheid en beperkingen" },
-    { "id": "tools", "name": "Tools, MCP en agents" },
-    { "id": "responsible", "name": "Veilig en verantwoord gebruik" }
+    {
+      "id": "prompting",
+      "name": "Prompten"
+    },
+    {
+      "id": "context",
+      "name": "Context en geheugen"
+    },
+    {
+      "id": "reliability",
+      "name": "Betrouwbaarheid en beperkingen"
+    },
+    {
+      "id": "tools",
+      "name": "Tools, MCP en agents"
+    },
+    {
+      "id": "responsible",
+      "name": "Veilig en verantwoord gebruik"
+    }
   ],
   "questions": [
     {
@@ -115,6 +130,32 @@
       "explanation": "Door een taak op te splitsen (bijvoorbeeld eerst samenvatten, dan vertalen, dan opmaken) houd je overzicht en kun je per stap kwaliteit bewaken."
     },
     {
+      "id": "prompting-09",
+      "topic": "prompting",
+      "question": "Je weet zelf nog niet precies wat je wilt. Wat helpt het meest?",
+      "options": [
+        "Claude vragen om eerst verduidelijkende vragen te stellen voordat het begint",
+        "Zo kort mogelijk blijven, dan vult Claude de rest wel in",
+        "Dezelfde vraag in een andere taal stellen",
+        "Wachten tot je het precies weet"
+      ],
+      "answer": 0,
+      "explanation": "Door Claude eerst te laten doorvragen, ontdek je wat je eigenlijk wilt en voorkom je dat Claude op een verkeerde aanname gaat bouwen."
+    },
+    {
+      "id": "prompting-10",
+      "topic": "prompting",
+      "question": "Waarom helpt het om te vermelden waarvoor je het resultaat gebruikt, bijvoorbeeld 'dit is voor een nieuwsbrief aan klanten'?",
+      "options": [
+        "Het maakt het antwoord automatisch korter",
+        "Het is nodig om het antwoord op te slaan",
+        "Het verlaagt de kans op fouten tot nul",
+        "Claude kan toon, detailniveau en inhoud afstemmen op het doel en de lezer"
+      ],
+      "answer": 3,
+      "explanation": "Context over doel en doelgroep laat Claude betere keuzes maken, bijvoorbeeld in woordkeus, lengte en wat wel of niet nodig is."
+    },
+    {
       "id": "context-01",
       "topic": "context",
       "question": "Wat is een token?",
@@ -217,6 +258,32 @@
       ],
       "answer": 3,
       "explanation": "Met een lage temperatuur krijg je meer consistente antwoorden, met een hoge meer variatie en creativiteit."
+    },
+    {
+      "id": "context-09",
+      "topic": "context",
+      "question": "Je gaat in dezelfde chat over op een heel ander onderwerp. Wat is verstandig?",
+      "options": [
+        "Een nieuw gesprek beginnen, zodat de context van het vorige onderwerp niet afleidt",
+        "Doorgaan, want Claude wist alles automatisch na elk onderwerp",
+        "De chat sluiten en het later opnieuw proberen",
+        "Hetzelfde onderwerp opnieuw noemen"
+      ],
+      "answer": 0,
+      "explanation": "Alles wat eerder in het gesprek staat blijft in de context en kan het antwoord beïnvloeden. Een schone start houdt de context relevant."
+    },
+    {
+      "id": "context-10",
+      "topic": "context",
+      "question": "Wat is een risico van een erg lange systeemprompt vol regels die elkaar tegenspreken?",
+      "options": [
+        "Claude weigert elke vraag",
+        "De prompt wordt automatisch ingekort",
+        "De regels worden alleen aan het eind gelezen",
+        "Het gedrag wordt onvoorspelbaar, omdat Claude niet alle regels tegelijk kan volgen"
+      ],
+      "answer": 3,
+      "explanation": "Tegenstrijdige of overbodige regels maken het resultaat minder voorspelbaar. Houd instructies kort, duidelijk en zonder tegenspraak."
     },
     {
       "id": "reliability-01",
@@ -323,6 +390,32 @@
       "explanation": "Claude kan uitleg en achtergrond geven, maar vervangt geen arts of jurist die jouw situatie kent en verantwoordelijk is."
     },
     {
+      "id": "reliability-09",
+      "topic": "reliability",
+      "question": "Claude geeft een citaat met een bronvermelding. Wat controleer je?",
+      "options": [
+        "Niets, een bronvermelding is altijd juist",
+        "Of de bron bestaat en het citaat daar echt staat",
+        "Alleen of de spelling klopt",
+        "Of het citaat lang genoeg is"
+      ],
+      "answer": 1,
+      "explanation": "Claude kan bronnen en citaten verzinnen of verkeerd weergeven. Controleer ze zelf bij de bron voordat je ze gebruikt."
+    },
+    {
+      "id": "reliability-10",
+      "topic": "reliability",
+      "question": "Je vraagt 'Het klopt toch dat ...?' en laat het antwoord al doorschemeren. Wat is het risico?",
+      "options": [
+        "Claude weigert te antwoorden",
+        "Claude kan geneigd zijn met je mee te gaan in plaats van je te corrigeren",
+        "Het antwoord wordt altijd langer",
+        "Claude vergeet de rest van het gesprek"
+      ],
+      "answer": 1,
+      "explanation": "Modellen kunnen meegaand zijn. Stel de vraag neutraal en vraag expliciet om tegenargumenten of fouten in je aanname."
+    },
+    {
       "id": "tools-01",
       "topic": "tools",
       "question": "Wat is tool use (functie-aanroepen)?",
@@ -427,6 +520,32 @@
       "explanation": "Een vaste instructie zorgt voor een gelijke aanpak in elk gesprek en bespaart typewerk. Controleer de resultaten wel."
     },
     {
+      "id": "tools-09",
+      "topic": "tools",
+      "question": "Waarom moet de beschrijving van een tool (naam, doel, parameters) duidelijk zijn?",
+      "options": [
+        "Claude beslist op basis van die beschrijving wanneer en hoe het de tool gebruikt",
+        "De beschrijving wordt aan de gebruiker getoond als reclame",
+        "Claude gebruikt tools alleen als de naam kort is",
+        "De beschrijving bepaalt de prijs"
+      ],
+      "answer": 0,
+      "explanation": "Claude kent een tool alleen via zijn beschrijving. Een onduidelijke beschrijving leidt tot verkeerd of nooit gebruik van de tool."
+    },
+    {
+      "id": "tools-10",
+      "topic": "tools",
+      "question": "Wat is een risico van een agent die zelfstandig veel stappen achter elkaar uitvoert?",
+      "options": [
+        "Hij wordt trager door een gebrek aan geheugen",
+        "Hij kan niet meer stoppen",
+        "De tool-beschrijvingen verdwijnen",
+        "Fouten kunnen zich opstapelen en acties kunnen gevolgen hebben, dus beperk rechten en bouw controlemomenten in"
+      ],
+      "answer": 3,
+      "explanation": "Hoe meer stappen een agent zelf zet, hoe groter de kans dat een vroege fout doorwerkt. Controlepunten en beperkte rechten houden dat in de hand."
+    },
+    {
       "id": "responsible-01",
       "topic": "responsible",
       "question": "Welke gegevens plak je beter niet zomaar in een prompt?",
@@ -529,6 +648,32 @@
       ],
       "answer": 2,
       "explanation": "Code van Claude kan bugs, onveilige patronen of afwijkingen van jullie afspraken bevatten. Review en tests blijven nodig."
+    },
+    {
+      "id": "responsible-09",
+      "topic": "responsible",
+      "question": "Je organisatie heeft een beleid voor het gebruik van AI. Wat doe je?",
+      "options": [
+        "Je volgt dat beleid, ook als het hulpmiddel meer zou toestaan",
+        "Je negeert het als het onhandig is",
+        "Je gebruikt het alleen bij openbare gegevens, anders niet",
+        "Je vraagt Claude of het beleid klopt"
+      ],
+      "answer": 0,
+      "explanation": "Beleid van je organisatie gaat voor wat een hulpmiddel technisch kan. Het regelt bijvoorbeeld welke gegevens je mag delen."
+    },
+    {
+      "id": "responsible-10",
+      "topic": "responsible",
+      "question": "Claude stelt een commando voor dat bestanden verwijdert. Wat doe je?",
+      "options": [
+        "Direct uitvoeren, want Claude weet het wel",
+        "Het uitvoeren met extra rechten, voor de zekerheid",
+        "Het commando eerst lezen en begrijpen, en zo nodig in een veilige omgeving testen",
+        "Het commando verwijderen uit de chat"
+      ],
+      "answer": 2,
+      "explanation": "Voer nooit blind commando's uit die onomkeerbare gevolgen hebben. Controleer wat ze doen en test ze eerst waar schade geen kwaad kan."
     }
   ]
 }
