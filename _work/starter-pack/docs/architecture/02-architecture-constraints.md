@@ -9,9 +9,9 @@
 | Geen persistentie | Geen localStorage, cookies of server. QuizRound en Score leven alleen in het geheugen en zijn weg bij herladen. Resultaten worden afgeleid, niet opgeslagen. |
 | Geen server of backend | Enige netwerkverkeer is de `fetch` van `../questions/claude-questions.json`. |
 | Draaien via webserver | `file://` werkt niet door de `fetch`. Voorbeeld: `python -m http.server 8000 --directory _work`, daarna `http://localhost:8000/app/`. |
-| Vragen in apart JSON-bestand | `_work/questions/claude-questions.json`, 50 vragen (5 Topics x 10), per vraag `id`, `topic`, `question`, 4 `options`, `answer`-index, `explanation`. Wordt bij laden gevalideerd. |
-| Node alleen voor tests | `node --test _work/app` (node:test, 34 tests, alleen logica). Niet nodig om de app te draaien. |
-| Toegankelijkheid | Native knoppen, toetsenbord, focusbeheer, goed/fout ook in tekst. Kleuren gekozen voor contrast >= 4,5:1 (niet gemeten). |
+| Vragen in apart JSON-bestand | `_work/questions/claude-questions.json`, 100 vragen (5 Topics x 20: 10 makkelijk en 10 moeilijk), per vraag `id`, `topic`, `difficulty` (`easy` of `hard`), `question`, 4 `options`, `answer`-index, `explanation`. Wordt bij laden gevalideerd. |
+| Node alleen voor tests | `node --test _work/app` (node:test, 51 tests: logica, plus een rooktest van de UI tegen een nagebootste DOM). Niet nodig om de app te draaien. |
+| Toegankelijkheid | Native knoppen, toetsenbord, focusbeheer, goed/fout ook in tekst. Kleuren gekozen voor contrast >= 4,5:1 (eenmalig berekend, geen geautomatiseerde test). Animaties alleen bij `prefers-reduced-motion: no-preference`. |
 | Geen CI, geen productie-deployment | Niet van toepassing: er is geen pipeline of hostingomgeving. |
 
 ## Organizational Constraints

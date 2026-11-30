@@ -71,7 +71,7 @@ Never renumber from US-001._
 | ID     | Requirement                                                                                                                                          | Priority | User Story |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
 | FR-001 | Het systeem toont de vijf onderwerpen van de quiz als keuze.                                                                                         | Must     | US-001     |
-| FR-002 | Bij het kiezen van een onderwerp start het systeem een quiz met alle vragen van dat onderwerp (nu 10).                                                | Must     | US-001     |
+| FR-002 | Bij het kiezen van een onderwerp start het systeem een quiz met maximaal 10 vragen van dat onderwerp, op het gekozen niveau (zie [spec 003](003-niveaus.md)).                                                | Must     | US-001     |
 | FR-003 | Het systeem toont steeds één vraag met haar vier antwoordopties.                                                                                     | Must     | US-002     |
 | FR-004 | De cursist kan precies één antwoordoptie kiezen; het kiezen van een optie is het indienen van het antwoord.                                          | Must     | US-002     |
 | FR-005 | Na het indienen kan de cursist het antwoord niet meer wijzigen.                                                                                      | Must     | US-002     |
@@ -98,7 +98,7 @@ Then ziet de cursist vijf onderwerpen: "Prompten", "Context en geheugen", "Betro
 ```gherkin
 Given de cursist ziet de onderwerpen
 When de cursist het onderwerp "Prompten" kiest
-Then start een quiz met de 10 vragen van het onderwerp "Prompten"
+Then start een quiz met 10 vragen van het onderwerp "Prompten" op het gekozen niveau
   And geen enkele vraag uit een ander onderwerp komt voor
 ```
 
@@ -226,6 +226,7 @@ _Een meerkeuzevraag._
 | text        | string | required                                          | De vraagtekst                 |
 | options     | list   | precies 4 AnswerOption                            | De antwoordopties             |
 | explanation | string | required, niet leeg                               | Korte uitleg bij het antwoord |
+| difficulty  | enum   | [easy, hard], required (zie spec 003)             | Moeilijkheid van de vraag     |
 
 #### QuizRound
 
@@ -250,7 +251,7 @@ _Het antwoord op één vraag in een ronde._
 
 ### 5.2 Relationships
 
-- Een **Topic** heeft meerdere **Questions** (nu 10).
+- Een **Topic** heeft meerdere **Questions** (nu 20: 10 makkelijk en 10 moeilijk, zie [spec 003](003-niveaus.md)).
 - Een **Question** hoort bij precies één **Topic**.
 - Een **QuizRound** hoort bij precies één **Topic** en bevat alle **Questions** daarvan in een eigen volgorde.
 - Een **QuizRound** heeft hoogstens één **Answer** per **Question**.
@@ -272,7 +273,7 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 - **Uitleg verplicht**: elke vraag heeft een niet-lege uitleg, want die wordt na elk antwoord getoond (FR-010).
 - **Unieke vraag-id's**: een vraag-id is uniek.
 - **Eén onderwerp per vraag**: elke vraag hoort bij precies één onderwerp.
-- **Hele onderwerp, elke vraag één keer**: een ronde bevat alle (geldige) vragen van het gekozen onderwerp en elke vraag precies één keer, en geen vragen van andere onderwerpen.
+- **Maximaal 10 vragen, elke vraag één keer**: een ronde bevat maximaal 10 (geldige) vragen van het gekozen onderwerp op het gekozen niveau (zie [spec 003](003-niveaus.md)), elke vraag precies één keer, en geen vragen van andere onderwerpen.
 - **Eén antwoord per vraag**: per vraag in een ronde is er hoogstens één antwoord, en dat is na indienen onveranderlijk (FR-005).
 - **Volgorde**: er kan pas doorgegaan worden nadat de huidige vraag is beantwoord (SC-012).
 - **Afgerond**: een ronde is afgerond zodra alle vragen een antwoord hebben.
@@ -307,13 +308,14 @@ _Een antwoordoptie van een vraag, zonder eigen identiteit._
 | SUC-001 | Alle acceptatiescenario's (SC-001 t/m SC-014) slagen.                                      |
 | SUC-002 | Een cursist is na één keuze (het onderwerp) bij de eerste vraag.                           |
 | SUC-003 | Elk van de 5 onderwerpen is van begin tot eind te doorlopen zonder foutmelding.            |
-| SUC-004 | Bij elk van de 50 vragen toont het systeem na het antwoord een niet-lege uitleg.           |
+| SUC-004 | Bij elk van de 100 vragen toont het systeem na het antwoord een niet-lege uitleg.           |
 
 ## 9. Dependencies and Constraints
 
 ### 9.1 Dependencies
 
 - Vragenbestand: [claude-questions.json](../questions/claude-questions.json).
+- [Spec 003](003-niveaus.md) voegt de niveaus makkelijk, moeilijk en mix toe en bepaalt welke en hoeveel vragen een quiz bevat.
 - Latere stories bouwen hierop voort: eindscore en voortgang (006, 007) hebben de antwoorden (Answer) uit dit spec nodig.
 
 ### 9.2 Constraints

@@ -10,7 +10,16 @@
 
   var data = null;   // { topics, skipped }
   var round = null;  // lopende QuizRound
-  var results = {};  // laatst afgeronde resultaat per onderwerp, alleen in deze sessie (spec 002)
+  var results = {};  // laatst afgeronde resultaat per onderwerp en niveau, alleen in deze sessie (spec 002)
+  var level = 'easy'; // gekozen niveau: 'easy' (makkelijk), 'hard' (moeilijk) of 'mix'
+
+  var LEVEL_LABELS = { easy: 'Makkelijk', hard: 'Moeilijk', mix: 'Mix' };
+  var LEVEL_HINTS = {
+    easy: 'Tien makkelijke vragen: basisbegrippen en duidelijke situaties.',
+    hard: 'Tien moeilijke vragen: scenario\'s, afwegingen en nuances.',
+    mix: 'Tien vragen: vijf makkelijke en vijf moeilijke door elkaar.'
+  };
+  var LEVEL_ICONS = { easy: '🌱', hard: '🔥', mix: '🎲' };
 
   // Alleen sier: pictogrammen per onderwerp. Ze staan niet in het vragenbestand en zijn voor
   // schermlezers verborgen; de naam van het onderwerp staat altijd ook als tekst.
@@ -20,6 +29,24 @@
 
   function decor(className, text) {
     return el('span', { class: className, 'aria-hidden': 'true', text: text });
+  }
+
+  // Alleen sier: een korte regen van confetti bij een hoge score. Het staat uit voor wie
+  // verminderde beweging heeft ingesteld, is voor schermlezers verborgen en vangt geen klikken op.
+  function confetti() {
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    var colors = ['#4f46e5', '#7c3aed', '#db2777', '#f59e0b', '#10b981', '#06b6d4'];
+    var box = el('div', { class: 'confetti', 'aria-hidden': 'true' });
+    for (var i = 0; i < 40; i++) {
+      box.appendChild(el('i', {
+        style: 'left:' + Math.round(Math.random() * 100) + '%;' +
+          'background:' + colors[i % colors.length] + ';' +
+          'animation-duration:' + (2 + Math.random() * 2).toFixed(2) + 's;' +
+          'animation-delay:' + (Math.random() * 0.8).toFixed(2) + 's'
+      }));
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 5000);
   }
 
   // Kleine helper om elementen te bouwen. Tekst gaat via textContent, nooit via innerHTML.
@@ -48,10 +75,32 @@
     return data.topics.filter(function (t) { return t.id === id; })[0];
   }
 
-  // --- Scherm: onderwerpkeuze (FR-001) ---------------------------------------
-  function showTopics() {
+  // --- Scherm: niveau- en onderwerpkeuze (FR-001) -----------------------------
+  // focusLevel: na het wisselen van niveau blijft de focus op de niveauknop staan.
+  function showTopics(focusLevel) {
     round = null;
-    var nodes = [el('h2', { text: 'Kies een onderwerp', tabindex: '-1', 'data-autofocus': '' })];
+    var nodes = [el('h2', { text: 'Kies een niveau en een onderwerp', tabindex: '-1', 'data-autofocus': focusLevel ? null : '' })];
+    if (focusLevel) nodes[0].removeAttribute('data-autofocus');
+
+    // Keuze tussen makkelijk en moeilijk
+    var switcher = el('div', { class: 'level-switch', role: 'group', 'aria-label': 'Kies het niveau' },
+      Quiz.LEVELS.map(function (l) {
+        var active = l === level;
+        var props = {
+          type: 'button',
+          class: 'level-btn level-' + l + (active ? ' is-active' : ''),
+          'aria-pressed': active ? 'true' : 'false',
+          onclick: function () { level = l; showTopics(true); }
+        };
+        if (focusLevel && active) props['data-autofocus'] = '';
+        return el('button', props, [
+          decor('icon', LEVEL_ICONS[l]),
+          el('span', { class: 'level-name', text: LEVEL_LABELS[l] })
+        ]);
+      })
+    );
+    nodes.push(switcher);
+    nodes.push(el('p', { class: 'hint level-hint', text: LEVEL_LABELS[level] + ': ' + LEVEL_HINTS[level] }));
 
     if (data.skipped.length > 0) { // EC-2: ongeldige vragen worden gemeld
       nodes.push(el('p', {
@@ -62,14 +111,16 @@
       }));
     }
 
+    // Voortgang per onderwerp op dit niveau; het zwakste onderwerp wordt binnen het niveau bepaald.
+    var units = Quiz.unitsFor(data.topics, level);
     var progressById = {};
-    Quiz.buildProgress(data.topics, results).forEach(function (p) { progressById[p.topicId] = p; });
+    Quiz.buildProgress(units, results).forEach(function (p) { progressById[p.topicId] = p; });
 
     var list = el('ul', { class: 'list topics' });
-    data.topics.forEach(function (topic) {
-      var count = topic.questions.length;
+    units.forEach(function (unit) {
+      var count = unit.count;
       var empty = count === 0; // EC-3
-      var p = progressById[topic.id];
+      var p = progressById[unit.id];
       var status;
       var pillClass = 'tag pill todo';
       // Voortgang per onderwerp (spec 002, FR-007 t/m FR-009); goed/fout/zwakste ook als tekst (NFR-004).
@@ -84,11 +135,11 @@
       var button = el('button', {
         type: 'button',
         class: classes,
-        onclick: function () { startTopic(topic.id); }
+        onclick: function () { startTopic(unit.topicId); }
       }, [
-        decor('icon', TOPIC_ICONS[topic.id] || DEFAULT_ICON),
+        decor('icon', TOPIC_ICONS[unit.topicId] || DEFAULT_ICON),
         el('span', { class: 'topic-body' }, [
-          el('span', { class: 'topic-name', text: empty ? topic.name + ' (geen vragen beschikbaar)' : topic.name + ' (' + count + ' vragen)' }),
+          el('span', { class: 'topic-name', text: empty ? unit.name + ' (geen vragen beschikbaar)' : unit.name + ' (' + count + ' vragen)' }),
           el('span', { class: pillClass, text: status })
         ])
       ]);
@@ -102,7 +153,7 @@
   // --- Quiz starten (FR-002) -------------------------------------------------
   function startTopic(topicId) {
     var topic = topicById(topicId);
-    round = Quiz.createRound(topic);
+    round = Quiz.createRound(topic, level);
     if (!round) { showTopics(); return; }
     showQuestion(null);
   }
@@ -130,9 +181,12 @@
       el('div', { class: 'bar-fill', style: 'width:' + Math.round(answeredCount / p.total * 100) + '%' })
     ]);
     var nodes = [
-      el('p', { class: 'progress', text: topic.name + ' · Vraag ' + p.current + ' van ' + p.total }),
+      el('p', { class: 'progress', text: topic.name + ' · ' + LEVEL_LABELS[round.level] + ' · Vraag ' + p.current + ' van ' + p.total }),
       bar,
-      el('h2', questionProps)
+      el('div', { class: 'question-card' }, [
+        decor('q-badge', '?'),
+        el('h2', questionProps)
+      ])
     ];
 
     var list = el('ul', { class: 'list options' });
@@ -222,7 +276,7 @@
   // Een afgebroken ronde telt nergens mee (FR-006, EC-8).
   function recordResult() {
     var result = Quiz.getResult(round);
-    if (result) results[round.topicId] = result;
+    if (result) results[Quiz.unitId(round.topicId, round.level)] = result;
   }
 
   // FR-013 (spec 001): terug naar de onderwerpkeuze, een onvoltooide ronde wordt afgebroken.
@@ -249,16 +303,16 @@
     var result = Quiz.getResult(round);
 
     // Sier: een ring met het percentage. De score staat altijd ook als tekst ernaast.
-    var level = result.percentage >= 70 ? 'high' : (result.percentage >= 50 ? 'mid' : 'low');
+    var ringLevel = result.percentage >= 70 ? 'high' : (result.percentage >= 50 ? 'mid' : 'low');
     var ring = el('div', {
-      class: 'ring ring-' + level,
+      class: 'ring ring-' + ringLevel,
       'aria-hidden': 'true',
       style: '--pct:' + result.percentage
     }, [el('span', { text: result.percentage + '%' })]);
 
     var nodes = [
       el('h2', { text: 'Quiz afgerond', tabindex: '-1', 'data-autofocus': '' }),
-      el('p', { text: 'Je hebt alle ' + result.totalCount + ' vragen over “' + topic.name + '” beantwoord.' }),
+      el('p', { text: 'Je hebt alle ' + result.totalCount + ' vragen over “' + topic.name + '” (' + LEVEL_LABELS[result.level].toLowerCase() + ') beantwoord.' }),
       el('div', { class: 'score', role: 'status' }, [
         ring,
         el('div', { class: 'score-text' }, [
@@ -291,10 +345,11 @@
         type: 'button',
         class: 'primary',
         text: 'Kies een nieuw onderwerp',
-        onclick: showTopics
+        onclick: function () { showTopics(); }
       })
     ]));
     render(nodes);
+    if (result.percentage >= 80) confetti();
   }
 
   // --- Fout bij laden (EC-1) --------------------------------------------------

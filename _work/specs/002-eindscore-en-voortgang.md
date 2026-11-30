@@ -71,10 +71,10 @@ Never renumber from US-001._
 | FR-004 | Het systeem toont de foute vragen, elk met de vraag, het gegeven antwoord, het juiste antwoord en de uitleg.                                                                                                  | Must     | US-006     |
 | FR-005 | De cursist kan ook de goed beantwoorde vragen terugkijken, met het gegeven antwoord en de uitleg.                                                                                                             | Should   | US-006     |
 | FR-006 | Een afgebroken quiz (zie spec 001, FR-013) telt niet mee voor de eindscore en de voortgang.                                                                                                                   | Must     | US-006     |
-| FR-007 | Het systeem toont bij elk onderwerp in de onderwerpkeuze het aantal goede antwoorden van het totaal van de laatst afgeronde quiz over dat onderwerp.                                                           | Must     | US-007     |
+| FR-007 | Het systeem toont bij elk onderwerp in de onderwerpkeuze het aantal goede antwoorden van het totaal van de laatst afgeronde quiz over dat onderwerp op het gekozen niveau (zie [spec 003](003-niveaus.md)).                                                           | Must     | US-007     |
 | FR-008 | Onderwerpen die in deze sessie nog niet zijn afgerond, zijn herkenbaar als "nog niet gedaan".                                                                                                                 | Should   | US-007     |
-| FR-009 | Het systeem markeert het onderwerp met de laagste score als zwakste onderwerp, maar alleen als minstens twee onderwerpen zijn afgerond en de scores niet allemaal gelijk zijn. Bij een gelijke laagste score worden alle betrokken onderwerpen gemarkeerd. | Should   | US-007     |
-| FR-010 | Doet de cursist een onderwerp opnieuw in dezelfde sessie, dan telt alleen de laatst afgeronde quiz voor de voortgang.                                                                                         | Must     | US-007     |
+| FR-009 | Het systeem markeert het onderwerp met de laagste score als zwakste onderwerp, maar alleen als minstens twee onderwerpen zijn afgerond en de scores niet allemaal gelijk zijn. Bij een gelijke laagste score worden alle betrokken onderwerpen gemarkeerd. Dit gebeurt binnen één niveau (zie [spec 003](003-niveaus.md)). | Should   | US-007     |
+| FR-010 | Doet de cursist een onderwerp op hetzelfde niveau opnieuw in dezelfde sessie, dan telt alleen de laatst afgeronde quiz voor de voortgang.                                                                                         | Must     | US-007     |
 
 ## 4. Acceptance Scenarios
 
@@ -231,7 +231,7 @@ _Het resultaat van één afgeronde QuizRound._
 
 #### TopicProgress (afgeleid, niet opgeslagen)
 
-_De voortgang van één onderwerp in de huidige sessie._
+_De voortgang van één onderwerp op één niveau in de huidige sessie._
 
 | Attribute | Type    | Constraints                  | Description                                  |
 | --------- | ------- | ---------------------------- | -------------------------------------------- |
@@ -243,7 +243,7 @@ _De voortgang van één onderwerp in de huidige sessie._
 ### 5.2 Relationships
 
 - Een afgeronde **QuizRound** heeft precies één **QuizResult**. Een lopende of afgebroken ronde heeft er geen.
-- Een **Topic** heeft in een sessie hoogstens één **TopicProgress**, afgeleid van de laatst afgeronde **QuizRound** van dat onderwerp.
+- Een **Topic** heeft in een sessie per niveau hoogstens één **TopicProgress**, afgeleid van de laatst afgeronde **QuizRound** van dat onderwerp op dat niveau (zie [spec 003](003-niveaus.md)).
 - Een **QuizResult** verwijst naar de **Answers** van zijn ronde, en elk antwoord staat in precies één van de lijsten (fout of goed).
 
 ### 5.3 Value Objects
@@ -265,8 +265,8 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 - **Percentage**: `correctCount / totalCount × 100`. Een perfecte score is dus 100%.
 - **Beoordeling uit percentage**: 90% of meer = Uitstekend, 70-89% = Goed bezig, 50-69% = Voldoende, minder dan 50% = Herhaal dit onderwerp. Percentage en beoordeling kunnen nooit tegenstrijdig zijn, want de beoordeling wordt altijd uit het percentage afgeleid.
 - **Alleen afgeronde rondes tellen**: een ronde telt pas mee voor de score en voortgang als alle vragen beantwoord zijn. Een afgebroken ronde telt nergens mee (FR-006).
-- **Laatste ronde telt**: per onderwerp telt alleen de laatst afgeronde ronde voor de voortgang (FR-010).
-- **Zwakste onderwerp**: het onderwerp met het laagste percentage onder de onderwerpen met een afgeronde ronde. Het wordt alleen gemarkeerd zodra minstens twee onderwerpen afgerond zijn en de scores niet allemaal gelijk zijn. Bij een gelijke laagste score worden alle betrokken onderwerpen gemarkeerd.
+- **Laatste ronde telt**: per onderwerp en niveau telt alleen de laatst afgeronde ronde voor de voortgang (FR-010).
+- **Zwakste onderwerp**: het onderwerp met het laagste percentage onder de onderwerpen met een afgeronde ronde. Het wordt alleen gemarkeerd zodra minstens twee onderwerpen afgerond zijn en de scores niet allemaal gelijk zijn. Bij een gelijke laagste score worden alle betrokken onderwerpen gemarkeerd. Dit gebeurt binnen één niveau (zie [spec 003](003-niveaus.md)).
 - **Fout en goed sluiten elkaar uit**: elke beantwoorde vraag van een afgeronde ronde staat in precies één van de lijsten, foute of goede vragen. Samen dekken ze alle vragen van de ronde.
 - **Alleen in de sessie**: resultaten en voortgang bestaan alleen zolang de app open is en worden nergens opgeslagen (zoals in spec 001, NFR-003).
 
@@ -306,7 +306,7 @@ _Opsomming van de beoordelingen: Uitstekend, Goed bezig, Voldoende (er valt nog 
 ### 9.1 Dependencies
 
 - [Spec 001](001-quiz-kern.md): de QuizRound en Answer, het afrondscherm, de onderwerpkeuze en het afbreken van een quiz.
-- Vragenbestand: [claude-questions.json](../questions/claude-questions.json), met 50 vragen (10 per onderwerp) en uitleg.
+- Vragenbestand: [claude-questions.json](../questions/claude-questions.json), met 100 vragen (per onderwerp 10 makkelijk en 10 moeilijk) en uitleg.
 - Story 008 (foute vragen opnieuw oefenen) bouwt later voort op de lijst met foute vragen uit dit spec.
 
 ### 9.2 Constraints

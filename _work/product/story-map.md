@@ -1,10 +1,10 @@
 # User Story Map: Quiz-app voor cursisten
 
 ## Goal
-Een quiz-app waarmee een cursist zijn kennis van werken met Claude test met meerkeuzevragen en direct ziet bij welke onderwerpen de kennis nog niet blijft hangen.
+Een quiz-app waarmee een cursist zijn kennis van werken met Claude test met meerkeuzevragen op een niveau naar keuze (makkelijk, moeilijk of een mix) en direct ziet bij welke onderwerpen de kennis nog niet blijft hangen.
 
 ## Primary User
-Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof is blijven hangen. De quizvragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan. De quiz heeft 50 vragen (`_work/questions/claude-questions.json`) in 5 onderwerpen van elk 10 vragen: prompten, context en geheugen, betrouwbaarheid en beperkingen, tools/MCP/agents, veilig en verantwoord gebruik.
+Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof is blijven hangen. De quizvragen komen kant-en-klaar mee; de cursist maakt ze niet zelf aan. De quiz heeft 100 vragen (`_work/questions/claude-questions.json`) in 5 onderwerpen van elk 20 vragen (10 makkelijk en 10 moeilijk): prompten, context en geheugen, betrouwbaarheid en beperkingen, tools/MCP/agents, veilig en verantwoord gebruik.
 
 ## Story Map
 
@@ -27,3 +27,8 @@ Een cursist (de gebruiker zelf) die met Claude werkt en wil checken of de stof i
 | #   | Story | Spec |
 | --- | ------------------------------------------------------------------------------------------------------------ | --- |
 | 008 | Als cursist oefen ik alleen de vragen die ik fout had, tot ze goed gaan, zodat de stof echt blijft hangen. | nog geen spec |
+
+### Op eigen niveau
+| #   | Story | Spec |
+| --- | ----- | ---- |
+| 009 | Als cursist kies ik tussen makkelijke vragen, moeilijke vragen of een mix, zodat ik de quiz op mijn eigen niveau kan doen. | [Spec 003](../specs/003-niveaus.md) |

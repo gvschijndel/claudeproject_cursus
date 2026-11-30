@@ -11,7 +11,7 @@ const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'questions', '
 function validQuestion(over) {
   return Object.assign({
     id: 'q-1', topic: 't1', question: 'Vraag?',
-    options: ['a', 'b', 'c', 'd'], answer: 2, explanation: 'Omdat.'
+    options: ['a', 'b', 'c', 'd'], answer: 2, explanation: 'Omdat.', difficulty: 'easy'
   }, over || {});
 }
 function smallData(questions) {
@@ -23,7 +23,7 @@ function topics5() {
 
 // Speelt een ronde uit met precies `correct` goede antwoorden.
 function playRound(topic, correct) {
-  const round = Quiz.createRound(topic);
+  const round = Quiz.createRound(topic, 'easy');
   round.questions.forEach((q, i) => {
     const correctIdx = q.options.findIndex(o => o.isCorrect);
     Quiz.submitAnswer(round, i < correct ? correctIdx : (correctIdx + 1) % 4);
@@ -106,7 +106,7 @@ test('EC-3: alles fout geeft 0%, "Herhaal dit onderwerp" en geen goede vragen', 
 });
 
 test('SC-007 (FR-006): een lopende of afgebroken ronde heeft geen resultaat', () => {
-  const running = Quiz.createRound(topics5()[0]);
+  const running = Quiz.createRound(topics5()[0], 'easy');
   Quiz.submitAnswer(running, 0);
   Quiz.next(running);
   assert.equal(Quiz.getResult(running), null);
@@ -115,7 +115,7 @@ test('SC-007 (FR-006): een lopende of afgebroken ronde heeft geen resultaat', ()
 });
 
 test('EC-2: laatste vraag beantwoord en dan stoppen telt als afgerond', () => {
-  const round = Quiz.createRound(topics5()[0]);
+  const round = Quiz.createRound(topics5()[0], 'easy');
   round.questions.forEach((q, i) => {
     Quiz.submitAnswer(round, 0);
     if (i < round.questions.length - 1) Quiz.next(round);

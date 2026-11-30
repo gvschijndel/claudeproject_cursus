@@ -289,3 +289,180 @@ summary { cursor: pointer; font-weight: 700; padding: 0.5rem 0; }
   .feedback { animation: rise 0.3s ease both; }
   .ring { transition: background 0.6s ease; }
 }
+
+/* ===========================================================================
+   Extra glans voor vragen en knoppen. Staat bewust onderaan: deze regels vullen de
+   basisopmaak hierboven aan. Gloed, glans en confetti alleen bij prefers-reduced-motion: no-preference.
+   =========================================================================== */
+
+/* --- Vraagkaart ------------------------------------------------------------ */
+.question-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%);
+  border: 2px solid #c4b5fd;
+  border-left: 0.5rem solid var(--accent-2);
+  border-radius: 1.1rem;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.12);
+}
+.question-card .q-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), #db2777);
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.4);
+}
+.question-card .question { margin: 0; font-size: 1.35rem; line-height: 1.35; }
+
+/* --- Antwoordkaarten ------------------------------------------------------- */
+.option { padding: 0.9rem 1rem; border-radius: 1rem; box-shadow: 0 2px 0 rgba(79, 70, 229, 0.12); }
+.option .letter { width: 2.25rem; height: 2.25rem; }
+.option:not(:disabled) .letter {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+}
+.option:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: linear-gradient(90deg, #eef2ff, #ffffff);
+  box-shadow: inset 6px 0 0 var(--accent), 0 10px 24px rgba(79, 70, 229, 0.2);
+}
+.option.is-correct {
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.2), 0 10px 24px rgba(21, 128, 61, 0.2);
+}
+.option.is-wrong {
+  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.15);
+}
+/* Het symbool staat er extra bij; de tekst ("Het juiste antwoord", "Jouw antwoord: fout") blijft. */
+.option.is-correct .tag::before { content: "✓ " / ""; }
+.option.is-wrong .tag::before { content: "✗ " / ""; }
+
+.feedback.good .verdict::before { content: "🎉 " / ""; }
+.feedback.bad .verdict::before { content: "💡 " / ""; }
+
+/* --- Knoppen --------------------------------------------------------------- */
+.primary {
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem 1.7rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+}
+.primary::after { content: "→" / ""; display: inline-block; margin-left: 0.6rem; }
+.primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.secondary { padding: 0.75rem 1.3rem; border-radius: 999px; }
+.secondary:hover:not(:disabled) { background: #f3f4f6; border-color: var(--ink); }
+
+.topic:hover:not(:disabled) { box-shadow: 0 14px 30px rgba(79, 70, 229, 0.22); }
+
+/* --- Confetti -------------------------------------------------------------- */
+.confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 10; }
+.confetti i { position: absolute; top: 0; width: 0.6rem; height: 1rem; border-radius: 2px; animation: fall linear forwards; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shine   { from { left: -75%; } to { left: 135%; } }
+  @keyframes glow    { 0%, 100% { box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.2), 0 10px 24px rgba(21, 128, 61, 0.2); }
+                       50%      { box-shadow: 0 0 0 10px rgba(21, 128, 61, 0.1), 0 10px 24px rgba(21, 128, 61, 0.2); } }
+  @keyframes slidein { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+  @keyframes fall    { 0% { transform: translateY(-8vh) rotate(0deg); opacity: 1; }
+                       100% { transform: translateY(108vh) rotate(720deg); opacity: 0.9; } }
+
+  /* "backwards": de beweging geldt alleen vóór de start, zodat hover daarna gewoon werkt. */
+  .option:not(:disabled) { animation: slidein 0.32s ease backwards; }
+  .options li:nth-child(2) .option:not(:disabled) { animation-delay: 0.06s; }
+  .options li:nth-child(3) .option:not(:disabled) { animation-delay: 0.12s; }
+  .options li:nth-child(4) .option:not(:disabled) { animation-delay: 0.18s; }
+
+  .option.is-correct { animation: pop 0.4s ease, glow 1.4s ease 0.4s 2; }
+
+  .primary:hover:not(:disabled)::before { animation: shine 0.7s ease; }
+  .primary:hover:not(:disabled)::after { transform: translateX(4px); }
+  .primary::after { transition: transform 0.15s ease; }
+
+  .topic .icon { transition: transform 0.2s ease; }
+  .topic:hover:not(:disabled) .icon { transform: scale(1.12) rotate(-6deg); }
+  .question-card .q-badge { animation: pop 0.5s ease; }
+}
+
+/* ===========================================================================
+   Stoerdere achtergrond en niveaukeuze (makkelijk / moeilijk)
+   =========================================================================== */
+body {
+  background-color: #0b1020;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(244, 63, 94, 0.38), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(56, 189, 248, 0.32), transparent 46%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 14px, transparent 14px 28px);
+  background-attachment: fixed;
+}
+.site-header h1 { font-weight: 900; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.site-header .tagline { color: #cbd5e1; }
+.site-header .logo {
+  background: linear-gradient(135deg, #f43f5e, #f59e0b);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 22px rgba(244, 63, 94, 0.45);
+}
+main { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.65); }
+
+.level-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0.35rem;
+  background: #eef2ff;
+  border-radius: 1.2rem;
+}
+.level-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 0.95rem;
+}
+.level-btn .icon { font-size: 1.4rem; }
+.level-btn:hover:not(.is-active) { background: #ffffff; border-color: var(--line); }
+/* De gekozen knop is ook aan een vinkje en aria-pressed te herkennen, niet alleen aan kleur. */
+.level-btn.is-active { color: #ffffff; box-shadow: 0 8px 20px rgba(17, 12, 60, 0.35); }
+.level-btn.is-active::after { content: "✓" / ""; margin-left: 0.2rem; }
+.level-btn.level-easy.is-active { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+.level-btn.level-hard.is-active { background: linear-gradient(135deg, #b91c1c, #c2410c); }
+.level-hint { margin: 0.4rem 0 1rem; }
+
+@media (max-width: 34rem) {
+  .level-btn { padding: 0.75rem 0.5rem; font-size: 1rem; }
+}
+
+/* --- Derde niveau: mix ------------------------------------------------------ */
+.level-switch { grid-template-columns: repeat(3, 1fr); }
+.level-btn.level-mix.is-active { background: linear-gradient(135deg, #0e7490, #be185d); }
+@media (max-width: 34rem) {
+  .level-btn { flex-direction: column; gap: 0.2rem; font-size: 0.95rem; }
+}

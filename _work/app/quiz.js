@@ -9,6 +9,12 @@
   'use strict';
 
   var OPTION_COUNT = 4;
+  // Elke vraag is "easy" (makkelijk) of "hard" (moeilijk).
+  var DIFFICULTIES = ['easy', 'hard'];
+  // Niveaus waaruit de cursist kiest: makkelijk, moeilijk, of een mix van beide.
+  var LEVELS = ['easy', 'hard', 'mix'];
+  // Een quiz heeft maximaal 10 vragen; bij 10 vragen is elke goede vraag 10%.
+  var MAX_QUESTIONS = 10;
 
   function isNonEmptyString(v) {
     return typeof v === 'string' && v.trim().length > 0;
@@ -24,6 +30,7 @@
     if (!q.options.every(isNonEmptyString)) return false;
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= OPTION_COUNT) return false;
     if (!isNonEmptyString(q.explanation)) return false;
+    if (DIFFICULTIES.indexOf(q.difficulty) === -1) return false;
     return true;
   }
 
@@ -52,6 +59,7 @@
       byId[q.topic].questions.push({
         id: q.id,
         topicId: q.topic,
+        difficulty: q.difficulty,
         text: q.question,
         explanation: q.explanation,
         options: q.options.map(function (text, i) {
@@ -73,14 +81,71 @@
     return a;
   }
 
-  // Start een ronde met alle geldige vragen van het onderwerp (FR-002).
+  // De geldige vragen van een onderwerp waaruit een quiz op dit niveau put.
+  // Makkelijk en moeilijk: alleen vragen van die moeilijkheid. Mix en zonder niveau: alle vragen.
+  function questionsFor(topic, level) {
+    if (!topic) return [];
+    if (level === 'easy' || level === 'hard') {
+      return topic.questions.filter(function (q) { return q.difficulty === level; });
+    }
+    return topic.questions;
+  }
+
+  // Een mix bestaat uit evenveel makkelijke als moeilijke vragen (5 + 5). Is een kant te kort,
+  // dan wordt het aangevuld met de andere kant, tot maximaal MAX_QUESTIONS.
+  function pickMix(topic, rng) {
+    var half = MAX_QUESTIONS / 2;
+    var easy = shuffle(topic.questions.filter(function (q) { return q.difficulty === 'easy'; }), rng);
+    var hard = shuffle(topic.questions.filter(function (q) { return q.difficulty === 'hard'; }), rng);
+    var picked = easy.slice(0, half).concat(hard.slice(0, half));
+    var rest = shuffle(easy.slice(half).concat(hard.slice(half)), rng);
+    while (picked.length < MAX_QUESTIONS && rest.length > 0) picked.push(rest.shift());
+    return picked;
+  }
+
+  // De vragen waaruit een ronde bestaat, voor het schudden (maximaal MAX_QUESTIONS).
+  function roundPool(topic, level, rng) {
+    if (level === 'mix') return pickMix(topic, rng);
+    return shuffle(questionsFor(topic, level), rng).slice(0, MAX_QUESTIONS);
+  }
+
+  // Aantal vragen van een quiz op dit niveau, voor de weergave in de onderwerpkeuze.
+  function roundQuestionCount(topic, level) {
+    if (!topic) return 0;
+    if (level === 'mix') return pickMix(topic, function () { return 0; }).length;
+    return Math.min(questionsFor(topic, level).length, MAX_QUESTIONS);
+  }
+
+  // Een onderwerp op een niveau is een eenheid waarvoor een quiz en voortgang bestaan.
+  function unitId(topicId, level) {
+    return level ? topicId + ':' + level : topicId;
+  }
+
+  // De eenheden (onderwerp + niveau) voor een niveau, in dezelfde volgorde als de onderwerpen.
+  function unitsFor(topics, level) {
+    return topics.map(function (t) {
+      return {
+        id: unitId(t.id, level),
+        topicId: t.id,
+        level: level,
+        name: t.name,
+        questions: questionsFor(t, level),
+        count: roundQuestionCount(t, level)
+      };
+    });
+  }
+
+  // Start een ronde op het gekozen niveau (FR-002): maximaal 10 vragen van het onderwerp.
   // Vragen en opties staan in willekeurige volgorde; isCorrect blijft bij de optie.
-  function createRound(topic, rng) {
-    if (!topic || topic.questions.length === 0) return null; // EC-3
-    var questions = shuffle(topic.questions, rng).map(function (q) {
+  function createRound(topic, level, rng) {
+    if (!topic) return null;
+    var pool = roundPool(topic, level, rng);
+    if (pool.length === 0) return null; // EC-3
+    var questions = shuffle(pool, rng).map(function (q) {
       return {
         id: q.id,
         topicId: q.topicId,
+        difficulty: q.difficulty,
         text: q.text,
         explanation: q.explanation,
         options: shuffle(q.options, rng)
@@ -88,6 +153,7 @@
     });
     return {
       topicId: topic.id,
+      level: level || null,
       questions: questions,
       index: 0,
       answers: [],
@@ -179,6 +245,7 @@
     var exact = (correctCount / totalCount) * 100;
     return {
       topicId: round.topicId,
+      level: round.level,
       correctCount: correctCount,
       totalCount: totalCount,
       percentage: Math.round(exact),
@@ -214,6 +281,13 @@
 
   return {
     OPTION_COUNT: OPTION_COUNT,
+    LEVELS: LEVELS,
+    DIFFICULTIES: DIFFICULTIES,
+    MAX_QUESTIONS: MAX_QUESTIONS,
+    questionsFor: questionsFor,
+    roundQuestionCount: roundQuestionCount,
+    unitId: unitId,
+    unitsFor: unitsFor,
     isValidQuestion: isValidQuestion,
     loadData: loadData,
     shuffle: shuffle,

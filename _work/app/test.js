@@ -11,7 +11,7 @@ const raw = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'questions', '
 function validQuestion(over) {
   return Object.assign({
     id: 'q-1', topic: 't1', question: 'Vraag?',
-    options: ['a', 'b', 'c', 'd'], answer: 2, explanation: 'Omdat.'
+    options: ['a', 'b', 'c', 'd'], answer: 2, explanation: 'Omdat.', difficulty: 'easy'
   }, over || {});
 }
 function smallData(questions) {
@@ -28,7 +28,7 @@ function seeded(seed) {
   return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
 }
 
-test('SC-001/SC-002: de vijf onderwerpen met elk 10 geldige vragen (FR-001, FR-002)', () => {
+test('SC-001/SC-002: de vijf onderwerpen met elk 10 makkelijke en 10 moeilijke vragen (FR-001, FR-002)', () => {
   const data = Quiz.loadData(raw);
   assert.deepEqual(data.skipped, []);
   assert.equal(data.topics.length, 5);
@@ -36,8 +36,12 @@ test('SC-001/SC-002: de vijf onderwerpen met elk 10 geldige vragen (FR-001, FR-0
     'Prompten', 'Context en geheugen', 'Betrouwbaarheid en beperkingen',
     'Tools, MCP en agents', 'Veilig en verantwoord gebruik'
   ]);
-  data.topics.forEach(t => assert.equal(t.questions.length, 10, t.name));
-  assert.equal(data.topics.reduce((n, t) => n + t.questions.length, 0), 50);
+  data.topics.forEach(t => {
+    assert.equal(t.questions.length, 20, t.name);
+    assert.equal(Quiz.questionsFor(t, 'easy').length, 10, t.name + ' makkelijk');
+    assert.equal(Quiz.questionsFor(t, 'hard').length, 10, t.name + ' moeilijk');
+  });
+  assert.equal(data.topics.reduce((n, t) => n + t.questions.length, 0), 100);
 });
 
 test('SUC-004: elke vraag heeft een niet-lege uitleg en precies één juist antwoord', () => {
@@ -69,9 +73,11 @@ test('EC-1: een bestand zonder verwachte structuur geeft een fout', () => {
 
 test('SC-003/FR-002: een ronde bevat alle vragen van het onderwerp, elk één keer, met vier opties', () => {
   const topic = Quiz.loadData(raw).topics[0];
-  const round = Quiz.createRound(topic);
+  const round = Quiz.createRound(topic, 'easy');
   assert.equal(round.questions.length, 10);
-  assert.deepEqual(round.questions.map(q => q.id).sort(), topic.questions.map(q => q.id).sort());
+  assert.equal(round.level, 'easy');
+  assert.deepEqual(round.questions.map(q => q.id).sort(),
+    topic.questions.filter(q => q.difficulty === 'easy').map(q => q.id).sort());
   round.questions.forEach(q => {
     assert.equal(q.options.length, 4);
     assert.equal(q.topicId, topic.id);
@@ -84,9 +90,9 @@ test('EC-3: een onderwerp zonder geldige vragen is niet te starten', () => {
 
 test('SC-013/FR-012: husselen verandert de volgorde maar niet welke optie juist is', () => {
   const topic = topicOf(10);
-  const round = Quiz.createRound(topic, seeded(7));
+  const round = Quiz.createRound(topic, undefined, seeded(7));
   const orders = new Set();
-  [1, 2, 3, 4, 5].forEach(seed => orders.add(Quiz.createRound(topic, seeded(seed)).questions.map(q => q.id).join()));
+  [1, 2, 3, 4, 5].forEach(seed => orders.add(Quiz.createRound(topic, undefined, seeded(seed)).questions.map(q => q.id).join()));
   assert.ok(orders.size > 1, 'de volgorde moet per start kunnen verschillen');
   round.questions.forEach(q => {
     const original = topic.questions.find(x => x.id === q.id);
