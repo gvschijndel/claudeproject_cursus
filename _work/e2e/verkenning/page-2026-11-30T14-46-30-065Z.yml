@@ -1,0 +1,48 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [aria-hidden] [ref=e3]: ✨
+    - generic [ref=e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=e5]'
+      - paragraph [ref=e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=e7]:
+    - heading "Kies een niveau en een onderwerp" [level=2] [ref=e52]
+    - group "Kies het niveau" [ref=e53]:
+      - button "Makkelijk" [ref=e54] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e55]: 🌱
+      - button "Moeilijk" [active] [pressed] [ref=e57] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e58]: 🔥
+      - button "Mix" [ref=e60] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e61]: 🎲
+    - paragraph [ref=e63]: "Moeilijk: Tien moeilijke vragen: scenario's, afwegingen en nuances."
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - button "Prompten (10 vragen) nog niet gedaan" [ref=e66] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e67]: ✍️
+          - generic [ref=e68]:
+            - generic [ref=e69]: Prompten (10 vragen)
+            - generic [ref=e70]: nog niet gedaan
+      - listitem [ref=e71]:
+        - button "Context en geheugen (10 vragen) nog niet gedaan" [ref=e72] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e73]: 🧠
+          - generic [ref=e74]:
+            - generic [ref=e75]: Context en geheugen (10 vragen)
+            - generic [ref=e76]: nog niet gedaan
+      - listitem [ref=e77]:
+        - button "Betrouwbaarheid en beperkingen (10 vragen) nog niet gedaan" [ref=e78] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e79]: 🎯
+          - generic [ref=e80]:
+            - generic [ref=e81]: Betrouwbaarheid en beperkingen (10 vragen)
+            - generic [ref=e82]: nog niet gedaan
+      - listitem [ref=e83]:
+        - button "Tools, MCP en agents (10 vragen) nog niet gedaan" [ref=e84] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e85]: 🛠️
+          - generic [ref=e86]:
+            - generic [ref=e87]: Tools, MCP en agents (10 vragen)
+            - generic [ref=e88]: nog niet gedaan
+      - listitem [ref=e89]:
+        - button "Veilig en verantwoord gebruik (10 vragen) nog niet gedaan" [ref=e90] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e91]: 🛡️
+          - generic [ref=e92]:
+            - generic [ref=e93]: Veilig en verantwoord gebruik (10 vragen)
+            - generic [ref=e94]: nog niet gedaan
+    - paragraph [ref=e95]: Je resultaten worden bewaard in deze browser, op dit apparaat.

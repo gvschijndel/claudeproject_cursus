@@ -1,0 +1,8 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [aria-hidden] [ref=f1e3]: ✨
+    - generic [ref=f1e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=f1e5]'
+      - paragraph [ref=f1e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=f1e7]:
+    - paragraph [ref=f1e8]: Quiz wordt geladen…

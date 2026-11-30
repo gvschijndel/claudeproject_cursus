@@ -1,0 +1,26 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [aria-hidden] [ref=e3]: ✨
+    - generic [ref=e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=e5]'
+      - paragraph [ref=e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=e7]:
+    - paragraph [ref=e158]: Prompten · Moeilijk · Vraag 2 van 10
+    - progressbar "Voortgang in de quiz" [ref=e159]
+    - generic [ref=e161]:
+      - generic [aria-hidden] [ref=e162]: "?"
+      - heading "Wanneer voegt few-shot prompting het meeste toe ten opzichte van alleen een instructie?" [active] [level=2] [ref=e163]
+    - list [ref=e164]:
+      - listitem [ref=e165]:
+        - button "Bij heel korte vragen waarop het antwoord één woord is" [ref=e166] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e167]: A
+      - listitem [ref=e170]:
+        - button "Alleen als het model nog nooit tekst heeft gezien" [ref=e171] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e172]: B
+      - listitem [ref=e175]:
+        - button "Wanneer je willekeurige antwoorden wilt" [ref=e176] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e177]: C
+      - listitem [ref=e180]:
+        - button "Bij een specifiek formaat of stijl die moeilijk in woorden te vangen is" [ref=e181] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e182]: D
+    - button "Stoppen en terug naar onderwerpen" [ref=e186] [cursor=pointer]

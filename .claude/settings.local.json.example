@@ -1,0 +1,5 @@
+{
+  "env": {
+    "GITHUB_PAT": "<plak hier je GitHub personal access token>"
+  }
+}

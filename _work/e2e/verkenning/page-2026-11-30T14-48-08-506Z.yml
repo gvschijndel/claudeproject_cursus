@@ -1,0 +1,48 @@
+- generic [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [aria-hidden] [ref=f4e3]: ✨
+    - generic [ref=f4e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=f4e5]'
+      - paragraph [ref=f4e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=f4e7]:
+    - heading "Kies een niveau en een onderwerp" [active] [level=2] [ref=f4e8]
+    - group "Kies het niveau" [ref=f4e9]:
+      - button "Makkelijk" [pressed] [ref=f4e10] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e11]: 🌱
+      - button "Moeilijk" [ref=f4e13] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e14]: 🔥
+      - button "Mix" [ref=f4e16] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f4e17]: 🎲
+    - paragraph [ref=f4e19]: "Makkelijk: Tien makkelijke vragen: basisbegrippen en duidelijke situaties."
+    - list [ref=f4e20]:
+      - listitem [ref=f4e21]:
+        - button "Prompten (10 vragen) nog niet gedaan" [ref=f4e22] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e23]: ✍️
+          - generic [ref=f4e24]:
+            - generic [ref=f4e25]: Prompten (10 vragen)
+            - generic [ref=f4e26]: nog niet gedaan
+      - listitem [ref=f4e27]:
+        - button "Context en geheugen (10 vragen) nog niet gedaan" [ref=f4e28] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e29]: 🧠
+          - generic [ref=f4e30]:
+            - generic [ref=f4e31]: Context en geheugen (10 vragen)
+            - generic [ref=f4e32]: nog niet gedaan
+      - listitem [ref=f4e33]:
+        - button "Betrouwbaarheid en beperkingen (10 vragen) nog niet gedaan" [ref=f4e34] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e35]: 🎯
+          - generic [ref=f4e36]:
+            - generic [ref=f4e37]: Betrouwbaarheid en beperkingen (10 vragen)
+            - generic [ref=f4e38]: nog niet gedaan
+      - listitem [ref=f4e39]:
+        - button "Tools, MCP en agents (10 vragen) nog niet gedaan" [ref=f4e40] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e41]: 🛠️
+          - generic [ref=f4e42]:
+            - generic [ref=f4e43]: Tools, MCP en agents (10 vragen)
+            - generic [ref=f4e44]: nog niet gedaan
+      - listitem [ref=f4e45]:
+        - button "Veilig en verantwoord gebruik (10 vragen) nog niet gedaan" [ref=f4e46] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f4e47]: 🛡️
+          - generic [ref=f4e48]:
+            - generic [ref=f4e49]: Veilig en verantwoord gebruik (10 vragen)
+            - generic [ref=f4e50]: nog niet gedaan
+    - paragraph [ref=f4e51]: Je resultaten worden bewaard in deze browser, op dit apparaat.

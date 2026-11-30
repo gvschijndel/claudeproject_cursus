@@ -1,0 +1,34 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - generic [aria-hidden] [ref=e3]: ✨
+    - generic [ref=e4]:
+      - 'heading "Quiz: werken met Claude" [level=1] [ref=e5]'
+      - paragraph [ref=e6]: Test je kennis en zie waar je nog kunt groeien
+  - main [ref=e7]:
+    - paragraph [ref=e124]: Prompten · Moeilijk · Vraag 1 van 10
+    - progressbar "Voortgang in de quiz" [ref=e125]
+    - generic [ref=e127]:
+      - generic [aria-hidden] [ref=e128]: "?"
+      - heading "Waarom werkt \"doe niet X\" vaak minder goed dan zeggen wat Claude wél moet doen?" [level=2] [ref=e129]
+    - list [ref=e130]:
+      - listitem [ref=e131]:
+        - button "Verboden worden altijd genegeerd" [disabled] [ref=e132]:
+          - generic [aria-hidden] [ref=e133]: A
+      - listitem [ref=e136]:
+        - button "Positieve instructies zijn altijd korter" [disabled] [ref=e137]:
+          - generic [aria-hidden] [ref=e138]: B
+      - listitem [ref=e141]:
+        - 'button "Een positieve instructie is duidelijk over het gewenste resultaat; een verbod laat open wat de bedoeling dan wel is Jouw antwoord: goed" [disabled] [ref=e142]':
+          - generic [aria-hidden] [ref=e143]: C
+          - generic [ref=e144]:
+            - generic [ref=e145]: Een positieve instructie is duidelijk over het gewenste resultaat; een verbod laat open wat de bedoeling dan wel is
+            - generic [ref=e146]: "Jouw antwoord: goed"
+      - listitem [ref=e147]:
+        - button "Claude begrijpt het woord \"niet\" niet" [disabled] [ref=e148]:
+          - generic [aria-hidden] [ref=e149]: D
+    - status [ref=e152]:
+      - paragraph [ref=e153]: Goed!
+      - paragraph [ref=e154]: Zeg wat je wél wilt, bijvoorbeeld "schrijf in gewone taal". Een verbod laat veel open.
+    - generic [ref=e155]:
+      - button "Volgende vraag" [active] [ref=e156] [cursor=pointer]
+      - button "Stoppen en terug naar onderwerpen" [ref=e157] [cursor=pointer]
