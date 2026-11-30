@@ -1,0 +1,534 @@
+{
+  "title": "SQL-kennis quiz",
+  "language": "nl",
+  "note": "Meerkeuzevragen over SQL. 'answer' is de index (0-3) van het juiste antwoord in 'options'. Voorbeeldschema: customers(id, name, city), orders(id, customer_id, order_date, total), employees(id, name, department_id, salary, manager_id), departments(id, name), products(id, name, category, price). Syntax is standaard-SQL/PostgreSQL; waar dialecten afwijken staat dat in de uitleg.",
+  "topics": [
+    { "id": "select-where", "name": "SELECT en WHERE" },
+    { "id": "joins", "name": "JOINs" },
+    { "id": "group-by", "name": "GROUP BY en aggregaties" },
+    { "id": "subqueries", "name": "Subqueries" },
+    { "id": "modeling", "name": "Datamodellering en DDL" }
+  ],
+  "questions": [
+    {
+      "id": "select-where-01",
+      "topic": "select-where",
+      "question": "Welke query geeft de namen van alle klanten uit Utrecht?",
+      "options": [
+        "SELECT name FROM customers FILTER city = 'Utrecht';",
+        "SELECT name FROM customers WHERE city == 'Utrecht';",
+        "SELECT name FROM customers WHERE city = 'Utrecht';",
+        "SELECT name FROM customers IF city = 'Utrecht';"
+      ],
+      "answer": 2,
+      "explanation": "Rijen filter je met WHERE, en gelijkheid test je in SQL met één =. Tekst staat tussen enkele aanhalingstekens."
+    },
+    {
+      "id": "select-where-02",
+      "topic": "select-where",
+      "question": "Hoe vind je medewerkers waarvan het salaris niet is ingevuld (NULL)?",
+      "options": [
+        "WHERE salary = NULL",
+        "WHERE salary IS NULL",
+        "WHERE salary == NULL",
+        "WHERE salary EQUALS NULL"
+      ],
+      "answer": 1,
+      "explanation": "NULL betekent 'onbekend'. Een vergelijking met = NULL geeft nooit 'waar', dus je moet IS NULL gebruiken."
+    },
+    {
+      "id": "select-where-03",
+      "topic": "select-where",
+      "question": "Welke conditie selecteert alle namen die met de letter A beginnen?",
+      "options": [
+        "WHERE name LIKE '%A'",
+        "WHERE name LIKE 'A_'",
+        "WHERE name = 'A*'",
+        "WHERE name LIKE 'A%'"
+      ],
+      "answer": 3,
+      "explanation": "% staat voor een willekeurig aantal tekens (ook nul). 'A%' betekent dus 'begint met A'. '_' staat voor precies één teken en '%A' voor 'eindigt op A'."
+    },
+    {
+      "id": "select-where-04",
+      "topic": "select-where",
+      "question": "Welke query geeft de drie best verdienende medewerkers (PostgreSQL/MySQL)?",
+      "options": [
+        "SELECT * FROM employees ORDER BY salary LIMIT 3;",
+        "SELECT * FROM employees LIMIT 3 ORDER BY salary DESC;",
+        "SELECT * FROM employees ORDER BY salary DESC LIMIT 3;",
+        "SELECT * FROM employees ORDER BY salary DESC WHERE ROWNUM = 3;"
+      ],
+      "answer": 2,
+      "explanation": "Eerst sorteren (aflopend met DESC), daarna beperken met LIMIT. ORDER BY zonder DESC sorteert oplopend, dus je krijgt de laagste salarissen. LIMIT moet na ORDER BY staan. SQL Server gebruikt SELECT TOP 3, Oracle FETCH FIRST 3 ROWS ONLY."
+    },
+    {
+      "id": "select-where-05",
+      "topic": "select-where",
+      "question": "Welke salarissen vallen onder `WHERE salary BETWEEN 3000 AND 4000`?",
+      "options": [
+        "Van 3000 tot en met 4000: beide grenzen doen mee",
+        "Alleen salarissen strikt tussen 3000 en 4000",
+        "Vanaf 3000 maar zonder 4000",
+        "Dat verschilt per databasesysteem"
+      ],
+      "answer": 0,
+      "explanation": "BETWEEN is inclusief: het is gelijk aan salary >= 3000 AND salary <= 4000."
+    },
+    {
+      "id": "select-where-06",
+      "topic": "select-where",
+      "question": "Wat levert `SELECT DISTINCT city FROM customers;` op?",
+      "options": [
+        "Elke stad één keer, ook als er meerdere klanten wonen",
+        "Het aantal verschillende steden",
+        "Alleen de eerste stad uit de tabel",
+        "Een foutmelding, want DISTINCT werkt alleen samen met GROUP BY"
+      ],
+      "answer": 0,
+      "explanation": "DISTINCT haalt dubbele rijen uit het resultaat. Voor het aantal verschillende steden heb je COUNT(DISTINCT city) nodig."
+    },
+    {
+      "id": "select-where-07",
+      "topic": "select-where",
+      "question": "Welke producten geeft `WHERE category = 'boek' OR category = 'film' AND price > 20`?",
+      "options": [
+        "Alleen boeken en films die duurder zijn dan 20",
+        "Alle films, plus alleen de boeken die duurder zijn dan 20",
+        "Alle boeken, plus alleen de films die duurder zijn dan 20",
+        "Een foutmelding, want je mag OR en AND niet mengen"
+      ],
+      "answer": 2,
+      "explanation": "AND bindt sterker dan OR. De conditie wordt gelezen als category = 'boek' OR (category = 'film' AND price > 20). Wil je het andere resultaat, zet dan haakjes: (category = 'boek' OR category = 'film') AND price > 20."
+    },
+    {
+      "id": "select-where-08",
+      "topic": "select-where",
+      "question": "Welke conditie is gelijk aan `city IN ('Utrecht', 'Delft')`?",
+      "options": [
+        "city = 'Utrecht' AND city = 'Delft'",
+        "city BETWEEN 'Utrecht' AND 'Delft'",
+        "city = 'Utrecht' OR city = 'Delft'",
+        "city LIKE 'Utrecht%Delft'"
+      ],
+      "answer": 2,
+      "explanation": "IN controleert of de waarde gelijk is aan één van de waarden in de lijst. Dat is een afkorting van meerdere gelijkheden met OR. Met AND zou nooit een rij matchen."
+    },
+    {
+      "id": "joins-01",
+      "topic": "joins",
+      "question": "Welke klanten staan in het resultaat van `customers INNER JOIN orders ON orders.customer_id = customers.id`?",
+      "options": [
+        "Alle klanten, ook zonder bestelling",
+        "Alleen klanten met minstens één bestelling",
+        "Alleen klanten zonder bestelling",
+        "Alleen de klant met de meeste bestellingen"
+      ],
+      "answer": 1,
+      "explanation": "Een INNER JOIN geeft alleen rijen waarvoor aan beide kanten een match is. Klanten zonder bestelling vallen weg."
+    },
+    {
+      "id": "joins-02",
+      "topic": "joins",
+      "question": "Wat gebeurt er met een klant zonder bestellingen bij `customers LEFT JOIN orders ON orders.customer_id = customers.id`?",
+      "options": [
+        "De klant verdwijnt uit het resultaat",
+        "De klant verschijnt met NULL in de kolommen van orders",
+        "De query geeft een foutmelding",
+        "De klant verschijnt met 0 in de kolommen van orders"
+      ],
+      "answer": 1,
+      "explanation": "Een LEFT JOIN behoudt alle rijen van de linkertabel. Waar geen match is, vult SQL de kolommen van de rechtertabel met NULL."
+    },
+    {
+      "id": "joins-03",
+      "topic": "joins",
+      "question": "Welke query geeft alle klanten die nog nooit iets hebben besteld?",
+      "options": [
+        "SELECT c.name FROM customers c INNER JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;",
+        "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = NULL;",
+        "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;",
+        "SELECT c.name FROM customers c RIGHT JOIN orders o ON o.customer_id = c.id WHERE c.id IS NULL;"
+      ],
+      "answer": 2,
+      "explanation": "Een LEFT JOIN houdt alle klanten, en bij klanten zonder bestelling is o.id NULL. Daarop filter je met IS NULL. Een INNER JOIN levert nooit NULL-rijen, '= NULL' is nooit waar, en de RIGHT JOIN-variant geeft juist bestellingen zonder klant."
+    },
+    {
+      "id": "joins-04",
+      "topic": "joins",
+      "question": "Tabel A heeft 3 rijen en tabel B heeft 4 rijen. Hoeveel rijen geeft `A CROSS JOIN B`?",
+      "options": [
+        "7",
+        "12",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Een CROSS JOIN combineert elke rij van A met elke rij van B (het Cartesisch product): 3 × 4 = 12."
+    },
+    {
+      "id": "joins-05",
+      "topic": "joins",
+      "question": "Hoe toon je elke medewerker met de naam van zijn of haar manager? (manager_id verwijst naar employees.id)",
+      "options": [
+        "SELECT e.name, m.name FROM employees e JOIN employees m ON e.id = m.manager_id;",
+        "SELECT e.name, m.name FROM employees e JOIN employees m ON e.id = m.id;",
+        "SELECT name, name FROM employees UNION employees;",
+        "SELECT e.name, m.name FROM employees e JOIN employees m ON e.manager_id = m.id;"
+      ],
+      "answer": 3,
+      "explanation": "Dit is een self join: je gebruikt dezelfde tabel twee keer met verschillende aliassen. e.manager_id = m.id koppelt elke medewerker aan de rij van zijn of haar manager. In de eerste variant staan de rollen omgedraaid."
+    },
+    {
+      "id": "joins-06",
+      "topic": "joins",
+      "question": "Een klant heeft 3 bestellingen. Hoeveel rijen levert die klant op in `customers INNER JOIN orders ON orders.customer_id = customers.id`?",
+      "options": [
+        "1 rij, met alle bestellingen samengevoegd",
+        "3 rijen",
+        "4 rijen",
+        "Dat hangt van het databasesysteem af"
+      ],
+      "answer": 1,
+      "explanation": "Een join maakt voor elke combinatie van matchende rijen één resultaatrij. Eén klant met 3 bestellingen geeft dus 3 rijen, waarbij de klantgegevens herhaald worden."
+    },
+    {
+      "id": "joins-07",
+      "topic": "joins",
+      "question": "Wat geeft een FULL OUTER JOIN van tabel A en B?",
+      "options": [
+        "Alleen rijen die in beide tabellen een match hebben",
+        "Alle rijen van A, met de matches uit B",
+        "Alle rijen uit beide tabellen; waar geen match is staat NULL aan de andere kant",
+        "Alle combinaties van rijen uit A en B"
+      ],
+      "answer": 2,
+      "explanation": "FULL OUTER JOIN combineert een LEFT en een RIGHT JOIN. MySQL ondersteunt hem niet; daar benader je het met een UNION van een LEFT en een RIGHT JOIN."
+    },
+    {
+      "id": "joins-08",
+      "topic": "joins",
+      "question": "Wat doet `FROM customers JOIN orders USING (customer_id)`?",
+      "options": [
+        "Het koppelt de tabellen op hun primaire sleutel",
+        "Het filtert rijen waarin customer_id NULL is",
+        "Het maakt een nieuwe kolom customer_id aan",
+        "Het koppelt de tabellen op de kolom customer_id, die in beide tabellen moet bestaan"
+      ],
+      "answer": 3,
+      "explanation": "USING is een korte schrijfwijze voor een join op een kolom met dezelfde naam in beide tabellen. Het is gelijk aan ON customers.customer_id = orders.customer_id, en de kolom komt maar één keer in het resultaat."
+    },
+    {
+      "id": "group-by-01",
+      "topic": "group-by",
+      "question": "Een tabel heeft 10 rijen, waarvan 2 met NULL in de kolom email. Wat geven `COUNT(*)` en `COUNT(email)`, in die volgorde?",
+      "options": [
+        "10 en 10",
+        "8 en 10",
+        "10 en 8",
+        "8 en 8"
+      ],
+      "answer": 2,
+      "explanation": "COUNT(*) telt alle rijen. COUNT(kolom) telt alleen rijen waarin die kolom niet NULL is."
+    },
+    {
+      "id": "group-by-02",
+      "topic": "group-by",
+      "question": "Welke clausule gebruik je om groepen te filteren op een aggregaat, bijvoorbeeld `COUNT(*) > 5`?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "FILTER BY",
+        "GROUP WHERE"
+      ],
+      "answer": 1,
+      "explanation": "WHERE filtert rijen vóórdat er gegroepeerd wordt, dus daar kun je geen aggregaten gebruiken. HAVING filtert de groepen nadat GROUP BY is toegepast."
+    },
+    {
+      "id": "group-by-03",
+      "topic": "group-by",
+      "question": "Wat is het probleem met `SELECT department_id, name, COUNT(*) FROM employees GROUP BY department_id;`?",
+      "options": [
+        "De kolom name staat niet in GROUP BY en is geen aggregaat, dus de query is ongeldig",
+        "COUNT(*) mag niet samen met een kolom in SELECT staan",
+        "GROUP BY werkt niet op department_id",
+        "Er is geen probleem"
+      ],
+      "answer": 0,
+      "explanation": "Elke kolom in SELECT moet in GROUP BY staan of in een aggregaatfunctie zitten. Er is per afdeling immers niet één name. Standaard-SQL, PostgreSQL en MySQL (met ONLY_FULL_GROUP_BY, de standaard sinds 5.7) geven hier een foutmelding."
+    },
+    {
+      "id": "group-by-04",
+      "topic": "group-by",
+      "question": "De salarissen zijn 3000, 4000 en NULL. Wat geeft `AVG(salary)`?",
+      "options": [
+        "3000",
+        "2333,33",
+        "3500",
+        "NULL"
+      ],
+      "answer": 2,
+      "explanation": "Aggregaten zoals AVG, SUM, MIN en MAX negeren NULL. Het gemiddelde is dus (3000 + 4000) / 2 = 3500, niet (3000 + 4000) / 3."
+    },
+    {
+      "id": "group-by-05",
+      "topic": "group-by",
+      "question": "In welke logische volgorde verwerkt SQL de onderdelen van een query?",
+      "options": [
+        "SELECT → FROM → WHERE → GROUP BY → HAVING",
+        "FROM → WHERE → GROUP BY → HAVING → SELECT",
+        "FROM → GROUP BY → WHERE → HAVING → SELECT",
+        "WHERE → FROM → SELECT → GROUP BY → HAVING"
+      ],
+      "answer": 1,
+      "explanation": "Eerst FROM (en joins), dan WHERE, GROUP BY, HAVING, SELECT en daarna ORDER BY en LIMIT. Daarom kun je een alias uit SELECT niet in WHERE gebruiken."
+    },
+    {
+      "id": "group-by-06",
+      "topic": "group-by",
+      "question": "Wat geeft `SELECT customer_id, SUM(total) FROM orders GROUP BY customer_id;`?",
+      "options": [
+        "Eén rij per klant met de som van het bestelbedrag",
+        "Eén rij met het totaalbedrag van alle bestellingen",
+        "Eén rij per bestelling met het bedrag",
+        "Een foutmelding, want customer_id staat in SELECT"
+      ],
+      "answer": 0,
+      "explanation": "GROUP BY maakt één groep per customer_id, en SUM telt binnen elke groep de bedragen op. customer_id mag in SELECT staan omdat het in GROUP BY staat."
+    },
+    {
+      "id": "group-by-07",
+      "topic": "group-by",
+      "question": "Wat levert `SELECT department_id, manager_id, COUNT(*) FROM employees GROUP BY department_id, manager_id;` op?",
+      "options": [
+        "Eén rij per afdeling",
+        "Eén rij per unieke combinatie van department_id en manager_id",
+        "Eén rij per manager",
+        "Eén rij per medewerker"
+      ],
+      "answer": 1,
+      "explanation": "Bij GROUP BY op meerdere kolommen is elke unieke combinatie van waarden een groep."
+    },
+    {
+      "id": "group-by-08",
+      "topic": "group-by",
+      "question": "Welke query geeft het aantal verschillende klanten dat minstens één bestelling heeft geplaatst?",
+      "options": [
+        "SELECT COUNT(customer_id) FROM orders;",
+        "SELECT DISTINCT COUNT(customer_id) FROM orders;",
+        "SELECT COUNT(*) FROM orders GROUP BY customer_id;",
+        "SELECT COUNT(DISTINCT customer_id) FROM orders;"
+      ],
+      "answer": 3,
+      "explanation": "COUNT(DISTINCT kolom) telt unieke waarden. COUNT(customer_id) telt het aantal bestellingen, DISTINCT vóór COUNT verandert daar niets aan, en de GROUP BY-variant geeft één rij per klant in plaats van één getal."
+    },
+    {
+      "id": "subqueries-01",
+      "topic": "subqueries",
+      "question": "Welke query geeft de medewerkers die meer verdienen dan het gemiddelde salaris?",
+      "options": [
+        "SELECT * FROM employees WHERE salary > AVG(salary);",
+        "SELECT * FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+        "SELECT * FROM employees WHERE AVG(salary) < salary GROUP BY salary;",
+        "SELECT * FROM employees HAVING salary > AVG(salary);"
+      ],
+      "answer": 1,
+      "explanation": "Een aggregaat mag niet direct in WHERE. Met een subquery bereken je het gemiddelde eerst en vergelijk je er daarna mee."
+    },
+    {
+      "id": "subqueries-02",
+      "topic": "subqueries",
+      "question": "Welke query geeft de klanten die minstens één bestelling hebben?",
+      "options": [
+        "SELECT name FROM customers WHERE id IN orders.customer_id;",
+        "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);",
+        "SELECT name FROM customers WHERE EXISTS orders;",
+        "SELECT name FROM customers WHERE id IN (SELECT customer_id FROM orders);"
+      ],
+      "answer": 3,
+      "explanation": "IN met een subquery controleert of de waarde voorkomt in de lijst die de subquery teruggeeft. De andere varianten zijn ongeldige syntax, of geven juist de klanten zonder bestelling."
+    },
+    {
+      "id": "subqueries-03",
+      "topic": "subqueries",
+      "question": "Wat geeft `WHERE id NOT IN (SELECT customer_id FROM orders)` als orders.customer_id minstens één NULL bevat?",
+      "options": [
+        "Alle klanten zonder bestelling",
+        "Alle klanten",
+        "Geen enkele rij",
+        "Een foutmelding"
+      ],
+      "answer": 2,
+      "explanation": "NOT IN met een NULL in de lijst wordt nooit 'waar': de vergelijking met NULL is 'onbekend'. Je krijgt dus een leeg resultaat. Gebruik NOT EXISTS of filter met WHERE customer_id IS NOT NULL in de subquery."
+    },
+    {
+      "id": "subqueries-04",
+      "topic": "subqueries",
+      "question": "Wat controleert `WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)`?",
+      "options": [
+        "Of de subquery minstens één rij oplevert",
+        "Of de subquery de waarde 1 teruggeeft",
+        "Het aantal rijen van de subquery",
+        "Of de hoofdquery minstens één rij oplevert"
+      ],
+      "answer": 0,
+      "explanation": "EXISTS is waar zodra de subquery minstens één rij geeft. Wat er in SELECT staat (hier 1) maakt niet uit."
+    },
+    {
+      "id": "subqueries-05",
+      "topic": "subqueries",
+      "question": "Wat gebeurt er bij `WHERE salary = (SELECT salary FROM employees WHERE department_id = 1)` als afdeling 1 vier medewerkers heeft?",
+      "options": [
+        "De rij met het hoogste salaris wordt gebruikt",
+        "Alleen de eerste rij van de subquery wordt gebruikt",
+        "Een foutmelding, want de subquery levert meer dan één rij",
+        "Alle medewerkers worden teruggegeven"
+      ],
+      "answer": 2,
+      "explanation": "Met = verwacht SQL één enkele waarde. Levert de subquery meerdere rijen, dan krijg je een fout. Gebruik IN, ANY of ALL als er meerdere waarden kunnen terugkomen."
+    },
+    {
+      "id": "subqueries-06",
+      "topic": "subqueries",
+      "question": "Wat is een gecorreleerde subquery?",
+      "options": [
+        "Een subquery die één keer wordt uitgevoerd en daarna niet meer",
+        "Een subquery die naar een kolom van de buitenste query verwijst en logisch gezien per rij opnieuw wordt geëvalueerd",
+        "Een subquery zonder WHERE-clausule",
+        "Een subquery in de FROM-clausule"
+      ],
+      "answer": 1,
+      "explanation": "Een gecorreleerde subquery gebruikt waarden uit de buitenste query (zoals c.id in het EXISTS-voorbeeld). Een database mag dat intern slimmer uitvoeren, maar logisch gezien hangt het resultaat af van de huidige rij."
+    },
+    {
+      "id": "subqueries-07",
+      "topic": "subqueries",
+      "question": "Wat is een CTE (Common Table Expression)?",
+      "options": [
+        "Een index op meerdere kolommen",
+        "Een soort JOIN",
+        "Een tijdelijke tabel die permanent in de database blijft",
+        "Een benoemd tijdelijk resultaat dat je met WITH definieert en in de daaropvolgende query gebruikt"
+      ],
+      "answer": 3,
+      "explanation": "Met WITH naam AS (SELECT ...) geef je een subresultaat een naam, zodat je het als een tabel kunt gebruiken in de query erna. Het bestaat alleen tijdens die ene query."
+    },
+    {
+      "id": "subqueries-08",
+      "topic": "subqueries",
+      "question": "Wat betekent `WHERE salary > ALL (SELECT salary FROM employees WHERE department_id = 2)`?",
+      "options": [
+        "Salaris hoger dan het laagste salaris in afdeling 2",
+        "Salaris hoger dan het hoogste salaris in afdeling 2",
+        "Salaris gelijk aan één van de salarissen in afdeling 2",
+        "Salaris hoger dan het gemiddelde salaris in afdeling 2"
+      ],
+      "answer": 1,
+      "explanation": "> ALL moet gelden ten opzichte van elke waarde uit de subquery, dus je moet hoger zijn dan het maximum. Met > ANY hoef je maar hoger te zijn dan één waarde, dus hoger dan het minimum."
+    },
+    {
+      "id": "modeling-01",
+      "topic": "modeling",
+      "question": "Wat is een primary key?",
+      "options": [
+        "Een kolom die altijd tekst bevat",
+        "Een kolom (of combinatie van kolommen) die elke rij uniek identificeert en niet NULL mag zijn",
+        "Een kolom die naar een andere tabel verwijst",
+        "Een index die alleen leesbewerkingen versnelt"
+      ],
+      "answer": 1,
+      "explanation": "Een primary key is uniek en verplicht. Daarmee kun je elke rij ondubbelzinnig aanwijzen en kunnen andere tabellen ernaar verwijzen."
+    },
+    {
+      "id": "modeling-02",
+      "topic": "modeling",
+      "question": "Wat doet een foreign key?",
+      "options": [
+        "Hij zorgt dat een kolom altijd uniek is",
+        "Hij versleutelt gevoelige gegevens",
+        "Hij zorgt dat een waarde moet verwijzen naar een bestaande rij in een andere tabel",
+        "Hij sorteert de tabel automatisch"
+      ],
+      "answer": 2,
+      "explanation": "Een foreign key bewaakt de referentiële integriteit: je kunt geen bestelling toevoegen voor een klant die niet bestaat."
+    },
+    {
+      "id": "modeling-03",
+      "topic": "modeling",
+      "question": "Eén klant kan meerdere bestellingen hebben. Waar leg je die relatie vast?",
+      "options": [
+        "Een kolom order_id in customers",
+        "Een kolom customer_id in orders die naar customers verwijst",
+        "In een aparte tabel zonder sleutels",
+        "In beide tabellen een kolom met een lijst van id's"
+      ],
+      "answer": 1,
+      "explanation": "Bij een één-op-veel-relatie zet je de foreign key aan de 'veel'-kant: elke bestelling wijst naar één klant."
+    },
+    {
+      "id": "modeling-04",
+      "topic": "modeling",
+      "question": "Studenten kunnen meerdere cursussen volgen en een cursus heeft meerdere studenten. Hoe modelleer je dat?",
+      "options": [
+        "Een kolom in students met een lijst van cursus-id's",
+        "Een foreign key van students naar courses",
+        "Een kopie van de tabel students in elke cursus",
+        "Een koppeltabel met een foreign key naar zowel students als courses"
+      ],
+      "answer": 3,
+      "explanation": "Een veel-op-veel-relatie los je op met een koppeltabel (bijvoorbeeld enrollments). Elke rij daarin verbindt één student met één cursus."
+    },
+    {
+      "id": "modeling-05",
+      "topic": "modeling",
+      "question": "Wat is een verschil tussen een primary key en een unique constraint?",
+      "options": [
+        "Een primary key mag NULL bevatten, een unique constraint niet",
+        "Er is geen verschil",
+        "Een tabel heeft maximaal één primary key, maar kan meerdere unique constraints hebben",
+        "Unique constraints werken alleen op tekstkolommen"
+      ],
+      "answer": 2,
+      "explanation": "Een tabel heeft hoogstens één primary key. Je kunt wel meerdere kolommen of combinaties uniek maken met UNIQUE, bijvoorbeeld een e-mailadres naast een id."
+    },
+    {
+      "id": "modeling-06",
+      "topic": "modeling",
+      "question": "Welk statement verwijdert de hele tabel, inclusief de structuur?",
+      "options": [
+        "DELETE FROM klanten;",
+        "TRUNCATE TABLE klanten;",
+        "DROP TABLE klanten;",
+        "ALTER TABLE klanten CLEAR;"
+      ],
+      "answer": 2,
+      "explanation": "DROP TABLE verwijdert de tabel zelf. DELETE en TRUNCATE verwijderen alleen de rijen en laten de tabeldefinitie bestaan."
+    },
+    {
+      "id": "modeling-07",
+      "topic": "modeling",
+      "question": "Welke situatie schendt de eerste normaalvorm (1NF)?",
+      "options": [
+        "Een kolom telefoon met de waarde '0612345678, 0201234567'",
+        "Een tabel met een primary key",
+        "Twee tabellen die via een foreign key zijn verbonden",
+        "Een kolom geboortedatum met één datum per rij"
+      ],
+      "answer": 0,
+      "explanation": "1NF vraagt dat elke kolom één enkele (atomaire) waarde bevat. Een lijst van telefoonnummers in één veld hoort in een aparte tabel, met één nummer per rij."
+    },
+    {
+      "id": "modeling-08",
+      "topic": "modeling",
+      "question": "Wat gebeurt er met de bestellingen als je een klant verwijdert en de foreign key `ON DELETE CASCADE` heeft?",
+      "options": [
+        "De verwijdering wordt geweigerd zolang er bestellingen zijn",
+        "De bestellingen blijven bestaan, met customer_id op NULL",
+        "De bestellingen van die klant worden automatisch ook verwijderd",
+        "Alleen de bestelling met het hoogste bedrag wordt verwijderd"
+      ],
+      "answer": 2,
+      "explanation": "CASCADE geeft de verwijdering door aan de gekoppelde rijen. De eerste optie hoort bij RESTRICT/NO ACTION, de tweede bij ON DELETE SET NULL."
+    }
+  ]
+}
